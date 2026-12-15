@@ -1,0 +1,14 @@
+[
+  {
+    "id": "deck_01",
+    "name": "Example Mage",
+    "card_class": "MAGE",
+    "winrate": 0.542,
+    "deckstring": "AAECAf0EAv2eBg79ngYAAA=="
+  },
+  {
+    "name": "Example Warrior (auto id & class)",
+    "winrate": 52.8,
+    "deckstring": "AAECAQcAAA=="
+  }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "id": "40753372",
+    "name": "Pure Paladin",
+    "card_class": "PALADIN",
+    "winrate": 61.0,
+    "deckstring": "AAECAZ8FCJyfBO6oB++oB/CoB+XBB+jBB6vGB53dBwvJoAS6lgfLqQfErge+sgfiwQfqwQeDwgfc1QeZ3QfX4gcAAQGa3Qed3QcAAA=="
+  },
+  {
+    "id": "42933774",
+    "name": "Zee Shaman",
+    "card_class": "SHAMAN",
+    "winrate": 59.8,
+    "deckstring": "AAECAaoICNOeBsODB/SqB9C/B4LUB5vUB9DbB4jdBwvt5gbXlwfgnQftrAexsAePvgfJwAfI5Qfm/Qe3/gfA/wcAAA=="
+  },
+  {
+    "id": "43734941",
+    "name": "Chef Druid",
+    "card_class": "DRUID",
+    "winrate": 59.5,
+    "deckstring": "AAECAZICBN3YB/zuB+X2B6f3Bw31gQfXlwfIrgeqrwfWwAffwAep2Af92QfK5wet9gep+AeggQicgggAAA=="
+  },
+  {
+    "id": "43062995",
+    "name": "Zee C'Thun Shaman",
+    "card_class": "SHAMAN",
+    "winrate": 59.2,
+    "deckstring": "AAECAaoICMODB4++B9C/B4LUB5vUB9DbB4jdB/OJCAvt5gbgnQexsAe1wAfJwAfI5QfX6Qfm/Qe3/gfA/wf7iQgAAA=="
+  },
+  {
+    "id": "43693381",
+    "name": "C'Thun Druid",
+    "card_class": "DRUID",
+    "winrate": 59.1,
+    "deckstring": "AAECAZICDKn1BqGBB5KDB8ODB6+HB6yIB4KYB7iyB+DAB+XEB6PaB/OJCAmunwSqrwesrwfosQe+sgfXwAfX6Qf7iQi3jAgAAA=="
+  },
+  {
+    "id": "43129527",
+    "name": "Yogg Warrior",
+    "card_class": "WARRIOR",
+    "winrate": 58.6,
+    "deckstring": "AAECAQcG69YHstgHq+AH3fEHj/cHw4sIDOPmBqWFB8eHB+iHB5XCB5vCB5zCB6ngB/vgB5L3B5v3B4f8BwAA"
+  },
+  {
+    "id": "41742312",
+    "name": "Pirate Warrior",
+    "card_class": "WARRIOR",
+    "winrate": 58.3,
+    "deckstring": "AAECAQcEt60H69YHstgHq+AHDa+gBOPmBqWFB+iHB5XCB5vCB5zCB6bgB6fgB6jgB6ngB/DgB/vgBwAA"
+  },
+  {
+    "id": "43304272",
+    "name": "Void C'Thun DH",
+    "card_class": "DEMONHUNTER",
+    "winrate": 58.3,
+    "deckstring": "AAECAea5AwSongbDgweD2gfziQgN4fgF0J4G3v8G/oMHqocHtpcHzpsHm7AHlb8Ht+EH1+kHvoEI+4kIAAA="
+  },
+  {
+    "id": "42970088",
+    "name": "Infinity Paladin",
+    "card_class": "PALADIN",
+    "winrate": 56.6,
+    "deckstring": "AAECAZ8FAtedB+CdBw7unwStoATJoASh1ATTngbP/gabqQftrAe/sgfBsgeY3Qe83Qfx8AeygAgAAA=="
+  },
+  {
+    "id": "43427920",
+    "name": "Quest Priest",
+    "card_class": "PRIEST",
+    "winrate": 56.5,
+    "deckstring": "AAECAa0GBqiWB5PfB9XgB9ngB9zgB4XrBwyFnwTFlAfkngfSrwebvweyxQevyQew3wf04Afo8Qfh+gfk+gcAAA=="
+  },
+  {
+    "id": "43172929",
+    "name": "Mug Shaman",
+    "card_class": "SHAMAN",
+    "winrate": 56.3,
+    "deckstring": "AAECAaoIAq+fBNDbBw7RmwfQnQfwqgf8rQe8sQfDwAfTwAf3wAfH2wfK2wfN2wfa3wfg9ge3/gcAAA=="
+  },
+  {
+    "id": "42646511",
+    "name": "Holy Paladin",
+    "card_class": "PALADIN",
+    "winrate": 55.8,
+    "deckstring": "AAECAZ8FBLSBB8ODB5f6B8OLCA2cnwTunwSF/gXP/gbI/wbLqQfErge+sgfmxQfx8Aev9gfx/AeygAgAAA=="
+  },
+  {
+    "id": "43176383",
+    "name": "Blood DK",
+    "card_class": "DEATHKNIGHT",
+    "winrate": 55.7,
+    "deckstring": "AAECAfHhBAaCmAfSrgeb1Ael+ge3gAiLhggMh/YE/fwGgf0GloIHk5UHupUH0MUHhOgHi/oH2/oH+/sHvYwIAAA="
+  },
+  {
+    "id": "43400330",
+    "name": "Quest Priest",
+    "card_class": "PRIEST",
+    "winrate": 55.5,
+    "deckstring": "AAECAa0GBKiWB7DfB9zgB4XrBw2FnwTFlAfkngfSrwebvweyxQevyQeT3wfV4AfZ4Af04Afo8Qfh+gcAAA=="
+  },
+  {
+    "id": "42999802",
+    "name": "Lo'Gosh Warrior",
+    "card_class": "WARRIOR",
+    "winrate": 55.2,
+    "deckstring": "AAECAQcIw4MHm6UHnaUHnqUHstgHhesH3fEHj/cHC4agBI7UBMeHB/yvB4+xB9CyB7DBB5zCB5v3B4f8B6eSCAAA"
+  },
+  {
+    "id": "41078309",
+    "name": "Thief Priest",
+    "card_class": "PRIEST",
+    "winrate": 54.8,
+    "deckstring": "AAECAa0GBPypB4CqB4SqB+fYBwjwnwSg+wbD/waFhgedrQevyQeq2Qes2QcAAA=="
+  },
+  {
+    "id": "42559124",
+    "name": "AYAYA Rogue",
+    "card_class": "ROGUE",
+    "winrate": 55.2,
+    "deckstring": "AAECAaIHCMODB4aoB4eoB4ioB+WvB6XYB4jZB8OLCAuRnwT3nwTZogaQgwfBlwe0wQfFwQfVxQek2AeR2QeN2gcAAA=="
+  },
+  {
+    "id": "43304938",
+    "name": "Void C'Thun DH",
+    "card_class": "DEMONHUNTER",
+    "winrate": 55.3,
+    "deckstring": "AAECAea5AwTDgweD2gen9wfziQgN4fgF0J4G3v8G/oMHqocHtpcHzpsHm7AHlb8Ht+EH1+kHvoEI+4kIAAA="
+  },
+  {
+    "id": "43010142",
+    "name": "BFU Vyranoth DK",
+    "card_class": "DEATHKNIGHT",
+    "winrate": 54.5,
+    "deckstring": "AAECAfHhBA6z9wTRngbX5Qal/AaB/QaXggfDgweCmAfSrgfisQePwged2we/3weLhggIh/YEupUHjr8Hk78H+/sHhfwH0f0HvYwIAAA="
+  },
+  {
+    "id": "43603292",
+    "name": "XL Rafaamlock",
+    "card_class": "WARLOCK",
+    "winrate": 53.9,
+    "deckstring": "AAECAf0GEMODB4ilB4mlB4qlB5GlB5OlB5SlB5WlB5alB5elB5qlB63ZB9vgB6D2B+35B8OLCAyPnwTTngaEmQeTvgfgvgex2Qe32QeN3AeO3Aea9gfp+Qf6iQgAAA=="
+  },
+  {
+    "id": "43125939",
+    "name": "Burn Mage",
+    "card_class": "MAGE",
+    "winrate": 53.8,
+    "deckstring": "AAECAf0EBLKHB7OHB4i+B+H2Bw35mwfopQeLsQfWsgfWvAeSxAesxgeqyQed2QeT2get2gf79Qe/jAgAAA=="
+  },
+  {
+    "id": "43344654",
+    "name": "Quest Warrior",
+    "card_class": "WARRIOR",
+    "winrate": 47.7,
+    "deckstring": "AAECAQcK0Z4GqfUGw4MH1JcHhJ0HucMHstgH3fEHj/cHi4YICoagBI7UBOiHB/yvB4+xB7DBB5zCB5TZB5b3B4f8BwAA"
+  },
+  {
+    "id": "43566032",
+    "name": "N'Zoth Rogue",
+    "card_class": "ROGUE",
+    "winrate": 45.1,
+    "deckstring": "AAECAaIHCOylB4aoB4eoB4ioB6XYB4jZB4XrB5n3BwuRnwT3nwTO/ga+hwfBlwe0wQfVxQfa1weN2gfP4AenkggAAA=="
+  },
+  {
+    "id": "43731180",
+    "name": "C'Thun Druid Standard ",
+    "card_class": "DRUID",
+    "winrate": 51.4,
+    "deckstring": "AAECAZICDKn1BsODB6+HB5CXB/ioB/moB/qoB+DAB5jEB+XEB6PaB/OJCAmunwSIgweqrwesrwe+sgfXwAfZxAf7iQi3jAgAAA=="
+  },
+  {
+    "id": "43726545",
+    "name": "Blood DK",
+    "card_class": "DEATHKNIGHT",
+    "winrate": 51.4,
+    "deckstring": "AAECAfHhBAqH9gTDgweDigeCmAfzmwfSrgeb1Ael+ge3gAiLhggK/fwGgf0GloIHupUH0MUHhOgHi/oH2/oH+/sHvYwIAAA="
+  }
+]

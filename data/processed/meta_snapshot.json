@@ -1,0 +1,2898 @@
+{
+  "meta": {
+    "source": "hearthstonejson+hsguru",
+    "date": "2026-12-15",
+    "is_synthetic": false,
+    "seed": null,
+    "notes": "Standard meta snapshot"
+  },
+  "cards": {
+    "69509": {
+      "name": "Holy Smite",
+      "rarity": "COMMON",
+      "card_class": "PRIEST",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69519": {
+      "name": "Hellfire",
+      "rarity": "COMMON",
+      "card_class": "WARLOCK",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69521": {
+      "name": "Backstab",
+      "rarity": "COMMON",
+      "card_class": "ROGUE",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69532": {
+      "name": "Consecration",
+      "rarity": "COMMON",
+      "card_class": "PALADIN",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69550": {
+      "name": "Innervate",
+      "rarity": "RARE",
+      "card_class": "DRUID",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69551": {
+      "name": "Hex",
+      "rarity": "COMMON",
+      "card_class": "SHAMAN",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69614": {
+      "name": "Equality",
+      "rarity": "RARE",
+      "card_class": "PALADIN",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69616": {
+      "name": "Shadow Word: Ruin",
+      "rarity": "EPIC",
+      "card_class": "PRIEST",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69623": {
+      "name": "Preparation",
+      "rarity": "EPIC",
+      "card_class": "ROGUE",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69638": {
+      "name": "Slam",
+      "rarity": "COMMON",
+      "card_class": "WARRIOR",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69677": {
+      "name": "Bloodsail Raider",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69679": {
+      "name": "Southsea Captain",
+      "rarity": "EPIC",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69705": {
+      "name": "Righteous Protector",
+      "rarity": "COMMON",
+      "card_class": "PALADIN",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "76302": {
+      "name": "Shield Block",
+      "rarity": "COMMON",
+      "card_class": "WARRIOR",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "76321": {
+      "name": "Wild Pyromancer",
+      "rarity": "RARE",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "80647": {
+      "name": "Chillfallen Baron",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "80819": {
+      "name": "Gnome Muncher",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "97377": {
+      "name": "Illidari Studies",
+      "rarity": "COMMON",
+      "card_class": "DEMONHUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "98053": {
+      "name": "Resistance Aura",
+      "rarity": "COMMON",
+      "card_class": "PALADIN",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "102184": {
+      "name": "Kayn Sunfury",
+      "rarity": "LEGENDARY",
+      "card_class": "DEMONHUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 1
+    },
+    "102224": {
+      "name": "Cult Neophyte",
+      "rarity": "RARE",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "102225": {
+      "name": "Dirty Rat",
+      "rarity": "EPIC",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "102227": {
+      "name": "Glacial Shard",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "102745": {
+      "name": "Fan of Knives",
+      "rarity": "COMMON",
+      "card_class": "ROGUE",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "111319": {
+      "name": "Nerubian Swarmguard",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "111459": {
+      "name": "Sanguine Depths",
+      "rarity": "RARE",
+      "card_class": "WARRIOR",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "111469": {
+      "name": "Fire Fly",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "113321": {
+      "name": "Ysera, Emerald Aspect",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "114080": {
+      "name": "Lunarwing Messenger",
+      "rarity": "COMMON",
+      "card_class": "PRIEST",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "114213": {
+      "name": "Briarspawn Drake",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "114301": {
+      "name": "Hideous Husk",
+      "rarity": "EPIC",
+      "card_class": "DEATHKNIGHT",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "114305": {
+      "name": "Infested Breath",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "114510": {
+      "name": "Web of Deception",
+      "rarity": "RARE",
+      "card_class": "ROGUE",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "114511": {
+      "name": "Dragonscale Armaments",
+      "rarity": "RARE",
+      "card_class": "PALADIN",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "114627": {
+      "name": "Moonwell",
+      "rarity": "EPIC",
+      "card_class": "PRIEST",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "114632": {
+      "name": "Ursine Maul",
+      "rarity": "RARE",
+      "card_class": "PALADIN",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "114654": {
+      "name": "Grim Harvest",
+      "rarity": "COMMON",
+      "card_class": "DEMONHUNTER",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "114849": {
+      "name": "Naralex, Herald of the Flights",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "114868": {
+      "name": "Ursol",
+      "rarity": "LEGENDARY",
+      "card_class": "PALADIN",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "114933": {
+      "name": "Dreambound Raptor",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "114966": {
+      "name": "Sanguine Infestation",
+      "rarity": "RARE",
+      "card_class": "DEATHKNIGHT",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "114967": {
+      "name": "Morbid Swarm",
+      "rarity": "RARE",
+      "card_class": "DEATHKNIGHT",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "115080": {
+      "name": "Horn of Plenty",
+      "rarity": "COMMON",
+      "card_class": "DRUID",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "115088": {
+      "name": "Nightmare Fuel",
+      "rarity": "COMMON",
+      "card_class": "ROGUE",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "115090": {
+      "name": "Shaladrassil",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "115139": {
+      "name": "Nightmare Lord Xavius",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "115198": {
+      "name": "Wyvern's Slumber",
+      "rarity": "EPIC",
+      "card_class": "DEMONHUNTER",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "115365": {
+      "name": "Mother Duck",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "115461": {
+      "name": "Kaldorei Priestess",
+      "rarity": "RARE",
+      "card_class": "PRIEST",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "115626": {
+      "name": "Sigil of Cinder",
+      "rarity": "EPIC",
+      "card_class": "DEMONHUNTER",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "115631": {
+      "name": "Amirdrassil",
+      "rarity": "LEGENDARY",
+      "card_class": "DRUID",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "115634": {
+      "name": "Scorching Winds",
+      "rarity": "RARE",
+      "card_class": "MAGE",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "115635": {
+      "name": "Smoldering Grove",
+      "rarity": "RARE",
+      "card_class": "MAGE",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "115646": {
+      "name": "Everburning Phoenix",
+      "rarity": "RARE",
+      "card_class": "ROGUE",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "115655": {
+      "name": "Living Flame",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "115688": {
+      "name": "Shadowflame Suffusion",
+      "rarity": "COMMON",
+      "card_class": "WARRIOR",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "115756": {
+      "name": "Fyrakk the Blazing",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "115971": {
+      "name": "Demolition Renovator",
+      "rarity": "EPIC",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "117317": {
+      "name": "Gravedawn Sunbloom",
+      "rarity": "COMMON",
+      "card_class": "PRIEST",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "117395": {
+      "name": "Death Metal Knight",
+      "rarity": "RARE",
+      "card_class": "DEATHKNIGHT",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "117434": {
+      "name": "Reanimated Pterrordax",
+      "rarity": "EPIC",
+      "card_class": "DEATHKNIGHT",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "117544": {
+      "name": "Reach Equilibrium",
+      "rarity": "LEGENDARY",
+      "card_class": "PRIEST",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "117562": {
+      "name": "Violet Treasuregill",
+      "rarity": "RARE",
+      "card_class": "PALADIN",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "117648": {
+      "name": "Story of Barnabus",
+      "rarity": "COMMON",
+      "card_class": "DRUID",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "117686": {
+      "name": "Infestation",
+      "rarity": "RARE",
+      "card_class": "DEMONHUNTER",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "117697": {
+      "name": "Cultist Map",
+      "rarity": "RARE",
+      "card_class": "ROGUE",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "117716": {
+      "name": "Enter the Lost City",
+      "rarity": "LEGENDARY",
+      "card_class": "WARRIOR",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "117719": {
+      "name": "Platysaur",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "117762": {
+      "name": "Elise the Navigator",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "117892": {
+      "name": "Cursed Catacombs",
+      "rarity": "EPIC",
+      "card_class": "WARLOCK",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "118222": {
+      "name": "Sizzling Cinder",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "118225": {
+      "name": "Mountain Map",
+      "rarity": "RARE",
+      "card_class": "SHAMAN",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "118259": {
+      "name": "Crystal Tender",
+      "rarity": "EPIC",
+      "card_class": "NEUTRAL",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "118265": {
+      "name": "Story of the Waygate",
+      "rarity": "RARE",
+      "card_class": "MAGE",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "118404": {
+      "name": "The Great Dracorex",
+      "rarity": "LEGENDARY",
+      "card_class": "WARRIOR",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "118480": {
+      "name": "Fire Breath",
+      "rarity": "COMMON",
+      "card_class": "SHAMAN",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "118487": {
+      "name": "The Egg of Khelos",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "118496": {
+      "name": "Holy Eggbearer",
+      "rarity": "RARE",
+      "card_class": "NEUTRAL",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "118628": {
+      "name": "Ritual of Life",
+      "rarity": "COMMON",
+      "card_class": "PRIEST",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "119432": {
+      "name": "Timethief Rafaam",
+      "rarity": "LEGENDARY",
+      "card_class": "WARLOCK",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "119451": {
+      "name": "Lo'Gosh, Blood Fighter",
+      "rarity": "LEGENDARY",
+      "card_class": "WARRIOR",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "119528": {
+      "name": "Arcane Barrage",
+      "rarity": "COMMON",
+      "card_class": "MAGE",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "119532": {
+      "name": "Opu the Unseen",
+      "rarity": "LEGENDARY",
+      "card_class": "ROGUE",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "119814": {
+      "name": "Garona Halforcen",
+      "rarity": "LEGENDARY",
+      "card_class": "ROGUE",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "119918": {
+      "name": "Gelbin of Tomorrow",
+      "rarity": "LEGENDARY",
+      "card_class": "PALADIN",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "119928": {
+      "name": "Lady Azshara",
+      "rarity": "LEGENDARY",
+      "card_class": "DRUID",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "119963": {
+      "name": "Hardlight Protector",
+      "rarity": "COMMON",
+      "card_class": "PALADIN",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "120011": {
+      "name": "Manifested Timeways",
+      "rarity": "RARE",
+      "card_class": "PALADIN",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "120060": {
+      "name": "Medivh the Hallowed",
+      "rarity": "LEGENDARY",
+      "card_class": "PRIEST",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "120176": {
+      "name": "Thunderquake",
+      "rarity": "RARE",
+      "card_class": "SHAMAN",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "120180": {
+      "name": "The Curator",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 1
+    },
+    "120429": {
+      "name": "Prize Vendor",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "120477": {
+      "name": "Intertwined Fate",
+      "rarity": "RARE",
+      "card_class": "PRIEST",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "120503": {
+      "name": "Stadium Announcer",
+      "rarity": "RARE",
+      "card_class": "WARRIOR",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "120572": {
+      "name": "Blazing Invocation",
+      "rarity": "RARE",
+      "card_class": "SHAMAN",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "120644": {
+      "name": "Chronological Aura",
+      "rarity": "COMMON",
+      "card_class": "PALADIN",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "120648": {
+      "name": "Storm the Gates",
+      "rarity": "EPIC",
+      "card_class": "NEUTRAL",
+      "set": "EVENT",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "120658": {
+      "name": "Staff of the Endbringer",
+      "rarity": "LEGENDARY",
+      "card_class": "DEATHKNIGHT",
+      "set": "EVENT",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "120746": {
+      "name": "Waveshaping",
+      "rarity": "RARE",
+      "card_class": "DRUID",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "120748": {
+      "name": "Ebb and Flow",
+      "rarity": "COMMON",
+      "card_class": "DRUID",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "120786": {
+      "name": "Power Word: Shield",
+      "rarity": "COMMON",
+      "card_class": "PRIEST",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "120805": {
+      "name": "Time Adm'ral Hooktail",
+      "rarity": "LEGENDARY",
+      "card_class": "ROGUE",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "120828": {
+      "name": "For Glory!",
+      "rarity": "COMMON",
+      "card_class": "WARRIOR",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "120859": {
+      "name": "Devious Coyote",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "120881": {
+      "name": "Wailing Vapor",
+      "rarity": "COMMON",
+      "card_class": "SHAMAN",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "120971": {
+      "name": "Violet Spellwing",
+      "rarity": "COMMON",
+      "card_class": "MAGE",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "120975": {
+      "name": "Precursory Strike",
+      "rarity": "COMMON",
+      "card_class": "WARRIOR",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "121020": {
+      "name": "Static Shock",
+      "rarity": "COMMON",
+      "card_class": "SHAMAN",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "121058": {
+      "name": "Remnant of Rage",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "121064": {
+      "name": "Press the Advantage",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "121144": {
+      "name": "Twilight Timereaver",
+      "rarity": "RARE",
+      "card_class": "NEUTRAL",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "121150": {
+      "name": "Acceleration Aura",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "121151": {
+      "name": "Hand of Infinity",
+      "rarity": "RARE",
+      "card_class": "PALADIN",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "121153": {
+      "name": "Brutish Endmaw",
+      "rarity": "RARE",
+      "card_class": "NEUTRAL",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "121168": {
+      "name": "Eternal Toil",
+      "rarity": "RARE",
+      "card_class": "NEUTRAL",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "121174": {
+      "name": "Time-Twisted Seer",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "122454": {
+      "name": "Spellweaver's Brilliance",
+      "rarity": "COMMON",
+      "card_class": "MAGE",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "122632": {
+      "name": "Archmage Kalec",
+      "rarity": "LEGENDARY",
+      "card_class": "MAGE",
+      "set": "CATACLYSM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "122639": {
+      "name": "Envoy of the End",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "122643": {
+      "name": "Shadowsworn Disciple",
+      "rarity": "COMMON",
+      "card_class": "WARLOCK",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "122720": {
+      "name": "Cursed Chains",
+      "rarity": "EPIC",
+      "card_class": "WARLOCK",
+      "set": "CATACLYSM",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "122766": {
+      "name": "Command Claw",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "122771": {
+      "name": "Chromatic Broodmother",
+      "rarity": "EPIC",
+      "card_class": "DEATHKNIGHT",
+      "set": "CATACLYSM",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "122773": {
+      "name": "Sigil of the Seas",
+      "rarity": "COMMON",
+      "card_class": "DEMONHUNTER",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "122779": {
+      "name": "Mend",
+      "rarity": "COMMON",
+      "card_class": "PRIEST",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "122832": {
+      "name": "Ultraxion",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "CATACLYSM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "122933": {
+      "name": "Carrier Whelp",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "122947": {
+      "name": "Ritual of Power",
+      "rarity": "RARE",
+      "card_class": "SHAMAN",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "122953": {
+      "name": "Skywall Sentinel",
+      "rarity": "RARE",
+      "card_class": "SHAMAN",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "122963": {
+      "name": "Ascendance",
+      "rarity": "EPIC",
+      "card_class": "SHAMAN",
+      "set": "CATACLYSM",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "122966": {
+      "name": "Crystalspine Cub",
+      "rarity": "COMMON",
+      "card_class": "DRUID",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "122967": {
+      "name": "Felwood Treant",
+      "rarity": "RARE",
+      "card_class": "DRUID",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "122975": {
+      "name": "Azshara's Triumph",
+      "rarity": "EPIC",
+      "card_class": "DRUID",
+      "set": "CATACLYSM",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "122976": {
+      "name": "Wickerfang",
+      "rarity": "LEGENDARY",
+      "card_class": "DRUID",
+      "set": "CATACLYSM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "122999": {
+      "name": "Muradin's Last Stand",
+      "rarity": "RARE",
+      "card_class": "SHAMAN",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "123056": {
+      "name": "Decimation",
+      "rarity": "EPIC",
+      "card_class": "WARRIOR",
+      "set": "CATACLYSM",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "123060": {
+      "name": "Agent of the Old Ones",
+      "rarity": "COMMON",
+      "card_class": "ROGUE",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "123077": {
+      "name": "Garona's Last Stand",
+      "rarity": "COMMON",
+      "card_class": "ROGUE",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "123106": {
+      "name": "Inspiring Maul",
+      "rarity": "COMMON",
+      "card_class": "PALADIN",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "123109": {
+      "name": "Nozdormu, Bronze Aspect",
+      "rarity": "LEGENDARY",
+      "card_class": "PALADIN",
+      "set": "CATACLYSM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "123112": {
+      "name": "Spearheart Sentry",
+      "rarity": "RARE",
+      "card_class": "PALADIN",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "123114": {
+      "name": "Scalebreaker Bulwark",
+      "rarity": "COMMON",
+      "card_class": "PALADIN",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "123139": {
+      "name": "Flight Maneuvers",
+      "rarity": "EPIC",
+      "card_class": "PALADIN",
+      "set": "CATACLYSM",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "123151": {
+      "name": "Vyranoth",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "CATACLYSM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "123157": {
+      "name": "Searing Fissure",
+      "rarity": "COMMON",
+      "card_class": "WARRIOR",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "123163": {
+      "name": "Erupting Volcano",
+      "rarity": "RARE",
+      "card_class": "WARRIOR",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "123164": {
+      "name": "Torch",
+      "rarity": "RARE",
+      "card_class": "WARRIOR",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "123321": {
+      "name": "Commander Geddon",
+      "rarity": "LEGENDARY",
+      "card_class": "WARRIOR",
+      "set": "CATACLYSM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "123410": {
+      "name": "Sleet Storm",
+      "rarity": "COMMON",
+      "card_class": "MAGE",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "123416": {
+      "name": "Welcome Home!",
+      "rarity": "EPIC",
+      "card_class": "NEUTRAL",
+      "set": "EVENT",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "123481": {
+      "name": "Heartroot Stones",
+      "rarity": "COMMON",
+      "card_class": "DRUID",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "123493": {
+      "name": "Bashana Runetotem",
+      "rarity": "LEGENDARY",
+      "card_class": "DRUID",
+      "set": "CATACLYSM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "123570": {
+      "name": "Medivh's Triumph",
+      "rarity": "EPIC",
+      "card_class": "PRIEST",
+      "set": "CATACLYSM",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "123600": {
+      "name": "Obsessive Technician",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "123605": {
+      "name": "Rite of Twilight",
+      "rarity": "RARE",
+      "card_class": "ROGUE",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "123622": {
+      "name": "Convalescence",
+      "rarity": "COMMON",
+      "card_class": "PALADIN",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "123691": {
+      "name": "Sandfury Aura",
+      "rarity": "RARE",
+      "card_class": "PALADIN",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "123692": {
+      "name": "Arcane Flow",
+      "rarity": "RARE",
+      "card_class": "MAGE",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "124074": {
+      "name": "Tunneling Geomancer",
+      "rarity": "EPIC",
+      "card_class": "NEUTRAL",
+      "set": "EVENT",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "124079": {
+      "name": "Soothsayer",
+      "rarity": "RARE",
+      "card_class": "PRIEST",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "125442": {
+      "name": "Al'Akir, Lord of Storms",
+      "rarity": "LEGENDARY",
+      "card_class": "SHAMAN",
+      "set": "CATACLYSM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "125467": {
+      "name": "Deathwing, Worldbreaker",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "CATACLYSM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "125660": {
+      "name": "Vigilant Sentry",
+      "rarity": "RARE",
+      "card_class": "PALADIN",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "125803": {
+      "name": "Warptooth",
+      "rarity": "LEGENDARY",
+      "card_class": "WARRIOR",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "125914": {
+      "name": "Defias Smuggler",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "125988": {
+      "name": "Blackpaw's Whip",
+      "rarity": "COMMON",
+      "card_class": "ROGUE",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "125989": {
+      "name": "Aya, Lotus Kingpin",
+      "rarity": "LEGENDARY",
+      "card_class": "ROGUE",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "125993": {
+      "name": "Spiteful Chef",
+      "rarity": "EPIC",
+      "card_class": "DRUID",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "126002": {
+      "name": "Chainbreaker Hogger",
+      "rarity": "LEGENDARY",
+      "card_class": "WARRIOR",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "126045": {
+      "name": "Chef Neth'rek",
+      "rarity": "LEGENDARY",
+      "card_class": "DRUID",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "126055": {
+      "name": "Azalina Soulsever",
+      "rarity": "LEGENDARY",
+      "card_class": "PRIEST",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "126088": {
+      "name": "Shadow of Demise",
+      "rarity": "LEGENDARY",
+      "card_class": "ROGUE",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 1
+    },
+    "126097": {
+      "name": "Deadly Bribe",
+      "rarity": "EPIC",
+      "card_class": "ROGUE",
+      "set": "EVENT",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "126100": {
+      "name": "Crowd Control",
+      "rarity": "RARE",
+      "card_class": "WARRIOR",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "126109": {
+      "name": "Contraband Wands",
+      "rarity": "COMMON",
+      "card_class": "MAGE",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "126122": {
+      "name": "Mind Sweeper",
+      "rarity": "RARE",
+      "card_class": "PRIEST",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "126124": {
+      "name": "Unshackle Soul",
+      "rarity": "EPIC",
+      "card_class": "PRIEST",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "126125": {
+      "name": "Godfrey the Betrayer",
+      "rarity": "LEGENDARY",
+      "card_class": "WARLOCK",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "126129": {
+      "name": "Spire of Solitude",
+      "rarity": "EPIC",
+      "card_class": "WARLOCK",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "126135": {
+      "name": "Caged Cranium",
+      "rarity": "RARE",
+      "card_class": "WARLOCK",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "126205": {
+      "name": "Lethal Recipe",
+      "rarity": "RARE",
+      "card_class": "DRUID",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "126211": {
+      "name": "Irida Sinseeker",
+      "rarity": "LEGENDARY",
+      "card_class": "DEMONHUNTER",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "126221": {
+      "name": "Lotus Bookie",
+      "rarity": "COMMON",
+      "card_class": "ROGUE",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "126227": {
+      "name": "First Flame",
+      "rarity": "RARE",
+      "card_class": "MAGE",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "126243": {
+      "name": "Staff of Trickery",
+      "rarity": "LEGENDARY",
+      "card_class": "DRUID",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "126253": {
+      "name": "Tricksy Improviser",
+      "rarity": "EPIC",
+      "card_class": "MAGE",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "126365": {
+      "name": "Blood Doctor Thal'ena",
+      "rarity": "LEGENDARY",
+      "card_class": "DEATHKNIGHT",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "126407": {
+      "name": "Molten Gold",
+      "rarity": "COMMON",
+      "card_class": "SHAMAN",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "126410": {
+      "name": "Frostshatter",
+      "rarity": "RARE",
+      "card_class": "SHAMAN",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "126413": {
+      "name": "Stormfury",
+      "rarity": "EPIC",
+      "card_class": "SHAMAN",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "126416": {
+      "name": "Mug'Zee",
+      "rarity": "LEGENDARY",
+      "card_class": "SHAMAN",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "126477": {
+      "name": "The Unseen Atlas",
+      "rarity": "COMMON",
+      "card_class": "WARLOCK",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "126478": {
+      "name": "Shadow Rounds",
+      "rarity": "RARE",
+      "card_class": "WARLOCK",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "126600": {
+      "name": "Warden Maiev",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "126616": {
+      "name": "Judgment",
+      "rarity": "EPIC",
+      "card_class": "PALADIN",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "126617": {
+      "name": "Reinforcement Aura",
+      "rarity": "RARE",
+      "card_class": "PALADIN",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "126621": {
+      "name": "Commander Beatrix",
+      "rarity": "LEGENDARY",
+      "card_class": "PALADIN",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "126652": {
+      "name": "Holy Bola!",
+      "rarity": "COMMON",
+      "card_class": "PALADIN",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "126867": {
+      "name": "Undeath Sentence",
+      "rarity": "RARE",
+      "card_class": "PRIEST",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "126896": {
+      "name": "Holy Embrace",
+      "rarity": "COMMON",
+      "card_class": "PRIEST",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "126911": {
+      "name": "Emergency Surgery",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "126938": {
+      "name": "Low Security Wing",
+      "rarity": "EPIC",
+      "card_class": "SHAMAN",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "127014": {
+      "name": "Land Ho!",
+      "rarity": "RARE",
+      "card_class": "WARRIOR",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "127015": {
+      "name": "Hand Cannon",
+      "rarity": "RARE",
+      "card_class": "WARRIOR",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "127016": {
+      "name": "Blastpowder Engineer",
+      "rarity": "EPIC",
+      "card_class": "WARRIOR",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "127017": {
+      "name": "Hook n' Heave",
+      "rarity": "COMMON",
+      "card_class": "WARRIOR",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "127019": {
+      "name": "Captain Crowley",
+      "rarity": "LEGENDARY",
+      "card_class": "WARRIOR",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "127055": {
+      "name": "Disguised Operator",
+      "rarity": "EPIC",
+      "card_class": "ROGUE",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "127061": {
+      "name": "Haunt",
+      "rarity": "COMMON",
+      "card_class": "PRIEST",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "127065": {
+      "name": "Specter Specialist",
+      "rarity": "COMMON",
+      "card_class": "PRIEST",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "127067": {
+      "name": "Godfather Kazakus",
+      "rarity": "LEGENDARY",
+      "card_class": "WARLOCK",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "127068": {
+      "name": "Raith Van Geist",
+      "rarity": "LEGENDARY",
+      "card_class": "PRIEST",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "127088": {
+      "name": "Sky Raider",
+      "rarity": "COMMON",
+      "card_class": "WARRIOR",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "127092": {
+      "name": "Slime 'em!",
+      "rarity": "EPIC",
+      "card_class": "PRIEST",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "127099": {
+      "name": "Cannonmaster",
+      "rarity": "COMMON",
+      "card_class": "WARRIOR",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "127159": {
+      "name": "Cosmic Manifestations",
+      "rarity": "EPIC",
+      "card_class": "DEMONHUNTER",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "127319": {
+      "name": "Scarlet Recruiter",
+      "rarity": "RARE",
+      "card_class": "PALADIN",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "127688": {
+      "name": "Hijacked Securitybot",
+      "rarity": "COMMON",
+      "card_class": "SHAMAN",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "127946": {
+      "name": "Spiderling",
+      "rarity": "COMMON",
+      "card_class": "DRUID",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "128004": {
+      "name": "Concealing Confection",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "128215": {
+      "name": "Gargantuan Slitherer",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "128389": {
+      "name": "N'Zoth, Dream's End",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "128892": {
+      "name": "F3TCH3R",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "129137": {
+      "name": "Sun's Reckoning",
+      "rarity": "RARE",
+      "card_class": "PALADIN",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "129245": {
+      "name": "Archaedas",
+      "rarity": "LEGENDARY",
+      "card_class": "WARRIOR",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "129256": {
+      "name": "Entropic Rift",
+      "rarity": "COMMON",
+      "card_class": "PRIEST",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "129787": {
+      "name": "Cosmic Springs",
+      "rarity": "COMMON",
+      "card_class": "MAGE",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "129818": {
+      "name": "Treasure Fiend",
+      "rarity": "EPIC",
+      "card_class": "WARLOCK",
+      "set": "EVENT",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "129824": {
+      "name": "Kith'ix",
+      "rarity": "LEGENDARY",
+      "card_class": "WARLOCK",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "129837": {
+      "name": "Steward of the Vale",
+      "rarity": "COMMON",
+      "card_class": "DRUID",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "129839": {
+      "name": "Halls of Origination",
+      "rarity": "EPIC",
+      "card_class": "PALADIN",
+      "set": "BE",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "129888": {
+      "name": "Wanted Poster",
+      "rarity": "EPIC",
+      "card_class": "NEUTRAL",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "129889": {
+      "name": "Icebelt Magi",
+      "rarity": "EPIC",
+      "card_class": "MAGE",
+      "set": "BE",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "129893": {
+      "name": "Primordial Bear",
+      "rarity": "COMMON",
+      "card_class": "DRUID",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "129935": {
+      "name": "Setesh",
+      "rarity": "LEGENDARY",
+      "card_class": "WARRIOR",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "129938": {
+      "name": "Stone Gauntlet",
+      "rarity": "COMMON",
+      "card_class": "WARRIOR",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "129942": {
+      "name": "Show of Force",
+      "rarity": "RARE",
+      "card_class": "WARRIOR",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "129945": {
+      "name": "Drest'agath",
+      "rarity": "LEGENDARY",
+      "card_class": "ROGUE",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "129947": {
+      "name": "Forge of Origination",
+      "rarity": "RARE",
+      "card_class": "WARRIOR",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "129959": {
+      "name": "Watfin",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "EVENT",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "130089": {
+      "name": "Bloatray",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "130281": {
+      "name": "Ritual of C'Thun",
+      "rarity": "RARE",
+      "card_class": "WARLOCK",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "130285": {
+      "name": "Zakajz the Corruptor",
+      "rarity": "LEGENDARY",
+      "card_class": "WARLOCK",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "130315": {
+      "name": "Grafted Knight",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "130327": {
+      "name": "Amitut, Keeper of Amitus",
+      "rarity": "LEGENDARY",
+      "card_class": "PALADIN",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "130341": {
+      "name": "G'huun",
+      "rarity": "LEGENDARY",
+      "card_class": "DEATHKNIGHT",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "130395": {
+      "name": "Bloodfiend",
+      "rarity": "EPIC",
+      "card_class": "DEATHKNIGHT",
+      "set": "BE",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "130401": {
+      "name": "Elder Word: Foresight",
+      "rarity": "RARE",
+      "card_class": "PRIEST",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "130404": {
+      "name": "Elder Word: Flay",
+      "rarity": "COMMON",
+      "card_class": "PRIEST",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "130555": {
+      "name": "Scion of Insight",
+      "rarity": "RARE",
+      "card_class": "DEATHKNIGHT",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "130565": {
+      "name": "Fleshshape",
+      "rarity": "RARE",
+      "card_class": "DEATHKNIGHT",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "130567": {
+      "name": "Tol'vir Vanguard",
+      "rarity": "COMMON",
+      "card_class": "WARRIOR",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "130673": {
+      "name": "Oathbinder's Aura",
+      "rarity": "EPIC",
+      "card_class": "PALADIN",
+      "set": "BE",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "130769": {
+      "name": "Titanic Thrasher",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "130790": {
+      "name": "Witch's Apprentice",
+      "rarity": "COMMON",
+      "card_class": "SHAMAN",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "130871": {
+      "name": "Eyemaul",
+      "rarity": "COMMON",
+      "card_class": "SHAMAN",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "131008": {
+      "name": "Elemental of Madness",
+      "rarity": "RARE",
+      "card_class": "SHAMAN",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "131122": {
+      "name": "Humble Judgment",
+      "rarity": "COMMON",
+      "card_class": "PALADIN",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "131127": {
+      "name": "Fetid Devourer",
+      "rarity": "LEGENDARY",
+      "card_class": "DEATHKNIGHT",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "131232": {
+      "name": "Titan Sized",
+      "rarity": "RARE",
+      "card_class": "DRUID",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "131262": {
+      "name": "Tentacle Lash",
+      "rarity": "EPIC",
+      "card_class": "DEMONHUNTER",
+      "set": "BE",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "131356": {
+      "name": "Raptor Herald",
+      "rarity": "EPIC",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "131851": {
+      "name": "Y'Shaarj, Titan Bane",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "132339": {
+      "name": "C'Thun, Eye of the Empire",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "132346": {
+      "name": "Ritual of Excess",
+      "rarity": "EPIC",
+      "card_class": "WARLOCK",
+      "set": "BE",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "132347": {
+      "name": "Spawn of C'Thun",
+      "rarity": "RARE",
+      "card_class": "NEUTRAL",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "132547": {
+      "name": "Mastermind Yogg-Saron",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "132663": {
+      "name": "Arcane Seal",
+      "rarity": "EPIC",
+      "card_class": "DRUID",
+      "set": "EVENT",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "132669": {
+      "name": "Arrival of the Old Gods",
+      "rarity": "EPIC",
+      "card_class": "DEATHKNIGHT",
+      "set": "EVENT",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "132671": {
+      "name": "Arrival of the Titans",
+      "rarity": "EPIC",
+      "card_class": "MAGE",
+      "set": "EVENT",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "133415": {
+      "name": "Crystalline Golem",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    }
+  },
+  "decks": [
+    {
+      "id": "40753372",
+      "name": "Pure Paladin",
+      "card_class": "PALADIN",
+      "winrate": 0.61,
+      "deckstring": "AAECAZ8FCJyfBO6oB++oB/CoB+XBB+jBB6vGB53dBwvJoAS6lgfLqQfErge+sgfiwQfqwQeDwgfc1QeZ3QfX4gcAAQGa3Qed3QcAAA==",
+      "cards": {
+        "69532": 1,
+        "69705": 2,
+        "117562": 2,
+        "119918": 1,
+        "120011": 2,
+        "120644": 2,
+        "121150": 2,
+        "123106": 2,
+        "123109": 1,
+        "123112": 1,
+        "123114": 2,
+        "123139": 2,
+        "123691": 1,
+        "125660": 2,
+        "126617": 2,
+        "126621": 1,
+        "127319": 2
+      }
+    },
+    {
+      "id": "42933774",
+      "name": "Zee Shaman",
+      "card_class": "SHAMAN",
+      "winrate": 0.598,
+      "deckstring": "AAECAaoICNOeBsODB/SqB9C/B4LUB5vUB9DbB4jdBwvt5gbXlwfgnQftrAexsAePvgfJwAfI5Qfm/Qe3/gfA/wcAAA==",
+      "cards": {
+        "102227": 1,
+        "111469": 2,
+        "115139": 1,
+        "117719": 2,
+        "118496": 2,
+        "120180": 1,
+        "120429": 2,
+        "120881": 2,
+        "122639": 2,
+        "122832": 1,
+        "122953": 2,
+        "125442": 1,
+        "125467": 1,
+        "126416": 1,
+        "126600": 1,
+        "127688": 2,
+        "130790": 2,
+        "130871": 2,
+        "131008": 2
+      }
+    },
+    {
+      "id": "43734941",
+      "name": "Chef Druid",
+      "card_class": "DRUID",
+      "winrate": 0.595,
+      "deckstring": "AAECAZICBN3YB/zuB+X2B6f3Bw31gQfXlwfIrgeqrwfWwAffwAep2Af92QfK5wet9gep+AeggQicgggAAA==",
+      "cards": {
+        "114933": 2,
+        "117719": 2,
+        "120648": 2,
+        "120746": 2,
+        "122966": 2,
+        "122975": 2,
+        "125993": 2,
+        "126045": 1,
+        "126205": 2,
+        "127946": 2,
+        "128892": 1,
+        "129837": 2,
+        "129893": 1,
+        "129959": 1,
+        "130089": 2,
+        "131232": 2,
+        "131356": 2
+      }
+    },
+    {
+      "id": "43062995",
+      "name": "Zee C'Thun Shaman",
+      "card_class": "SHAMAN",
+      "winrate": 0.5920000000000001,
+      "deckstring": "AAECAaoICMODB4++B9C/B4LUB5vUB9DbB4jdB/OJCAvt5gbgnQexsAe1wAfJwAfI5QfX6Qfm/Qe3/gfA/wf7iQgAAA==",
+      "cards": {
+        "111469": 2,
+        "115139": 1,
+        "118496": 2,
+        "120881": 2,
+        "122639": 1,
+        "122832": 1,
+        "122933": 2,
+        "122953": 2,
+        "125442": 1,
+        "125467": 1,
+        "126416": 1,
+        "126600": 1,
+        "127688": 2,
+        "128215": 2,
+        "130790": 2,
+        "130871": 2,
+        "131008": 2,
+        "132339": 1,
+        "132347": 2
+      }
+    },
+    {
+      "id": "43693381",
+      "name": "C'Thun Druid",
+      "card_class": "DRUID",
+      "winrate": 0.591,
+      "deckstring": "AAECAZICDKn1BqGBB5KDB8ODB6+HB6yIB4KYB7iyB+DAB+XEB6PaB/OJCAmunwSqrwesrwfosQe+sgfXwAfX6Qf7iQi3jAgAAA==",
+      "cards": {
+        "69550": 2,
+        "113321": 1,
+        "114849": 1,
+        "115090": 1,
+        "115139": 1,
+        "115631": 1,
+        "115756": 1,
+        "117762": 1,
+        "120746": 2,
+        "120748": 2,
+        "121064": 2,
+        "121144": 1,
+        "121150": 2,
+        "122967": 2,
+        "122976": 1,
+        "123493": 1,
+        "126243": 1,
+        "128215": 2,
+        "132339": 1,
+        "132347": 2,
+        "132663": 2
+      }
+    },
+    {
+      "id": "43129527",
+      "name": "Yogg Warrior",
+      "card_class": "WARRIOR",
+      "winrate": 0.586,
+      "deckstring": "AAECAQcG69YHstgHq+AH3fEHj/cHw4sIDOPmBqWFB8eHB+iHB5XCB5vCB5zCB6ngB/vgB5L3B5v3B4f8BwAA",
+      "cards": {
+        "111459": 2,
+        "115365": 2,
+        "115655": 2,
+        "115688": 2,
+        "123157": 2,
+        "123163": 2,
+        "123164": 2,
+        "125803": 1,
+        "126002": 1,
+        "127017": 2,
+        "127019": 1,
+        "127099": 2,
+        "129245": 1,
+        "129935": 1,
+        "129938": 2,
+        "129947": 2,
+        "130567": 2,
+        "132547": 1
+      }
+    },
+    {
+      "id": "41742312",
+      "name": "Pirate Warrior",
+      "card_class": "WARRIOR",
+      "winrate": 0.583,
+      "deckstring": "AAECAQcEt60H69YHstgHq+AHDa+gBOPmBqWFB+iHB5XCB5vCB5zCB6bgB6fgB6jgB6ngB/DgB/vgBwAA",
+      "cards": {
+        "69679": 2,
+        "111459": 2,
+        "115365": 2,
+        "115688": 2,
+        "120503": 1,
+        "123157": 2,
+        "123163": 2,
+        "123164": 2,
+        "125803": 1,
+        "126002": 1,
+        "127014": 2,
+        "127015": 2,
+        "127016": 2,
+        "127017": 2,
+        "127019": 1,
+        "127088": 2,
+        "127099": 2
+      }
+    },
+    {
+      "id": "43304272",
+      "name": "Void C'Thun DH",
+      "card_class": "DEMONHUNTER",
+      "winrate": 0.583,
+      "deckstring": "AAECAea5AwSongbDgweD2gfziQgN4fgF0J4G3v8G/oMHqocHtpcHzpsHm7AHlb8Ht+EH1+kHvoEI+4kIAAA=",
+      "cards": {
+        "97377": 2,
+        "102184": 1,
+        "102224": 2,
+        "114654": 2,
+        "115139": 1,
+        "115198": 2,
+        "115626": 2,
+        "117686": 2,
+        "118222": 2,
+        "120859": 2,
+        "122773": 2,
+        "126211": 1,
+        "127159": 2,
+        "128215": 2,
+        "131262": 2,
+        "132339": 1,
+        "132347": 2
+      }
+    },
+    {
+      "id": "42970088",
+      "name": "Infinity Paladin",
+      "card_class": "PALADIN",
+      "winrate": 0.5660000000000001,
+      "deckstring": "AAECAZ8FAtedB+CdBw7unwStoATJoASh1ATTngbP/gabqQftrAe/sgfBsgeY3Qe83Qfx8AeygAgAAA==",
+      "cards": {
+        "69614": 2,
+        "69677": 2,
+        "69705": 2,
+        "76321": 2,
+        "102227": 2,
+        "114511": 2,
+        "118487": 1,
+        "118496": 1,
+        "119963": 2,
+        "120429": 2,
+        "121151": 2,
+        "121153": 2,
+        "126616": 2,
+        "126652": 2,
+        "129137": 2,
+        "131122": 2
+      }
+    },
+    {
+      "id": "43427920",
+      "name": "Quest Priest",
+      "card_class": "PRIEST",
+      "winrate": 0.565,
+      "deckstring": "AAECAa0GBqiWB5PfB9XgB9ngB9zgB4XrBwyFnwTFlAfkngfSrwebvweyxQevyQew3wf04Afo8Qfh+gfk+gcAAA==",
+      "cards": {
+        "69509": 2,
+        "117317": 2,
+        "117544": 1,
+        "118628": 2,
+        "120786": 2,
+        "122779": 2,
+        "123570": 2,
+        "124079": 2,
+        "126867": 1,
+        "126896": 2,
+        "127061": 1,
+        "127065": 1,
+        "127068": 1,
+        "127092": 2,
+        "128389": 1,
+        "129256": 2,
+        "130401": 2,
+        "130404": 2
+      }
+    },
+    {
+      "id": "43172929",
+      "name": "Mug Shaman",
+      "card_class": "SHAMAN",
+      "winrate": 0.563,
+      "deckstring": "AAECAaoIAq+fBNDbBw7RmwfQnQfwqgf8rQe8sQfDwAfTwAf3wAfH2wfK2wfN2wfa3wfg9ge3/gcAAA==",
+      "cards": {
+        "69551": 1,
+        "118225": 2,
+        "118480": 2,
+        "120176": 2,
+        "120572": 2,
+        "121020": 2,
+        "122947": 2,
+        "122963": 2,
+        "122999": 2,
+        "126407": 2,
+        "126410": 2,
+        "126413": 2,
+        "126416": 1,
+        "126938": 2,
+        "129888": 2,
+        "130871": 2
+      }
+    },
+    {
+      "id": "42646511",
+      "name": "Holy Paladin",
+      "card_class": "PALADIN",
+      "winrate": 0.5579999999999999,
+      "deckstring": "AAECAZ8FBLSBB8ODB5f6B8OLCA2cnwTunwSF/gXP/gbI/wbLqQfErge+sgfmxQfx8Aev9gfx/AeygAgAAA==",
+      "cards": {
+        "69532": 2,
+        "69614": 2,
+        "98053": 2,
+        "114511": 2,
+        "114632": 2,
+        "114868": 1,
+        "115139": 1,
+        "120011": 2,
+        "120644": 2,
+        "121150": 2,
+        "123622": 2,
+        "129137": 2,
+        "129839": 2,
+        "130327": 1,
+        "130673": 2,
+        "131122": 2,
+        "132547": 1
+      }
+    },
+    {
+      "id": "43176383",
+      "name": "Blood DK",
+      "card_class": "DEATHKNIGHT",
+      "winrate": 0.557,
+      "deckstring": "AAECAfHhBAaCmAfSrgeb1Ael+ge3gAiLhggMh/YE/fwGgf0GloIHk5UHupUH0MUHhOgHi/oH2/oH+/sHvYwIAAA=",
+      "cards": {
+        "80647": 2,
+        "114301": 2,
+        "114305": 2,
+        "114966": 2,
+        "117395": 2,
+        "117434": 2,
+        "117762": 1,
+        "120658": 1,
+        "123600": 2,
+        "125467": 1,
+        "128004": 2,
+        "130315": 2,
+        "130341": 1,
+        "130395": 2,
+        "130555": 2,
+        "131127": 1,
+        "131851": 1,
+        "132669": 2
+      }
+    },
+    {
+      "id": "43400330",
+      "name": "Quest Priest",
+      "card_class": "PRIEST",
+      "winrate": 0.555,
+      "deckstring": "AAECAa0GBKiWB7DfB9zgB4XrBw2FnwTFlAfkngfSrwebvweyxQevyQeT3wfV4AfZ4Af04Afo8Qfh+gcAAA==",
+      "cards": {
+        "69509": 2,
+        "117317": 2,
+        "117544": 1,
+        "118628": 2,
+        "120786": 2,
+        "122779": 2,
+        "123570": 2,
+        "124079": 2,
+        "126867": 2,
+        "126896": 1,
+        "127061": 2,
+        "127065": 2,
+        "127068": 1,
+        "127092": 2,
+        "128389": 1,
+        "129256": 2,
+        "130401": 2
+      }
+    },
+    {
+      "id": "42999802",
+      "name": "Lo'Gosh Warrior",
+      "card_class": "WARRIOR",
+      "winrate": 0.552,
+      "deckstring": "AAECAQcIw4MHm6UHnaUHnqUHstgHhesH3fEHj/cHC4agBI7UBMeHB/yvB4+xB9CyB7DBB5zCB5v3B4f8B6eSCAAA",
+      "cards": {
+        "69638": 2,
+        "76302": 2,
+        "115139": 1,
+        "115655": 2,
+        "119451": 1,
+        "120828": 2,
+        "120975": 2,
+        "121168": 2,
+        "123056": 2,
+        "123164": 2,
+        "126002": 1,
+        "128389": 1,
+        "129245": 1,
+        "129935": 1,
+        "129947": 2,
+        "130567": 2,
+        "133415": 2
+      }
+    },
+    {
+      "id": "41078309",
+      "name": "Thief Priest",
+      "card_class": "PRIEST",
+      "winrate": 0.5479999999999999,
+      "deckstring": "AAECAa0GBPypB4CqB4SqB+fYBwjwnwSg+wbD/waFhgedrQevyQeq2Qes2QcAAA==",
+      "cards": {
+        "69616": 2,
+        "114080": 2,
+        "114627": 2,
+        "115461": 2,
+        "120060": 1,
+        "120477": 2,
+        "124079": 2,
+        "126055": 1,
+        "126122": 2,
+        "126124": 2
+      }
+    },
+    {
+      "id": "42559124",
+      "name": "AYAYA Rogue",
+      "card_class": "ROGUE",
+      "winrate": 0.552,
+      "deckstring": "AAECAaIHCMODB4aoB4eoB4ioB+WvB6XYB4jZB8OLCAuRnwT3nwTZogaQgwfBlwe0wQfFwQfVxQek2AeR2QeN2gcAAA==",
+      "cards": {
+        "69521": 2,
+        "69623": 2,
+        "102745": 2,
+        "115088": 2,
+        "115139": 1,
+        "117697": 2,
+        "119814": 1,
+        "120805": 1,
+        "123060": 2,
+        "123077": 2,
+        "123605": 2,
+        "125988": 2,
+        "125989": 1,
+        "126088": 1,
+        "126097": 2,
+        "126221": 2,
+        "132547": 1
+      }
+    },
+    {
+      "id": "43304938",
+      "name": "Void C'Thun DH",
+      "card_class": "DEMONHUNTER",
+      "winrate": 0.5529999999999999,
+      "deckstring": "AAECAea5AwTDgweD2gen9wfziQgN4fgF0J4G3v8G/oMHqocHtpcHzpsHm7AHlb8Ht+EH1+kHvoEI+4kIAAA=",
+      "cards": {
+        "97377": 2,
+        "102224": 2,
+        "114654": 2,
+        "115139": 1,
+        "115198": 2,
+        "115626": 2,
+        "117686": 2,
+        "118222": 2,
+        "120859": 2,
+        "122773": 2,
+        "126211": 1,
+        "127159": 2,
+        "128215": 2,
+        "129959": 1,
+        "131262": 2,
+        "132339": 1,
+        "132347": 2
+      }
+    },
+    {
+      "id": "43010142",
+      "name": "BFU Vyranoth DK",
+      "card_class": "DEATHKNIGHT",
+      "winrate": 0.545,
+      "deckstring": "AAECAfHhBA6z9wTRngbX5Qal/AaB/QaXggfDgweCmAfSrgfisQePwged2we/3weLhggIh/YEupUHjr8Hk78H+/sHhfwH0f0HvYwIAAA=",
+      "cards": {
+        "80647": 2,
+        "80819": 1,
+        "102225": 1,
+        "111319": 1,
+        "114213": 1,
+        "114305": 1,
+        "114967": 1,
+        "115139": 1,
+        "117434": 2,
+        "117762": 1,
+        "120658": 1,
+        "121058": 1,
+        "122766": 2,
+        "122771": 2,
+        "123151": 1,
+        "126365": 1,
+        "126911": 1,
+        "130555": 2,
+        "130565": 2,
+        "130769": 2,
+        "131851": 1,
+        "132669": 2
+      }
+    },
+    {
+      "id": "43603292",
+      "name": "XL Rafaamlock",
+      "card_class": "WARLOCK",
+      "winrate": 0.539,
+      "deckstring": "AAECAf0GEMODB4ilB4mlB4qlB5GlB5OlB5SlB5WlB5alB5elB5qlB63ZB9vgB6D2B+35B8OLCAyPnwTTngaEmQeTvgfgvgex2Qe32QeN3AeO3Aea9gfp+Qf6iQgAAA==",
+      "cards": {
+        "69519": 2,
+        "102227": 2,
+        "115139": 1,
+        "117892": 2,
+        "119432": 1,
+        "122643": 2,
+        "122720": 2,
+        "126125": 1,
+        "126129": 2,
+        "126135": 2,
+        "126477": 2,
+        "126478": 2,
+        "127067": 1,
+        "129818": 2,
+        "129824": 1,
+        "130281": 2,
+        "130285": 1,
+        "132346": 2,
+        "132547": 1
+      }
+    },
+    {
+      "id": "43125939",
+      "name": "Burn Mage",
+      "card_class": "MAGE",
+      "winrate": 0.5379999999999999,
+      "deckstring": "AAECAf0EBLKHB7OHB4i+B+H2Bw35mwfopQeLsQfWsgfWvAeSxAesxgeqyQed2QeT2get2gf79Qe/jAgAAA==",
+      "cards": {
+        "115634": 1,
+        "115635": 1,
+        "118265": 2,
+        "119528": 2,
+        "120971": 2,
+        "121174": 2,
+        "122454": 2,
+        "122632": 1,
+        "123410": 2,
+        "123692": 2,
+        "124074": 2,
+        "126109": 2,
+        "126227": 2,
+        "126253": 2,
+        "129787": 2,
+        "129889": 1,
+        "132671": 2
+      }
+    },
+    {
+      "id": "43344654",
+      "name": "Quest Warrior",
+      "card_class": "WARRIOR",
+      "winrate": 0.47700000000000004,
+      "deckstring": "AAECAQcK0Z4GqfUGw4MH1JcHhJ0HucMHstgH3fEHj/cHi4YICoagBI7UBOiHB/yvB4+xB7DBB5zCB5TZB5b3B4f8BwAA",
+      "cards": {
+        "69638": 2,
+        "76302": 2,
+        "102225": 1,
+        "113321": 1,
+        "115139": 1,
+        "115688": 2,
+        "117716": 1,
+        "118404": 1,
+        "120828": 2,
+        "120975": 2,
+        "123056": 2,
+        "123164": 2,
+        "123321": 1,
+        "126002": 1,
+        "126100": 2,
+        "129245": 1,
+        "129935": 1,
+        "129942": 2,
+        "130567": 2,
+        "131851": 1
+      }
+    },
+    {
+      "id": "43566032",
+      "name": "N'Zoth Rogue",
+      "card_class": "ROGUE",
+      "winrate": 0.451,
+      "deckstring": "AAECAaIHCOylB4aoB4eoB4ioB6XYB4jZB4XrB5n3BwuRnwT3nwTO/ga+hwfBlwe0wQfVxQfa1weN2gfP4AenkggAAA==",
+      "cards": {
+        "69521": 2,
+        "69623": 2,
+        "114510": 2,
+        "115646": 2,
+        "117697": 2,
+        "119532": 1,
+        "119814": 1,
+        "123060": 2,
+        "123605": 2,
+        "125914": 2,
+        "125989": 1,
+        "126088": 1,
+        "126221": 2,
+        "127055": 2,
+        "128389": 1,
+        "129945": 1,
+        "133415": 2
+      }
+    },
+    {
+      "id": "43731180",
+      "name": "C'Thun Druid Standard",
+      "card_class": "DRUID",
+      "winrate": 0.514,
+      "deckstring": "AAECAZICDKn1BsODB6+HB5CXB/ioB/moB/qoB+DAB5jEB+XEB6PaB/OJCAmunwSIgweqrwesrwe+sgfXwAfZxAf7iQi3jAgAAA==",
+      "cards": {
+        "69550": 2,
+        "113321": 1,
+        "115080": 2,
+        "115139": 1,
+        "115631": 1,
+        "117648": 1,
+        "119928": 1,
+        "120746": 2,
+        "120748": 2,
+        "121150": 2,
+        "122967": 2,
+        "122976": 1,
+        "123416": 1,
+        "123481": 2,
+        "123493": 1,
+        "126243": 1,
+        "132339": 1,
+        "132347": 2,
+        "132663": 2
+      }
+    },
+    {
+      "id": "43726545",
+      "name": "Blood DK",
+      "card_class": "DEATHKNIGHT",
+      "winrate": 0.514,
+      "deckstring": "AAECAfHhBAqH9gTDgweDigeCmAfzmwfSrgeb1Ael+ge3gAiLhggK/fwGgf0GloIHupUH0MUHhOgHi/oH2/oH+/sHvYwIAAA=",
+      "cards": {
+        "80647": 1,
+        "114301": 2,
+        "114305": 2,
+        "114966": 2,
+        "115139": 1,
+        "115971": 1,
+        "117434": 2,
+        "117762": 1,
+        "118259": 1,
+        "120658": 1,
+        "123600": 2,
+        "125467": 1,
+        "128004": 2,
+        "130315": 2,
+        "130341": 1,
+        "130395": 2,
+        "130555": 2,
+        "131127": 1,
+        "131851": 1,
+        "132669": 2
+      }
+    }
+  ],
+  "player": {
+    "profile": "beginner",
+    "budget": 3200,
+    "max_decks": 3,
+    "owned_cards": {
+      "69532": 2,
+      "69705": 2,
+      "102227": 2,
+      "111469": 2,
+      "120180": 1,
+      "120429": 2,
+      "120881": 2,
+      "130790": 2,
+      "131356": 2,
+      "69550": 2,
+      "111459": 2,
+      "69679": 2,
+      "127088": 2,
+      "97377": 2,
+      "102184": 1,
+      "102224": 2,
+      "69614": 2,
+      "69677": 2,
+      "76321": 2,
+      "69509": 2,
+      "120786": 2,
+      "69551": 2,
+      "120572": 2,
+      "98053": 2,
+      "80647": 2,
+      "117395": 2,
+      "69638": 2,
+      "76302": 2,
+      "69616": 2,
+      "69521": 2,
+      "69623": 2,
+      "102745": 2,
+      "126088": 1,
+      "80819": 2,
+      "102225": 2,
+      "111319": 2,
+      "69519": 2,
+      "120971": 2,
+      "126227": 2,
+      "115971": 2
+    },
+    "mode": "standard",
+    "conquest_lambda": 0.0
+  },
+  "matchups": null
+}
