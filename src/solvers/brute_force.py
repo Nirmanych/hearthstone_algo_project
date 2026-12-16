@@ -17,7 +17,7 @@ def _set_cost(instance: dict[str, Any], deck_ids: list[str]) -> tuple[int, dict[
     return cost, crafted
 
 
-def solve(instance: dict[str, Any], time_limit: float | None = None, seed: int | None = None, ) -> dict[str, Any]:
+def solve(instance: dict[str, Any], time_limit: float | None = None, seed: int | None = None) -> dict[str, Any]:
     t0 = time.perf_counter()
     budget = instance["player"]["budget"]
     raw_max_k = instance["player"]["max_decks"]
