@@ -146,6 +146,68 @@ def compute_budget_curve(
     return pd.DataFrame(rows)
 
 
+@st.cache_data(show_spinner=False)
+def _load_base_instance(dataset_key: tuple[Any, ...]) -> dict[str, Any]:
+    if dataset_key[0] == "real":
+        return load_instance(Path(dataset_key[1]))
+    _, syn_decks, syn_cards, syn_profile, syn_seed = dataset_key
+    return generate_instance(
+        num_decks=int(syn_decks),
+        num_cards=int(syn_cards),
+        profile=str(syn_profile),
+        seed=int(syn_seed),
+    )
+
+
+@st.cache_data(show_spinner=False)
+def _solve_cached(
+    dataset_key: tuple[Any, ...],
+    budget: int,
+    max_decks: int | None,
+    own_core: bool,
+    solver_name: str,
+    solver_seed: int,
+) -> tuple[dict[str, Any], dict[str, Any], list[str]]:
+    base_instance = _load_base_instance(dataset_key)
+    effective_instance = build_effective_instance(
+        base_instance,
+        budget=budget,
+        max_decks=max_decks,
+        own_core=own_core,
+    )
+    solver_fn = discover_solvers()[solver_name]
+    solution = solver_fn(effective_instance, seed=solver_seed)
+    validation_errors = validate_solution(effective_instance, solution)
+    return effective_instance, solution, validation_errors
+
+
+@st.cache_data(show_spinner=False)
+def _budget_curve_cached(
+    dataset_key: tuple[Any, ...],
+    current_budget: int,
+    max_decks: int | None,
+    own_core: bool,
+    solver_name: str,
+    solver_seed: int,
+    steps: int = 20,
+) -> pd.DataFrame:
+    base_instance = _load_base_instance(dataset_key)
+    effective_instance = build_effective_instance(
+        base_instance,
+        budget=current_budget,
+        max_decks=max_decks,
+        own_core=own_core,
+    )
+    solver_fn = discover_solvers()[solver_name]
+    return compute_budget_curve(
+        effective_instance,
+        solver_fn,
+        current_budget=current_budget,
+        seed=solver_seed,
+        steps=steps,
+    )
+
+
 def _inject_styles() -> None:
     st.markdown(
         """
@@ -221,8 +283,15 @@ def _render_kpi_row(
     total_wr = float(solution["total_winrate"])
     avg_wr = (total_wr / selected_count * 100.0) if selected_count else 0.0
 
-    saved_dust = int(solution.get("extra", {}).get("dust_saved_by_sharing", 0))
-    standalone_dust = int(solution.get("extra", {}).get("standalone_dust", total_dust))
+    decks_by_id = {d["id"]: d for d in instance["decks"]}
+    cards_meta = instance["cards"]
+    owned = instance["player"]["owned_cards"]
+    standalone_dust = sum(
+        deck_autonomous_cost(decks_by_id[did], cards_meta, owned)
+        for did in solution["selected_decks"]
+        if did in decks_by_id
+    )
+    saved_dust = max(0, standalone_dust - total_dust)
     saved_pct = (saved_dust / standalone_dust * 100.0) if standalone_dust > 0 else 0.0
 
     max_decks = instance["player"]["max_decks"]
@@ -413,14 +482,16 @@ def _render_budget_curve_tab(
     current_budget: int,
     seed: int,
     lang: str = "ru",
+    curve_df: pd.DataFrame | None = None,
 ) -> None:
     st.subheader(t(lang, "curve_subheader"))
-    curve_df = compute_budget_curve(
-        instance,
-        solver_fn,
-        current_budget=current_budget,
-        seed=seed,
-    )
+    if curve_df is None:
+        curve_df = compute_budget_curve(
+            instance,
+            solver_fn,
+            current_budget=current_budget,
+            seed=seed,
+        )
 
     fig = go.Figure()
     fig.add_trace(
@@ -575,6 +646,7 @@ def main() -> None:
                 help="Русский",
             ):
                 st.session_state["ui_lang"] = "ru"
+                st.session_state.pop("main_tabs_ru", None)
                 st.rerun()
         with flag_col_en:
             if st.button(
@@ -585,6 +657,7 @@ def main() -> None:
                 help="English",
             ):
                 st.session_state["ui_lang"] = "en"
+                st.session_state.pop("main_tabs_en", None)
                 st.rerun()
         lang = st.session_state["ui_lang"]
 
@@ -604,7 +677,11 @@ def main() -> None:
             if not META_SNAPSHOT_PATH.exists():
                 st.error(t(lang, "file_not_found", path=META_SNAPSHOT_PATH))
                 st.stop()
-            base_instance = load_instance(META_SNAPSHOT_PATH)
+            dataset_key: tuple[Any, ...] = (
+                "real",
+                str(META_SNAPSHOT_PATH),
+                META_SNAPSHOT_PATH.stat().st_mtime_ns,
+            )
             own_core = st.checkbox(
                 t(lang, "own_core"),
                 value=True,
@@ -623,12 +700,7 @@ def main() -> None:
             syn_seed = int(
                 st.number_input(t(lang, "syn_seed"), min_value=0, max_value=999999, value=42, step=1, key="opt_syn_seed")
             )
-            base_instance = generate_instance(
-                num_decks=syn_decks,
-                num_cards=syn_cards,
-                profile=syn_profile,
-                seed=syn_seed,
-            )
+            dataset_key = ("synthetic", syn_decks, syn_cards, syn_profile, syn_seed)
             own_core = True
 
         st.divider()
@@ -651,15 +723,23 @@ def main() -> None:
             st.number_input(t(lang, "solver_seed"), min_value=0, max_value=999999, value=42, step=1, key="opt_solver_seed")
         )
 
-    effective_instance = build_effective_instance(
-        base_instance,
-        budget=budget,
-        max_decks=max_decks,
-        own_core=own_core,
+    effective_instance, solution, validation_errors = _solve_cached(
+        dataset_key,
+        budget,
+        max_decks,
+        own_core,
+        solver_name,
+        solver_seed,
     )
     solver_fn = solvers[solver_name]
-    solution = solver_fn(effective_instance, seed=solver_seed)
-    validation_errors = validate_solution(effective_instance, solution)
+    curve_df = _budget_curve_cached(
+        dataset_key,
+        budget,
+        max_decks,
+        own_core,
+        solver_name,
+        solver_seed,
+    )
 
     st.title(t(lang, "app_title"))
     meta = effective_instance["meta"]
@@ -681,8 +761,25 @@ def main() -> None:
     _render_kpi_row(effective_instance, solution, validation_errors, lang=lang)
     st.write("")
 
+    tab_ids = ("portfolio", "curve", "dataset")
+    tab_labels = [t(lang, "tab_portfolio"), t(lang, "tab_curve"), t(lang, "tab_dataset")]
+    label_to_id = dict(zip(tab_labels, tab_ids))
+    id_to_label = dict(zip(tab_ids, tab_labels))
+
+    st.session_state.setdefault("active_tab", "portfolio")
+    tabs_key = f"main_tabs_{lang}"
+
+    def _sync_active_tab(widget_key: str, mapping: dict[str, str]) -> None:
+        selected = st.session_state.get(widget_key)
+        if selected in mapping:
+            st.session_state["active_tab"] = mapping[selected]
+
     tab_portfolio, tab_curve, tab_dataset = st.tabs(
-        [t(lang, "tab_portfolio"), t(lang, "tab_curve"), t(lang, "tab_dataset")]
+        tab_labels,
+        default=id_to_label[st.session_state["active_tab"]],
+        key=tabs_key,
+        on_change=_sync_active_tab,
+        args=(tabs_key, label_to_id),
     )
     with tab_portfolio:
         _render_portfolio_tab(effective_instance, solution, lang=lang)
@@ -693,6 +790,7 @@ def main() -> None:
             current_budget=budget,
             seed=solver_seed,
             lang=lang,
+            curve_df=curve_df,
         )
     with tab_dataset:
         _render_dataset_tab(effective_instance, solution, lang=lang)
