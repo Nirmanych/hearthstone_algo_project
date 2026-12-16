@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import importlib
+import math
 import sys
 from collections import Counter
 from collections.abc import Callable
@@ -46,6 +47,7 @@ from src.solvers.greedy import solve as greedy_solve  # noqa: E402
 SolverFn = Callable[..., dict[str, Any]]
 
 META_SNAPSHOT_PATH = PROJECT_ROOT / "data" / "processed" / "meta_snapshot.json"
+COMPARE_TIME_LIMIT_SEC = 3.0
 
 SOLVER_LABELS: dict[str, str] = {
     "greedy": "Greedy (Heap SUKP Baseline)",
@@ -55,6 +57,16 @@ SOLVER_LABELS: dict[str, str] = {
     "bnb": "Branch & Bound (Exact)",
     "sa": "Simulated Annealing",
     "ga": "Genetic Algorithm",
+}
+
+SHORT_SOLVER_LABELS: dict[str, str] = {
+    "greedy": "Greedy",
+    "milp": "MILP",
+    "lp": "LP Relaxation",
+    "brute_force": "Brute Force",
+    "bnb": "Branch & Bound",
+    "sa": "Sim. Annealing",
+    "ga": "Genetic Alg.",
 }
 
 RARITY_COLORS: dict[str, str] = {
@@ -208,6 +220,75 @@ def _budget_curve_cached(
     )
 
 
+def _compute_savings(
+    instance: dict[str, Any],
+    selected_decks: list[str],
+    total_dust: int,
+) -> tuple[int, int, float]:
+    """Return (standalone_dust, saved_dust, saved_pct) for a selected portfolio."""
+    decks_by_id = {d["id"]: d for d in instance["decks"]}
+    cards_meta = instance["cards"]
+    owned = instance["player"]["owned_cards"]
+    standalone_dust = sum(
+        deck_autonomous_cost(decks_by_id[did], cards_meta, owned)
+        for did in selected_decks
+        if did in decks_by_id
+    )
+    saved_dust = max(0, standalone_dust - total_dust)
+    saved_pct = (saved_dust / standalone_dust * 100.0) if standalone_dust > 0 else 0.0
+    return standalone_dust, saved_dust, saved_pct
+
+
+@st.cache_data(show_spinner=False)
+def _compare_solvers_cached(
+    dataset_key: tuple[Any, ...],
+    budget: int,
+    max_decks: int | None,
+    own_core: bool,
+    solver_seed: int,
+    time_limit: float = COMPARE_TIME_LIMIT_SEC,
+) -> list[dict[str, Any]]:
+    """Run all discovered solvers on the same effective instance and collect benchmark metrics."""
+    base_instance = _load_base_instance(dataset_key)
+    effective_instance = build_effective_instance(
+        base_instance,
+        budget=budget,
+        max_decks=max_decks,
+        own_core=own_core,
+    )
+    rows: list[dict[str, Any]] = []
+    for name, fn in discover_solvers().items():
+        sol = fn(copy.deepcopy(effective_instance), time_limit=time_limit, seed=solver_seed)
+        errors = validate_solution(effective_instance, sol)
+        total_dust = int(sol["total_dust"])
+        total_wr = float(sol["total_winrate"])
+        selected = list(sol["selected_decks"])
+        standalone_dust, saved_dust, saved_pct = _compute_savings(
+            effective_instance, selected, total_dust
+        )
+        wr_per_1k = (total_wr / (total_dust / 1000.0)) if total_dust > 0 else 0.0
+        rows.append(
+            {
+                "solver": name,
+                "label": SOLVER_LABELS.get(name, name),
+                "status": str(sol["status"]),
+                "is_valid": len(errors) == 0,
+                "total_winrate": total_wr,
+                "runtime_ms": float(sol["runtime_sec"]) * 1000.0,
+                "num_decks": len(selected),
+                "total_dust": total_dust,
+                "standalone_dust": standalone_dust,
+                "saved_dust": saved_dust,
+                "saved_pct": saved_pct,
+                "wr_per_1k_dust": wr_per_1k,
+                "upper_bound": sol.get("upper_bound"),
+                "selected_decks": selected,
+                "extra": dict(sol.get("extra") or {}),
+            }
+        )
+    return rows
+
+
 def _inject_styles() -> None:
     st.markdown(
         """
@@ -222,7 +303,15 @@ def _inject_styles() -> None:
             border: 1px solid #263140;
             border-radius: 10px;
             padding: 14px 16px;
-            min-height: 112px;
+            min-height: 122px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          }
+          [data-testid="stHorizontalBlock"]:has(.kpi-card) [data-testid="stElementContainer"],
+          [data-testid="stHorizontalBlock"]:has(.kpi-card) [data-testid="stMarkdownContainer"] {
+            height: 100%;
           }
           .kpi-label {
             font-size: 12px;
@@ -244,6 +333,8 @@ def _inject_styles() -> None:
             color: #94A3B8;
             margin-top: 4px;
             font-variant-numeric: tabular-nums;
+            overflow-wrap: break-word;
+            word-break: normal;
           }
           .deck-card {
             background: #151C24;
@@ -283,16 +374,9 @@ def _render_kpi_row(
     total_wr = float(solution["total_winrate"])
     avg_wr = (total_wr / selected_count * 100.0) if selected_count else 0.0
 
-    decks_by_id = {d["id"]: d for d in instance["decks"]}
-    cards_meta = instance["cards"]
-    owned = instance["player"]["owned_cards"]
-    standalone_dust = sum(
-        deck_autonomous_cost(decks_by_id[did], cards_meta, owned)
-        for did in solution["selected_decks"]
-        if did in decks_by_id
+    _, saved_dust, saved_pct = _compute_savings(
+        instance, solution["selected_decks"], total_dust
     )
-    saved_dust = max(0, standalone_dust - total_dust)
-    saved_pct = (saved_dust / standalone_dust * 100.0) if standalone_dust > 0 else 0.0
 
     max_decks = instance["player"]["max_decks"]
     k_label = str(max_decks) if max_decks is not None else "∞"
@@ -624,6 +708,331 @@ def _render_dataset_tab(
     )
 
 
+def _format_solver_details(row: dict[str, Any]) -> str:
+    extra = row.get("extra") or {}
+    parts: list[str] = []
+    if row.get("upper_bound") is not None:
+        parts.append(f"UB={float(row['upper_bound']):.3f}")
+    if "subsets_checked" in extra:
+        parts.append(f"subsets={int(extra['subsets_checked']):,}")
+    if "nodes_visited" in extra:
+        parts.append(f"nodes={int(extra['nodes_visited']):,}")
+    if "nodes_pruned" in extra:
+        parts.append(f"pruned={int(extra['nodes_pruned']):,}")
+    if "shadow_price_dust" in extra and extra["shadow_price_dust"] is not None:
+        parts.append(f"shadow={float(extra['shadow_price_dust']) * 1000.0:.4f}/1k")
+    if "mip_gap" in extra and extra["mip_gap"] is not None:
+        parts.append(f"mip_gap={float(extra['mip_gap']):.2e}")
+    return " · ".join(parts) if parts else "—"
+
+
+def _log_ticks(low: float, high: float) -> tuple[list[float], list[str]]:
+    candidates = (0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0, 3000.0)
+    vals = [v for v in candidates if low <= v <= high]
+    if not vals:
+        vals = [1.0, 10.0]
+    labels = [f"{v:g}" for v in vals]
+    return vals, labels
+
+
+def _render_compare_tab(
+    instance: dict[str, Any],
+    compare_rows: list[dict[str, Any]],
+    *,
+    current_solver: str,
+    lang: str = "ru",
+    time_limit: float = COMPARE_TIME_LIMIT_SEC,
+) -> None:
+    st.subheader(t(lang, "compare_subheader"))
+    st.caption(t(lang, "compare_caption", limit=time_limit))
+
+    if not compare_rows:
+        return
+
+    best_wr = max(r["total_winrate"] for r in compare_rows)
+    best_row = max(compare_rows, key=lambda r: (r["total_winrate"], -r["runtime_ms"]))
+    fastest_row = min(compare_rows, key=lambda r: r["runtime_ms"])
+    lp_row = next((r for r in compare_rows if r["solver"] == "lp"), None)
+    lp_ub = lp_row.get("upper_bound") if lp_row else None
+    lp_shadow = (lp_row.get("extra") or {}).get("shadow_price_dust") if lp_row else None
+
+    k1, k2, k3, k4 = st.columns(4)
+    with k1:
+        st.markdown(
+            f"""
+            <div class="kpi-card">
+              <div class="kpi-label">{t(lang, "cmp_kpi_best_wr")}</div>
+              <div class="kpi-value">{best_wr:.3f}</div>
+              <div class="kpi-sub">{t(lang, "cmp_kpi_best_wr_sub", solver=SHORT_SOLVER_LABELS.get(best_row["solver"], best_row["label"]), dust=best_row["total_dust"])}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with k2:
+        st.markdown(
+            f"""
+            <div class="kpi-card">
+              <div class="kpi-label">{t(lang, "cmp_kpi_fastest")}</div>
+              <div class="kpi-value">{fastest_row["runtime_ms"]:.2f} {t(lang, "ms_unit")}</div>
+              <div class="kpi-sub">{t(lang, "cmp_kpi_fastest_sub", solver=SHORT_SOLVER_LABELS.get(fastest_row["solver"], fastest_row["label"]), wr=fastest_row["total_winrate"])}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with k3:
+        if lp_ub is not None:
+            ub_val = f"{float(lp_ub):.3f}"
+            gap_pct = ((float(lp_ub) - best_wr) / float(lp_ub) * 100.0) if float(lp_ub) > 0 else 0.0
+            ub_sub = t(lang, "cmp_kpi_lp_ub_sub", gap=max(0.0, gap_pct))
+        else:
+            ub_val = "—"
+            ub_sub = t(lang, "cmp_kpi_lp_ub_na")
+        st.markdown(
+            f"""
+            <div class="kpi-card">
+              <div class="kpi-label">{t(lang, "cmp_kpi_lp_ub")}</div>
+              <div class="kpi-value" style="color:#38BDF8;">{ub_val}</div>
+              <div class="kpi-sub">{ub_sub}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with k4:
+        if lp_shadow is not None:
+            per_1k = float(lp_shadow) * 1000.0
+            shadow_val = f"{per_1k:.4f}"
+            shadow_sub = (
+                t(lang, "cmp_kpi_shadow_sub", per_1k=per_1k)
+                if per_1k > 1e-9
+                else t(lang, "cmp_kpi_shadow_zero")
+            )
+        else:
+            shadow_val = "—"
+            shadow_sub = t(lang, "cmp_kpi_lp_ub_na")
+        st.markdown(
+            f"""
+            <div class="kpi-card">
+              <div class="kpi-label">{t(lang, "cmp_kpi_shadow")}</div>
+              <div class="kpi-value" style="color:#D99B26;">{shadow_val}</div>
+              <div class="kpi-sub">{shadow_sub}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.write("")
+    ordered = sorted(compare_rows, key=lambda r: (-r["total_winrate"], r["runtime_ms"]))
+    short_labels = [SHORT_SOLVER_LABELS.get(r["solver"], r["label"]) for r in ordered]
+    full_labels = [r["label"] for r in ordered]
+    wrs = [r["total_winrate"] for r in ordered]
+    times = [max(r["runtime_ms"], 0.05) for r in ordered]
+    bar_colors = [
+        "#D99B26" if r["solver"] == current_solver else ("#10B981" if r["status"] == "optimal" else "#38BDF8")
+        for r in ordered
+    ]
+
+    min_t = min(times)
+    max_t = max(times)
+
+    c_left, c_right = st.columns(2, gap="medium")
+    with c_left:
+        fig_wr = go.Figure(
+            go.Bar(
+                x=short_labels,
+                y=wrs,
+                marker_color=bar_colors,
+                text=[f"{w:.3f}" for w in wrs],
+                textposition="inside",
+                insidetextanchor="end",
+                textfont={"color": "#0B0F15", "size": 12},
+                customdata=full_labels,
+                hovertemplate="<b>%{customdata}</b><br>∑ WR: %{y:.3f}<extra></extra>",
+            )
+        )
+        if lp_ub is not None:
+            fig_wr.add_hline(
+                y=float(lp_ub),
+                line_width=1.5,
+                line_dash="dash",
+                line_color="#38BDF8",
+                annotation_text=t(lang, "cmp_chart_lp_ub_line", ub=float(lp_ub)),
+                annotation_position="top right",
+                annotation_yshift=6,
+                annotation_bgcolor="rgba(14, 19, 24, 0.85)",
+                annotation_font={"color": "#38BDF8", "size": 11},
+            )
+        y_top = max([*wrs, float(lp_ub) if lp_ub is not None else 0.0, 0.1]) * 1.24
+        fig_wr.update_layout(
+            title=t(lang, "cmp_chart_quality_title"),
+            template="plotly_dark",
+            paper_bgcolor="#0E1318",
+            plot_bgcolor="#151C24",
+            margin={"l": 16, "r": 16, "t": 48, "b": 24},
+            xaxis={"tickangle": 0, "automargin": True},
+            yaxis_title=t(lang, "cmp_chart_quality_yaxis"),
+            yaxis_range=[0, y_top],
+            height=340,
+            showlegend=False,
+        )
+        st.plotly_chart(fig_wr, width="stretch")
+
+    with c_right:
+        time_ordered = sorted(compare_rows, key=lambda r: r["runtime_ms"])
+        t_colors = [
+            "#D99B26" if r["solver"] == current_solver else ("#10B981" if r["status"] == "optimal" else "#38BDF8")
+            for r in time_ordered
+        ]
+        t_vals = [max(r["runtime_ms"], 0.05) for r in time_ordered]
+        x_low = min_t * 0.55
+        x_high = max_t * 5.5
+        t_ticks, t_tick_text = _log_ticks(x_low, x_high)
+        fig_time = go.Figure(
+            go.Bar(
+                x=t_vals,
+                y=[SHORT_SOLVER_LABELS.get(r["solver"], r["label"]) for r in time_ordered],
+                orientation="h",
+                marker_color=t_colors,
+                text=[f"{r['runtime_ms']:.2f} {t(lang, 'ms_unit')}" for r in time_ordered],
+                textposition="outside",
+                cliponaxis=False,
+                customdata=[r["label"] for r in time_ordered],
+                hovertemplate="<b>%{customdata}</b><br>%{x:.2f} ms<extra></extra>",
+            )
+        )
+        fig_time.update_layout(
+            title=t(lang, "cmp_chart_time_title"),
+            template="plotly_dark",
+            paper_bgcolor="#0E1318",
+            plot_bgcolor="#151C24",
+            margin={"l": 16, "r": 24, "t": 48, "b": 24},
+            xaxis={
+                "title": t(lang, "cmp_chart_time_xaxis"),
+                "type": "log",
+                "range": [math.log10(x_low), math.log10(x_high)],
+                "tickvals": t_ticks,
+                "ticktext": t_tick_text,
+            },
+            yaxis={"automargin": True},
+            height=340,
+            showlegend=False,
+        )
+        st.plotly_chart(fig_time, width="stretch")
+
+    # Sort by runtime ascending so staggered top/bottom positions separate adjacent points cleanly.
+    scatter_rows = sorted(compare_rows, key=lambda r: r["runtime_ms"])
+    s_times = [max(r["runtime_ms"], 0.05) for r in scatter_rows]
+    s_wrs = [r["total_winrate"] for r in scatter_rows]
+    s_colors = [
+        "#D99B26" if r["solver"] == current_solver else ("#10B981" if r["status"] == "optimal" else "#38BDF8")
+        for r in scatter_rows
+    ]
+    s_short = [SHORT_SOLVER_LABELS.get(r["solver"], r["label"]) for r in scatter_rows]
+    s_full = [r["label"] for r in scatter_rows]
+    s_gaps = [
+        ((best_wr - r["total_winrate"]) / best_wr * 100.0) if best_wr > 0 else 0.0
+        for r in scatter_rows
+    ]
+
+    min_wr = min(s_wrs)
+    max_wr = max(s_wrs)
+    wr_span = max(max_wr - min_wr, 0.2)
+    s_positions: list[str] = []
+    top_band_toggle = False
+    for r in scatter_rows:
+        if r["total_winrate"] >= max_wr - 0.05:
+            s_positions.append("bottom center" if not top_band_toggle else "top center")
+            top_band_toggle = not top_band_toggle
+        else:
+            s_positions.append("top right")
+
+    sx_low = min_t * 0.35
+    sx_high = max_t * 3.8
+    s_ticks, s_tick_text = _log_ticks(sx_low, sx_high)
+
+    fig_tradeoff = go.Figure(
+        go.Scatter(
+            x=s_times,
+            y=s_wrs,
+            mode="markers+text",
+            text=s_short,
+            textposition=s_positions,
+            cliponaxis=False,
+            marker={"size": 12, "color": s_colors, "line": {"width": 1, "color": "#F8FAFC"}},
+            customdata=[
+                [r["total_dust"], r["saved_dust"], r["saved_pct"], gap, full]
+                for r, gap, full in zip(scatter_rows, s_gaps, s_full)
+            ],
+            hovertemplate=t(lang, "cmp_chart_tradeoff_hover").replace("%{text}", "%{customdata[4]}"),
+        )
+    )
+    fig_tradeoff.update_layout(
+        title=t(lang, "cmp_chart_tradeoff_title"),
+        template="plotly_dark",
+        paper_bgcolor="#0E1318",
+        plot_bgcolor="#151C24",
+        margin={"l": 16, "r": 24, "t": 48, "b": 24},
+        xaxis={
+            "title": t(lang, "cmp_chart_tradeoff_xaxis"),
+            "type": "log",
+            "range": [math.log10(sx_low), math.log10(sx_high)],
+            "tickvals": s_ticks,
+            "ticktext": s_tick_text,
+        },
+        yaxis={
+            "title": t(lang, "cmp_chart_tradeoff_yaxis"),
+            "range": [min_wr - wr_span * 0.32, max_wr + wr_span * 0.42],
+        },
+        height=330,
+        showlegend=False,
+    )
+    st.plotly_chart(fig_tradeoff, width="stretch")
+
+    col_solver = t(lang, "cmp_col_solver")
+    col_status = t(lang, "cmp_col_status")
+    col_wr = t(lang, "cmp_col_wr")
+    col_gap = t(lang, "cmp_col_gap")
+    col_time = t(lang, "cmp_col_time_ms")
+    col_decks = t(lang, "cmp_col_decks")
+    col_dust = t(lang, "cmp_col_dust")
+    col_saved = t(lang, "cmp_col_saved_dust")
+    col_saved_pct = t(lang, "cmp_col_saved_pct")
+    col_details = t(lang, "cmp_col_details")
+
+    table_rows = []
+    for r in ordered:
+        gap_pct = ((best_wr - r["total_winrate"]) / best_wr * 100.0) if best_wr > 0 else 0.0
+        status_badge = r["status"].upper() if r["is_valid"] else "INVALID"
+        table_rows.append(
+            {
+                col_solver: SHORT_SOLVER_LABELS.get(r["solver"], r["label"]),
+                col_status: status_badge,
+                col_wr: float(r["total_winrate"]),
+                col_gap: max(0.0, float(gap_pct)),
+                col_time: float(r["runtime_ms"]),
+                col_decks: int(r["num_decks"]),
+                col_dust: int(r["total_dust"]),
+                col_saved: int(r["saved_dust"]),
+                col_saved_pct: float(r["saved_pct"]),
+                col_details: _format_solver_details(r),
+            }
+        )
+    st.markdown(f"**{t(lang, 'cmp_table_title')}**")
+    st.dataframe(
+        pd.DataFrame(table_rows),
+        width="stretch",
+        hide_index=True,
+        column_config={
+            col_wr: st.column_config.NumberColumn(format="%.3f"),
+            col_gap: st.column_config.NumberColumn(format="%.2f%%"),
+            col_time: st.column_config.NumberColumn(format="%.2f"),
+            col_decks: st.column_config.NumberColumn(format="%d"),
+            col_dust: st.column_config.NumberColumn(format="%d"),
+            col_saved: st.column_config.NumberColumn(format="%d"),
+            col_saved_pct: st.column_config.NumberColumn(format="%.1f%%"),
+        },
+    )
+
+
 def main() -> None:
     st.set_page_config(
         page_title="Hearthstone SUKP Optimizer",
@@ -740,6 +1149,13 @@ def main() -> None:
         solver_name,
         solver_seed,
     )
+    compare_rows = _compare_solvers_cached(
+        dataset_key,
+        budget,
+        max_decks,
+        own_core,
+        solver_seed,
+    )
 
     st.title(t(lang, "app_title"))
     meta = effective_instance["meta"]
@@ -761,8 +1177,13 @@ def main() -> None:
     _render_kpi_row(effective_instance, solution, validation_errors, lang=lang)
     st.write("")
 
-    tab_ids = ("portfolio", "curve", "dataset")
-    tab_labels = [t(lang, "tab_portfolio"), t(lang, "tab_curve"), t(lang, "tab_dataset")]
+    tab_ids = ("portfolio", "curve", "dataset", "compare")
+    tab_labels = [
+        t(lang, "tab_portfolio"),
+        t(lang, "tab_curve"),
+        t(lang, "tab_dataset"),
+        t(lang, "tab_compare"),
+    ]
     label_to_id = dict(zip(tab_labels, tab_ids))
     id_to_label = dict(zip(tab_ids, tab_labels))
 
@@ -774,7 +1195,7 @@ def main() -> None:
         if selected in mapping:
             st.session_state["active_tab"] = mapping[selected]
 
-    tab_portfolio, tab_curve, tab_dataset = st.tabs(
+    tab_portfolio, tab_curve, tab_dataset, tab_compare = st.tabs(
         tab_labels,
         default=id_to_label[st.session_state["active_tab"]],
         key=tabs_key,
@@ -794,6 +1215,13 @@ def main() -> None:
         )
     with tab_dataset:
         _render_dataset_tab(effective_instance, solution, lang=lang)
+    with tab_compare:
+        _render_compare_tab(
+            effective_instance,
+            compare_rows,
+            current_solver=solver_name,
+            lang=lang,
+        )
 
 
 if __name__ == "__main__":

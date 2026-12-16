@@ -66,6 +66,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "tab_portfolio": "Оптимальный портфель",
         "tab_curve": "Кривая бюджета (Budget → Winrate)",
         "tab_dataset": "Обзор датасета",
+        "tab_compare": "Сравнительный анализ",
         "no_decks_selected": (
             "При текущем бюджете и ограничениях ни одна колода не выбрана. "
             "Увеличьте бюджет пыли в боковой панели (для реального снимка минимум — 3 540 пыли)."
@@ -129,6 +130,50 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         ),
         "ds_xaxis": "Автономная стоимость крафта колоды (пыль)",
         "ds_yaxis": "Винрейт (%)",
+        "compare_subheader": "Сравнительный анализ всех солверов",
+        "compare_caption": "Все доступные солверы запущены на текущих параметрах (лимит времени на солвер: {limit:.1f} с).",
+        "cmp_kpi_best_wr": "Лучшая цель (∑ WR)",
+        "cmp_kpi_best_wr_sub": "Лидер: {solver} ({dust:,} пыли)",
+        "cmp_kpi_fastest": "Самый быстрый солвер",
+        "cmp_kpi_fastest_sub": "{solver} · WR: {wr:.3f}",
+        "cmp_kpi_lp_ub": "Верхняя граница LP",
+        "cmp_kpi_lp_ub_sub": "Зазор целочисленности: {gap:.2f}%",
+        "cmp_kpi_lp_ub_na": "LP недоступен",
+        "cmp_kpi_shadow": "Теневая цена пыли (LP)",
+        "cmp_kpi_shadow_sub": "+{per_1k:.4f} ∑ WR за +1 000 пыли",
+        "cmp_kpi_shadow_zero": "Бюджет не является узким местом",
+        "cmp_chart_quality_title": "Качество решения (∑ WR)",
+        "cmp_chart_quality_yaxis": "Цель SUKP (∑ WR)",
+        "cmp_chart_lp_ub_line": "LP Upper Bound: {ub:.3f}",
+        "cmp_chart_time_title": "Время работы (мс, лог. шкала)",
+        "cmp_chart_time_xaxis": "Время (мс)",
+        "cmp_chart_tradeoff_title": "Баланс «Скорость ↔ Качество»",
+        "cmp_chart_tradeoff_xaxis": "Время (мс, лог. шкала)",
+        "cmp_chart_tradeoff_yaxis": "Цель SUKP (∑ WR)",
+        "cmp_chart_tradeoff_hover": (
+            "<b>%{text}</b><br>"
+            "∑ WR: %{y:.3f}<br>"
+            "Время: %{x:.2f} мс<br>"
+            "Пыль: %{customdata[0]:,}<br>"
+            "Экономия: %{customdata[1]:,} пыли (%{customdata[2]:.1f}%)<br>"
+            "Отставание от лидера: %{customdata[3]:.2f}%<extra></extra>"
+        ),
+        "cmp_legend_active": "Текущий в сайдбаре",
+        "cmp_legend_optimal": "Оптимальный (EXACT)",
+        "cmp_legend_other": "Остальные",
+        "cmp_table_title": "Сводная таблица метрик солверов",
+        "cmp_col_solver": "Солвер",
+        "cmp_col_status": "Статус",
+        "cmp_col_wr": "Цель (∑ WR)",
+        "cmp_col_gap": "Отставание (%)",
+        "cmp_col_time_ms": "Время (мс)",
+        "cmp_col_decks": "Колод",
+        "cmp_col_dust": "Потрачено пыли",
+        "cmp_col_saved_dust": "Экономия пыли",
+        "cmp_col_saved_pct": "Экономия (%)",
+        "cmp_col_wr_per_1k": "∑ WR / 1к пыли",
+        "cmp_col_selected_decks": "Выбранные колоды",
+        "cmp_col_details": "Детали алгоритма",
     },
     "en": {
         "app_title": "Hearthstone Deck Portfolio Optimizer (SUKP)",
@@ -169,6 +214,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "tab_portfolio": "Optimal Portfolio",
         "tab_curve": "Budget Curve (Budget → Winrate)",
         "tab_dataset": "Dataset Overview",
+        "tab_compare": "Comparative Analysis",
         "no_decks_selected": (
             "No decks can be selected under the current budget and constraints. "
             "Increase the dust budget in the sidebar (minimum for the real snapshot is 3,540 dust)."
@@ -232,6 +278,50 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         ),
         "ds_xaxis": "Standalone deck crafting cost (dust)",
         "ds_yaxis": "Winrate (%)",
+        "compare_subheader": "Comparative Analysis of All Solvers",
+        "compare_caption": "All available solvers evaluated on the current settings (per-solver time limit: {limit:.1f} s).",
+        "cmp_kpi_best_wr": "Best Objective (∑ WR)",
+        "cmp_kpi_best_wr_sub": "Leader: {solver} ({dust:,} dust)",
+        "cmp_kpi_fastest": "Fastest Solver",
+        "cmp_kpi_fastest_sub": "{solver} · WR: {wr:.3f}",
+        "cmp_kpi_lp_ub": "LP Upper Bound",
+        "cmp_kpi_lp_ub_sub": "Integrality gap: {gap:.2f}%",
+        "cmp_kpi_lp_ub_na": "LP unavailable",
+        "cmp_kpi_shadow": "Dust Shadow Price (LP)",
+        "cmp_kpi_shadow_sub": "+{per_1k:.4f} ∑ WR per +1,000 dust",
+        "cmp_kpi_shadow_zero": "Budget is not the binding constraint",
+        "cmp_chart_quality_title": "Solution Quality (∑ WR)",
+        "cmp_chart_quality_yaxis": "SUKP Objective (∑ WR)",
+        "cmp_chart_lp_ub_line": "LP Upper Bound: {ub:.3f}",
+        "cmp_chart_time_title": "Runtime (ms, log scale)",
+        "cmp_chart_time_xaxis": "Runtime (ms)",
+        "cmp_chart_tradeoff_title": "Speed vs Quality Trade-off",
+        "cmp_chart_tradeoff_xaxis": "Runtime (ms, log scale)",
+        "cmp_chart_tradeoff_yaxis": "SUKP Objective (∑ WR)",
+        "cmp_chart_tradeoff_hover": (
+            "<b>%{text}</b><br>"
+            "∑ WR: %{y:.3f}<br>"
+            "Runtime: %{x:.2f} ms<br>"
+            "Dust: %{customdata[0]:,}<br>"
+            "Saved: %{customdata[1]:,} dust (%{customdata[2]:.1f}%)<br>"
+            "Gap to best: %{customdata[3]:.2f}%<extra></extra>"
+        ),
+        "cmp_legend_active": "Selected in sidebar",
+        "cmp_legend_optimal": "Optimal (EXACT)",
+        "cmp_legend_other": "Other",
+        "cmp_table_title": "Solver Metrics Summary Table",
+        "cmp_col_solver": "Solver",
+        "cmp_col_status": "Status",
+        "cmp_col_wr": "Objective (∑ WR)",
+        "cmp_col_gap": "Gap (%)",
+        "cmp_col_time_ms": "Time (ms)",
+        "cmp_col_decks": "Decks",
+        "cmp_col_dust": "Dust Spent",
+        "cmp_col_saved_dust": "Dust Saved",
+        "cmp_col_saved_pct": "Savings (%)",
+        "cmp_col_wr_per_1k": "∑ WR / 1k dust",
+        "cmp_col_selected_decks": "Selected Decks",
+        "cmp_col_details": "Algorithm Details",
     },
 }
 
