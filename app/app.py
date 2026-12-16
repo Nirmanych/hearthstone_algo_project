@@ -18,6 +18,24 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+APP_DIR = Path(__file__).resolve().parent
+if str(APP_DIR) not in sys.path:
+    sys.path.insert(1, str(APP_DIR))
+
+try:
+    from app.hs_ui import (  # noqa: E402
+        get_hs_styles,
+        load_card_visual_index,
+        render_crafting_list_html,
+        render_deck_html,
+    )
+except ModuleNotFoundError:
+    from hs_ui import (  # noqa: E402
+        get_hs_styles,
+        load_card_visual_index,
+        render_crafting_list_html,
+        render_deck_html,
+    )
 from src.core.schema import load_instance  # noqa: E402
 from src.core.validator import validate_solution  # noqa: E402
 from src.data.generator import generate_instance  # noqa: E402
@@ -184,6 +202,7 @@ def _inject_styles() -> None:
         """,
         unsafe_allow_html=True,
     )
+    st.html(get_hs_styles())
 
 
 def _render_kpi_row(
@@ -278,45 +297,32 @@ def _render_portfolio_tab(
     card_usage_in_portfolio = Counter(
         cid for did in selected_ids for cid in decks_by_id[did]["cards"]
     )
+    visual_index = load_card_visual_index()
 
     st.subheader(f"Выбранные колоды ({len(selected_ids)})")
-    num_cols = 2 if len(selected_ids) > 1 else 1
+    num_cols = min(3, len(selected_ids))
     deck_cols = st.columns(num_cols, gap="medium")
     for idx, did in enumerate(selected_ids):
         deck = decks_by_id[did]
         auto_cost = deck_autonomous_cost(deck, cards_meta, owned)
         shared_cnt = sum(1 for cid in deck["cards"] if card_usage_in_portfolio[cid] >= 2)
-        with deck_cols[idx % num_cols]:
-            st.markdown(
-                f"""
-                <div class="deck-card">
-                  <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
-                    <span style="font-weight:600; font-size:15px; color:#F1F5F9;">{deck['name']}</span>
-                    <span style="font-weight:700; font-size:15px; color:#D99B26; font-variant-numeric:tabular-nums; white-space:nowrap;">{deck['winrate'] * 100:.1f}% WR</span>
-                  </div>
-                  <div style="font-size:12px; color:#94A3B8; margin-top:4px; font-variant-numeric:tabular-nums;">
-                    Класс: <b>{deck['card_class']}</b> · Автономная цена: <b>{auto_cost:,}</b> пыли · Общих карт: <b>{shared_cnt}</b>
-                  </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-            with st.expander(f"Состав и deckstring: {deck['name']}"):
-                st.code(deck["deckstring"], language="text")
-                deck_rows = [
-                    {
-                        "Карта": cards_meta[cid]["name"],
-                        "Редкость": cards_meta[cid]["rarity"],
-                        "Копий": cnt,
-                        "Имеется": owned.get(cid, 0),
-                        "Цена 1 шт.": cards_meta[cid]["dust_cost"],
-                    }
-                    for cid, cnt in deck["cards"].items()
-                ]
-                df_deck = pd.DataFrame(deck_rows).sort_values(
-                    by=["Цена 1 шт.", "Карта"], ascending=[False, True]
+        col_idx = idx % num_cols
+        preview_side = "left" if (num_cols > 1 and col_idx == num_cols - 1) else "right"
+        with deck_cols[col_idx]:
+            st.html(
+                render_deck_html(
+                    deck,
+                    cards_meta,
+                    owned,
+                    card_usage_in_portfolio,
+                    visual_index,
+                    auto_cost=auto_cost,
+                    shared_cnt=shared_cnt,
+                    preview_side=preview_side,
                 )
-                st.dataframe(df_deck, width="stretch", hide_index=True)
+            )
+            with st.expander(f"Deckstring: {deck['name']}"):
+                st.code(deck["deckstring"], language="text")
 
     st.write("")
     crafted_cards: dict[str, int] = solution["crafted_cards"]
@@ -324,6 +330,22 @@ def _render_portfolio_tab(
     if not crafted_cards:
         st.success("Все карты для выбранных колод уже есть в коллекции — крафт не требуется.")
         return
+
+    deck_names_by_card: dict[str, list[str]] = {}
+    for did in selected_ids:
+        deck_obj = decks_by_id[did]
+        for cid in deck_obj["cards"]:
+            deck_names_by_card.setdefault(cid, []).append(deck_obj["name"])
+
+    st.html(
+        render_crafting_list_html(
+            crafted_cards,
+            cards_meta,
+            card_usage_in_portfolio,
+            visual_index,
+            deck_names_by_card=deck_names_by_card,
+        )
+    )
 
     craft_rows = []
     for cid, cnt in crafted_cards.items():
@@ -344,20 +366,21 @@ def _render_portfolio_tab(
         by=["Итого пыли", "В колодах портфеля", "Карта"],
         ascending=[False, False, True],
     )
-    st.dataframe(
-        df_craft,
-        width="stretch",
-        hide_index=True,
-        column_config={
-            "Цена 1 шт.": st.column_config.NumberColumn(format="%d"),
-            "Итого пыли": st.column_config.NumberColumn(format="%d"),
-            "В колодах портфеля": st.column_config.ProgressColumn(
-                min_value=1,
-                max_value=max(2, len(selected_ids)),
-                format="%d",
-            ),
-        },
-    )
+    with st.expander("Таблица крафта (подробно)"):
+        st.dataframe(
+            df_craft,
+            width="stretch",
+            hide_index=True,
+            column_config={
+                "Цена 1 шт.": st.column_config.NumberColumn(format="%d"),
+                "Итого пыли": st.column_config.NumberColumn(format="%d"),
+                "В колодах портфеля": st.column_config.ProgressColumn(
+                    min_value=1,
+                    max_value=max(2, len(selected_ids)),
+                    format="%d",
+                ),
+            },
+        )
 
 
 def _render_budget_curve_tab(
