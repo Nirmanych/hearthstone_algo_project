@@ -29,9 +29,10 @@ def solve(instance: dict[str, Any], time_limit: float | None = None, seed: int |
     best_crafted = {}
     timed_out = False
     nodes = 0
+    pruned = 0
 
     def dfs(i, chosen, chosen_wr):
-        nonlocal best_ids, best_wr, best_dust, best_crafted, nodes, timed_out
+        nonlocal best_ids, best_wr, best_dust, best_crafted, nodes, timed_out, pruned
 
         if timed_out:
             return
@@ -50,6 +51,12 @@ def solve(instance: dict[str, Any], time_limit: float | None = None, seed: int |
             best_crafted = crafted
 
         if i == len(candidates) or len(chosen) == max_k:
+            return
+
+        r = max_k - len(chosen)
+        bound = chosen_wr + sum(winrate_by_id[d] for d in candidates[i:i + r])
+        if bound < best_wr - 1e-12:
+            pruned += 1
             return
 
         new_chosen = chosen + [candidates[i]]
@@ -71,7 +78,7 @@ def solve(instance: dict[str, Any], time_limit: float | None = None, seed: int |
         "total_dust": best_dust,
         "runtime_sec": time.perf_counter() - t0,
         "upper_bound": best_wr if status == "optimal" else None,
-        "extra": {"nodes_visited": nodes, "candidates": len(candidates)},
+        "extra": {"nodes_visited": nodes, "candidates": len(candidates), "nodes_pruned": pruned},
     }
 
 
@@ -105,6 +112,7 @@ if __name__ == "__main__":
             f"B&B {bb['total_winrate']:.3f}, перебор {bf['total_winrate']:.3f}, "
             f"совпадает: {same}, "
             f"узлов B&B {bb['extra']['nodes_visited']}, "
+            f"отсечено {bb['extra']['nodes_pruned']}, "
             f"наборов перебора {bf['extra']['subsets_checked']}, "
             f"время B&B {bb['runtime_sec']:.3f} с"
         )
