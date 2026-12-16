@@ -304,33 +304,38 @@ def _render_portfolio_tab(
     card_usage_in_portfolio = Counter(
         cid for did in selected_ids for cid in decks_by_id[did]["cards"]
     )
-    visual_index = load_card_visual_index()
+    visual_index = {} if instance.get("meta", {}).get("is_synthetic") else load_card_visual_index()
 
     st.subheader(t(lang, "selected_decks_header", count=len(selected_ids)))
-    num_cols = min(3, len(selected_ids))
-    deck_cols = st.columns(num_cols, gap="medium")
-    for idx, did in enumerate(selected_ids):
-        deck = decks_by_id[did]
-        auto_cost = deck_autonomous_cost(deck, cards_meta, owned)
-        shared_cnt = sum(1 for cid in deck["cards"] if card_usage_in_portfolio[cid] >= 2)
-        col_idx = idx % num_cols
-        preview_side = "left" if (num_cols > 1 and col_idx == num_cols - 1) else "right"
-        with deck_cols[col_idx]:
-            st.html(
-                render_deck_html(
-                    deck,
-                    cards_meta,
-                    owned,
-                    card_usage_in_portfolio,
-                    visual_index,
-                    auto_cost=auto_cost,
-                    shared_cnt=shared_cnt,
-                    preview_side=preview_side,
-                    lang=lang,
+    num_cols = 3
+    for row_start in range(0, len(selected_ids), num_cols):
+        row_ids = selected_ids[row_start : row_start + num_cols]
+        deck_cols = st.columns(num_cols, gap="medium")
+        for col_idx, did in enumerate(row_ids):
+            deck = decks_by_id[did]
+            auto_cost = deck_autonomous_cost(deck, cards_meta, owned)
+            shared_cnt = sum(1 for cid in deck["cards"] if card_usage_in_portfolio[cid] >= 2)
+            preview_side = "left" if col_idx == 2 else "right"
+            with deck_cols[col_idx]:
+                st.html(
+                    render_deck_html(
+                        deck,
+                        cards_meta,
+                        owned,
+                        card_usage_in_portfolio,
+                        visual_index,
+                        auto_cost=auto_cost,
+                        shared_cnt=shared_cnt,
+                        preview_side=preview_side,
+                        lang=lang,
+                    )
                 )
-            )
-            with st.expander(t(lang, "deckstring_expander", name=deck["name"])):
-                st.code(deck["deckstring"], language="text")
+        exp_cols = st.columns(num_cols, gap="medium")
+        for col_idx, did in enumerate(row_ids):
+            deck = decks_by_id[did]
+            with exp_cols[col_idx]:
+                with st.expander(t(lang, "deckstring_expander", name=deck["name"])):
+                    st.code(deck["deckstring"], language="text")
 
     st.write("")
     crafted_cards: dict[str, int] = solution["crafted_cards"]
@@ -584,12 +589,16 @@ def main() -> None:
         lang = st.session_state["ui_lang"]
 
         st.header(t(lang, "sidebar_header"))
-        dataset_choice = st.radio(
+        st.session_state.setdefault("dataset_mode", "real")
+        real_label = t(lang, "dataset_real")
+        syn_label = t(lang, "dataset_synthetic")
+        selected_label = st.radio(
             t(lang, "dataset_source"),
-            options=("real", "synthetic"),
-            format_func=lambda opt: t(lang, "dataset_real" if opt == "real" else "dataset_synthetic"),
-            index=0,
+            options=(real_label, syn_label),
+            index=0 if st.session_state["dataset_mode"] == "real" else 1,
         )
+        dataset_choice = "real" if selected_label == real_label else "synthetic"
+        st.session_state["dataset_mode"] = dataset_choice
 
         if dataset_choice == "real":
             if not META_SNAPSHOT_PATH.exists():
@@ -599,12 +608,21 @@ def main() -> None:
             own_core = st.checkbox(
                 t(lang, "own_core"),
                 value=True,
+                key="opt_own_core",
             )
         else:
-            syn_decks = st.slider(t(lang, "syn_decks"), min_value=10, max_value=60, value=25, step=5)
-            syn_cards = st.slider(t(lang, "syn_cards"), min_value=150, max_value=500, value=250, step=25)
-            syn_profile = st.selectbox(t(lang, "syn_profile"), options=("beginner", "mid", "veteran"), index=1)
-            syn_seed = int(st.number_input(t(lang, "syn_seed"), min_value=0, max_value=999999, value=42, step=1))
+            syn_decks = st.slider(
+                t(lang, "syn_decks"), min_value=10, max_value=60, value=25, step=5, key="opt_syn_decks"
+            )
+            syn_cards = st.slider(
+                t(lang, "syn_cards"), min_value=150, max_value=500, value=250, step=25, key="opt_syn_cards"
+            )
+            syn_profile = st.selectbox(
+                t(lang, "syn_profile"), options=("beginner", "mid", "veteran"), index=1, key="opt_syn_profile"
+            )
+            syn_seed = int(
+                st.number_input(t(lang, "syn_seed"), min_value=0, max_value=999999, value=42, step=1, key="opt_syn_seed")
+            )
             base_instance = generate_instance(
                 num_decks=syn_decks,
                 num_cards=syn_cards,
@@ -614,10 +632,12 @@ def main() -> None:
             own_core = True
 
         st.divider()
-        budget = st.slider(t(lang, "dust_budget"), min_value=0, max_value=30000, value=12000, step=200)
-        unlimited_decks = st.checkbox(t(lang, "unlimited_decks"), value=False)
+        budget = st.slider(
+            t(lang, "dust_budget"), min_value=0, max_value=30000, value=12000, step=200, key="opt_budget"
+        )
+        unlimited_decks = st.checkbox(t(lang, "unlimited_decks"), value=False, key="opt_unlimited_decks")
         max_decks = None if unlimited_decks else st.slider(
-            t(lang, "max_decks"), min_value=1, max_value=10, value=3, step=1
+            t(lang, "max_decks"), min_value=1, max_value=10, value=3, step=1, key="opt_max_decks"
         )
 
         st.divider()
@@ -625,8 +645,11 @@ def main() -> None:
             t(lang, "solver_label"),
             options=list(solvers.keys()),
             format_func=lambda k: SOLVER_LABELS.get(k, k),
+            key="opt_solver_name",
         )
-        solver_seed = int(st.number_input(t(lang, "solver_seed"), min_value=0, max_value=999999, value=42, step=1))
+        solver_seed = int(
+            st.number_input(t(lang, "solver_seed"), min_value=0, max_value=999999, value=42, step=1, key="opt_solver_seed")
+        )
 
     effective_instance = build_effective_instance(
         base_instance,
