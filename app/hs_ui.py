@@ -9,11 +9,16 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+try:
+    from app.i18n import HS_RENDER_LOCALE, RARITY_LABELS, t
+except ModuleNotFoundError:
+    from i18n import HS_RENDER_LOCALE, RARITY_LABELS, t
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CARDS_RAW_PATH = PROJECT_ROOT / "data" / "raw" / "cards.collectible.json"
 
 HS_TILE_URL = "https://art.hearthstonejson.com/v1/tiles/{card_id}.webp"
-HS_RENDER_URL = "https://art.hearthstonejson.com/v1/render/latest/enUS/512x/{card_id}.png"
+HS_RENDER_URL = "https://art.hearthstonejson.com/v1/render/latest/{locale}/512x/{card_id}.png"
 HS_HERO_URL = "https://art.hearthstonejson.com/v1/512x/{hero_id}.jpg"
 
 CLASS_HERO_IDS: dict[str, str] = {
@@ -53,14 +58,6 @@ RARITY_MANA_BG: dict[str, str] = {
 }
 
 RARITY_ORDER: tuple[str, ...] = ("LEGENDARY", "EPIC", "RARE", "COMMON", "FREE")
-
-RARITY_LABELS_RU: dict[str, str] = {
-    "LEGENDARY": "Легендарные",
-    "EPIC": "Эпические",
-    "RARE": "Редкие",
-    "COMMON": "Обычные",
-    "FREE": "Бесплатные",
-}
 
 
 @lru_cache(maxsize=4)
@@ -107,7 +104,7 @@ def get_hs_styles() -> str:
   overflow: visible !important;
 }
 [data-testid="stColumn"]:has(.hs-card-row:hover),
-[data-testid="stColumn"]:has(.hs-card-row:focus-within) {
+[data-testid="stColumn"]:has(.hs-card-row:focus-visible) {
   position: relative;
   z-index: 999;
 }
@@ -193,11 +190,16 @@ def get_hs_styles() -> str:
   margin-bottom: 0;
 }
 
-.hs-card-row:hover,
-.hs-card-row:focus-within {
+.hs-card-row:focus-visible {
   border-color: #f5c542;
   filter: brightness(1.08);
   z-index: 500;
+}
+
+.hs-card-row:hover {
+  border-color: #f5c542;
+  filter: brightness(1.08);
+  z-index: 600;
 }
 
 .hs-mana-box {
@@ -305,9 +307,15 @@ def get_hs_styles() -> str:
 }
 
 .hs-card-row:hover .hs-card-preview,
-.hs-card-row:focus-within .hs-card-preview {
+.hs-card-row:focus-visible .hs-card-preview {
   opacity: 1;
   visibility: visible;
+}
+
+.hs-card-list:has(.hs-card-row:hover) .hs-card-row:not(:hover) .hs-card-preview,
+.hs-craft-wrap:has(.hs-card-row:hover) .hs-card-row:not(:hover) .hs-card-preview {
+  opacity: 0;
+  visibility: hidden;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -369,7 +377,7 @@ def get_hs_styles() -> str:
 }
 
 .hs-craft-group:has(.hs-card-row:hover),
-.hs-craft-group:has(.hs-card-row:focus-within) {
+.hs-craft-group:has(.hs-card-row:focus-visible) {
   z-index: 950;
 }
 
@@ -443,6 +451,39 @@ def get_hs_styles() -> str:
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+.st-key-lang_ru button,
+.st-key-lang_en button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-weight: 700;
+}
+
+.st-key-lang_ru button::before,
+.st-key-lang_en button::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 15px;
+  flex: 0 0 22px;
+  border-radius: 3px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.st-key-lang_ru button::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23D52B1E'/%3E%3Crect width='3' height='1.333' fill='%230039A6'/%3E%3Crect width='3' height='0.667' fill='%23FFFFFF'/%3E%3C/svg%3E");
+}
+
+.st-key-lang_en button::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='s'%3E%3Cpath d='M0,0 v30 h60 v-30 z'/%3E%3C/clipPath%3E%3CclipPath id='t'%3E%3Cpath d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23s)'%3E%3Cpath d='M0,0 v30 h60 v-30 z' fill='%23012169'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' stroke='%23FFFFFF' stroke-width='6'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23FFFFFF' stroke-width='10'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E");
+}
 </style>"""
 
 
@@ -480,6 +521,7 @@ def _render_card_row_html(
     anchor_cls: str,
     meta_pill_html: str,
     extra_badges_html: str = "",
+    lang: str = "ru",
 ) -> str:
     card_name = html.escape(str(meta.get("name", cid)))
     rarity = str(meta.get("rarity", "COMMON")).upper()
@@ -493,8 +535,10 @@ def _render_card_row_html(
     if card_id:
         tile_url = HS_TILE_URL.format(card_id=card_id)
         body_style = (
-            f"background-image: linear-gradient(90deg, #232830 0%, #232830 42%, "
-            f"rgba(35,40,48,0.68) 65%, rgba(35,40,48,0.12) 100%), url('{tile_url}');"
+            f"background-image: linear-gradient(90deg, #232830 0%, "
+            f"#232830 calc(100% - 94px), "
+            f"rgba(35,40,48,0.48) calc(100% - 62px), "
+            f"rgba(35,40,48,0.06) 100%), url('{tile_url}');"
         )
     else:
         body_style = "background: linear-gradient(90deg, #232830 0%, #1a202c 100%);"
@@ -514,7 +558,8 @@ def _render_card_row_html(
         badges_html = f'<span class="hs-tile-badges">{shared_badge}{extra_badges_html}</span>'
 
     if card_id:
-        render_url = HS_RENDER_URL.format(card_id=card_id)
+        locale = HS_RENDER_LOCALE.get(lang, "enUS")
+        render_url = HS_RENDER_URL.format(locale=locale, card_id=card_id)
         preview_inner = (
             f'<img class="hs-render-img" src="{render_url}" '
             f'loading="lazy" alt="{card_name}" />'
@@ -525,9 +570,9 @@ def _render_card_row_html(
             f'<div class="hs-synthetic-card">'
             f'<div class="hs-synthetic-title">{card_name}</div>'
             f'<div class="hs-synthetic-sub">'
-            f"Редкость: <b>{html.escape(rarity)}</b><br/>"
-            f"Класс: <b>{html.escape(str(meta.get('card_class', 'NEUTRAL')))}</b><br/>"
-            f"Цена 1 шт.: <b>{dust_cost:,}</b> пыли"
+            f"{html.escape(t(lang, 'syn_rarity'))} <b>{html.escape(rarity)}</b><br/>"
+            f"{html.escape(t(lang, 'syn_class'))} <b>{html.escape(str(meta.get('card_class', 'NEUTRAL')))}</b><br/>"
+            f"{html.escape(t(lang, 'syn_price'))} <b>{dust_cost:,}</b> {html.escape(t(lang, 'dust_unit'))}"
             f"</div></div>{meta_pill_html}"
         )
 
@@ -554,6 +599,7 @@ def render_deck_html(
     auto_cost: int,
     shared_cnt: int,
     preview_side: str = "right",
+    lang: str = "ru",
 ) -> str:
     """Render a Hearthstone/HSReplay-style deck card with hoverable full card previews."""
     card_class = str(deck.get("card_class", "NEUTRAL")).upper()
@@ -591,15 +637,16 @@ def render_deck_html(
         usage_cnt = int(card_usage_in_portfolio.get(cid, 1))
 
         need_text = (
-            f"Крафт: {missing_cnt} × {dust_cost:,} = <b>{missing_cnt * dust_cost:,}</b> пыли"
+            t(lang, "craft_line", missing=missing_cnt, dust_cost=dust_cost, total=missing_cnt * dust_cost)
             if missing_cnt > 0 and dust_cost > 0
-            else "В наличии (крафт не нужен)"
+            else html.escape(t(lang, "in_collection_ok"))
         )
-        shared_text = f" · В {usage_cnt} колодах" if usage_cnt >= 2 else ""
+        shared_text = html.escape(t(lang, "in_n_decks", count=usage_cnt)) if usage_cnt >= 2 else ""
+        owned_text = html.escape(t(lang, "owned_fraction", owned=owned_cnt, need=cnt))
         meta_pill = (
             f'<div class="hs-preview-meta">'
             f"<div><b>{card_name}</b> · {html.escape(rarity)}</div>"
-            f"<div>Имеется: {owned_cnt}/{cnt} · {need_text}{shared_text}</div>"
+            f"<div>{owned_text} · {need_text}{shared_text}</div>"
             f"</div>"
         )
 
@@ -613,9 +660,12 @@ def render_deck_html(
                 side_cls=side_cls,
                 anchor_cls=_anchor_class(idx, total_rows),
                 meta_pill_html=meta_pill,
+                lang=lang,
             )
         )
 
+    dust_unit = html.escape(t(lang, "dust_unit"))
+    shared_label = html.escape(t(lang, "shared_cards_count", count=shared_cnt))
     return (
         f'<div class="hs-deck-shell" style="--hs-class-color:{class_color};">'
         f'<div class="hs-deck-header" style="{hero_bg}">'
@@ -624,7 +674,7 @@ def render_deck_html(
         f'<span class="hs-deck-wr">{winrate_pct:.1f}% WR</span>'
         f"</div>"
         f'<div class="hs-deck-sub">'
-        f"{class_label} · {auto_cost:,} пыли · Общих карт: {shared_cnt}"
+        f"{class_label} · {auto_cost:,} {dust_unit} · {shared_label}"
         f"</div>"
         f"</div>"
         f'<div class="hs-card-list">{"".join(row_fragments)}</div>'
@@ -639,6 +689,7 @@ def render_crafting_list_html(
     visual_index: dict[str, dict[str, Any]],
     *,
     deck_names_by_card: dict[str, list[str]] | None = None,
+    lang: str = "ru",
 ) -> str:
     """Render crafting list grouped by rarity using Hearthstone card tiles and hover renders."""
     grouped: dict[str, list[tuple[str, int]]] = {r: [] for r in RARITY_ORDER}
@@ -661,6 +712,7 @@ def render_crafting_list_html(
     if not ordered_groups:
         return ""
 
+    rarity_map = RARITY_LABELS.get(lang, RARITY_LABELS["ru"])
     num_groups = len(ordered_groups)
     group_fragments: list[str] = []
     for group_idx, (rarity, items) in enumerate(ordered_groups):
@@ -677,7 +729,7 @@ def render_crafting_list_html(
         total_copies = sum(cnt for _, cnt in sorted_items)
         group_dust = sum(int(cards_meta[cid].get("dust_cost", 0)) * cnt for cid, cnt in sorted_items)
         rarity_color = RARITY_MANA_BG.get(rarity, "#646b75")
-        rarity_label = html.escape(RARITY_LABELS_RU.get(rarity, rarity.title()))
+        rarity_label = html.escape(rarity_map.get(rarity, rarity.title()))
 
         tile_fragments: list[str] = []
         total_in_group = len(sorted_items)
@@ -700,15 +752,16 @@ def render_crafting_list_html(
 
             deck_list = deck_names_by_card.get(cid, []) if deck_names_by_card else []
             decks_line = (
-                f"<div>Колоды: {', '.join(html.escape(d) for d in deck_list)}</div>"
+                f"<div>{html.escape(t(lang, 'decks_line', decks=', '.join(deck_list)))}</div>"
                 if deck_list
                 else ""
             )
             set_suffix = f" · {card_set}" if card_set else ""
+            craft_line = t(lang, "craft_line_full", cnt=cnt, dust_cost=dust_cost, total=total_dust)
             meta_pill = (
                 f'<div class="hs-preview-meta">'
                 f"<div><b>{card_name}</b> · {html.escape(rarity)} · {card_class}{set_suffix}</div>"
-                f"<div>Скрафтить: {cnt} шт. · {dust_cost:,} × {cnt} = <b>{total_dust:,}</b> пыли</div>"
+                f"<div>{craft_line}</div>"
                 f"{decks_line}"
                 f"</div>"
             )
@@ -725,14 +778,19 @@ def render_crafting_list_html(
                     anchor_cls=anchor_cls,
                     meta_pill_html=meta_pill,
                     extra_badges_html=dust_pill,
+                    lang=lang,
                 )
             )
 
+        group_title = html.escape(
+            t(lang, "craft_group_title", rarity=rarity_label, positions=total_in_group, copies=total_copies)
+        )
+        group_dust_label = html.escape(t(lang, "craft_group_dust", dust=group_dust))
         group_fragments.append(
             f'<div class="hs-craft-group" style="--hs-rarity-color:{rarity_color};">'
             f'<div class="hs-craft-group-header">'
-            f'<span class="hs-craft-group-title">{rarity_label} · {total_in_group} поз. ({total_copies} шт.)</span>'
-            f'<span class="hs-craft-group-dust">{group_dust:,} пыли</span>'
+            f'<span class="hs-craft-group-title">{group_title}</span>'
+            f'<span class="hs-craft-group-dust">{group_dust_label}</span>'
             f"</div>"
             f'<div class="hs-craft-grid">{"".join(tile_fragments)}</div>'
             f"</div>"

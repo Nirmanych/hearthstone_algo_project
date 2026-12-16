@@ -29,6 +29,7 @@ try:
         render_crafting_list_html,
         render_deck_html,
     )
+    from app.i18n import t  # noqa: E402
 except ModuleNotFoundError:
     from hs_ui import (  # noqa: E402
         get_hs_styles,
@@ -36,6 +37,7 @@ except ModuleNotFoundError:
         render_crafting_list_html,
         render_deck_html,
     )
+    from i18n import t  # noqa: E402
 from src.core.schema import load_instance  # noqa: E402
 from src.core.validator import validate_solution  # noqa: E402
 from src.data.generator import generate_instance  # noqa: E402
@@ -209,6 +211,8 @@ def _render_kpi_row(
     instance: dict[str, Any],
     solution: dict[str, Any],
     validation_errors: list[str],
+    *,
+    lang: str = "ru",
 ) -> None:
     selected_count = len(solution["selected_decks"])
     budget = int(instance["player"]["budget"])
@@ -226,16 +230,20 @@ def _render_kpi_row(
     runtime_ms = float(solution["runtime_sec"]) * 1000.0
     is_valid = len(validation_errors) == 0
     valid_color = "#10B981" if is_valid else "#EF4444"
-    valid_text = f"VALID · {solution['status'].upper()}" if is_valid else "INVALID"
+    valid_text = (
+        t(lang, "status_valid", status=solution["status"].upper())
+        if is_valid
+        else t(lang, "status_invalid")
+    )
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
         st.markdown(
             f"""
             <div class="kpi-card">
-              <div class="kpi-label">Цель SUKP (∑ WR)</div>
+              <div class="kpi-label">{t(lang, "kpi_goal_label")}</div>
               <div class="kpi-value">{total_wr:.3f}</div>
-              <div class="kpi-sub">Средний WR колод: {avg_wr:.1f}%</div>
+              <div class="kpi-sub">{t(lang, "kpi_goal_sub", avg_wr=avg_wr)}</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -244,9 +252,9 @@ def _render_kpi_row(
         st.markdown(
             f"""
             <div class="kpi-card">
-              <div class="kpi-label">Потрачено пыли</div>
+              <div class="kpi-label">{t(lang, "kpi_dust_label")}</div>
               <div class="kpi-value">{total_dust:,}</div>
-              <div class="kpi-sub">Бюджет: {budget:,} · Остаток: {remaining:,}</div>
+              <div class="kpi-sub">{t(lang, "kpi_dust_sub", budget=budget, remaining=remaining)}</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -255,9 +263,9 @@ def _render_kpi_row(
         st.markdown(
             f"""
             <div class="kpi-card">
-              <div class="kpi-label">Экономия на общих картах</div>
+              <div class="kpi-label">{t(lang, "kpi_saved_label")}</div>
               <div class="kpi-value" style="color: #D99B26;">{saved_dust:,}</div>
-              <div class="kpi-sub">{saved_pct:.1f}% от цены без пересечений</div>
+              <div class="kpi-sub">{t(lang, "kpi_saved_sub", saved_pct=saved_pct)}</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -266,11 +274,11 @@ def _render_kpi_row(
         st.markdown(
             f"""
             <div class="kpi-card">
-              <div class="kpi-label">Колоды и статус</div>
+              <div class="kpi-label">{t(lang, "kpi_decks_label")}</div>
               <div class="kpi-value">{selected_count} / {k_label}</div>
               <div class="kpi-sub">
                 <span class="status-pill" style="color:{valid_color}; border-color:{valid_color};">{valid_text}</span>
-                &nbsp; {runtime_ms:.2f} мс
+                &nbsp; {runtime_ms:.2f} {t(lang, "ms_unit")}
               </div>
             </div>
             """,
@@ -281,6 +289,8 @@ def _render_kpi_row(
 def _render_portfolio_tab(
     instance: dict[str, Any],
     solution: dict[str, Any],
+    *,
+    lang: str = "ru",
 ) -> None:
     cards_meta = instance["cards"]
     owned = instance["player"]["owned_cards"]
@@ -288,10 +298,7 @@ def _render_portfolio_tab(
     selected_ids: list[str] = solution["selected_decks"]
 
     if not selected_ids:
-        st.info(
-            "При текущем бюджете и ограничениях ни одна колода не выбрана. "
-            "Увеличьте бюджет пыли в боковой панели (для реального снимка минимум — 3 540 пыли)."
-        )
+        st.info(t(lang, "no_decks_selected"))
         return
 
     card_usage_in_portfolio = Counter(
@@ -299,7 +306,7 @@ def _render_portfolio_tab(
     )
     visual_index = load_card_visual_index()
 
-    st.subheader(f"Выбранные колоды ({len(selected_ids)})")
+    st.subheader(t(lang, "selected_decks_header", count=len(selected_ids)))
     num_cols = min(3, len(selected_ids))
     deck_cols = st.columns(num_cols, gap="medium")
     for idx, did in enumerate(selected_ids):
@@ -319,16 +326,17 @@ def _render_portfolio_tab(
                     auto_cost=auto_cost,
                     shared_cnt=shared_cnt,
                     preview_side=preview_side,
+                    lang=lang,
                 )
             )
-            with st.expander(f"Deckstring: {deck['name']}"):
+            with st.expander(t(lang, "deckstring_expander", name=deck["name"])):
                 st.code(deck["deckstring"], language="text")
 
     st.write("")
     crafted_cards: dict[str, int] = solution["crafted_cards"]
-    st.subheader(f"Список крафта ({len(crafted_cards)} поз.)")
+    st.subheader(t(lang, "crafting_list_header", count=len(crafted_cards)))
     if not crafted_cards:
-        st.success("Все карты для выбранных колод уже есть в коллекции — крафт не требуется.")
+        st.success(t(lang, "no_craft_needed"))
         return
 
     deck_names_by_card: dict[str, list[str]] = {}
@@ -344,37 +352,47 @@ def _render_portfolio_tab(
             card_usage_in_portfolio,
             visual_index,
             deck_names_by_card=deck_names_by_card,
+            lang=lang,
         )
     )
+
+    col_card = t(lang, "col_card")
+    col_rarity = t(lang, "col_rarity")
+    col_class = t(lang, "col_class")
+    col_set = t(lang, "col_set")
+    col_to_craft = t(lang, "col_to_craft")
+    col_unit_cost = t(lang, "col_unit_cost")
+    col_total_dust = t(lang, "col_total_dust")
+    col_in_decks = t(lang, "col_in_decks")
 
     craft_rows = []
     for cid, cnt in crafted_cards.items():
         c = cards_meta[cid]
         craft_rows.append(
             {
-                "Карта": c["name"],
-                "Редкость": c["rarity"],
-                "Класс": c["card_class"],
-                "Сет": c["set"],
-                "Скрафтить": cnt,
-                "Цена 1 шт.": c["dust_cost"],
-                "Итого пыли": c["dust_cost"] * cnt,
-                "В колодах портфеля": card_usage_in_portfolio.get(cid, 0),
+                col_card: c["name"],
+                col_rarity: c["rarity"],
+                col_class: c["card_class"],
+                col_set: c["set"],
+                col_to_craft: cnt,
+                col_unit_cost: c["dust_cost"],
+                col_total_dust: c["dust_cost"] * cnt,
+                col_in_decks: card_usage_in_portfolio.get(cid, 0),
             }
         )
     df_craft = pd.DataFrame(craft_rows).sort_values(
-        by=["Итого пыли", "В колодах портфеля", "Карта"],
+        by=[col_total_dust, col_in_decks, col_card],
         ascending=[False, False, True],
     )
-    with st.expander("Таблица крафта (подробно)"):
+    with st.expander(t(lang, "craft_table_expander")):
         st.dataframe(
             df_craft,
             width="stretch",
             hide_index=True,
             column_config={
-                "Цена 1 шт.": st.column_config.NumberColumn(format="%d"),
-                "Итого пыли": st.column_config.NumberColumn(format="%d"),
-                "В колодах портфеля": st.column_config.ProgressColumn(
+                col_unit_cost: st.column_config.NumberColumn(format="%d"),
+                col_total_dust: st.column_config.NumberColumn(format="%d"),
+                col_in_decks: st.column_config.ProgressColumn(
                     min_value=1,
                     max_value=max(2, len(selected_ids)),
                     format="%d",
@@ -389,8 +407,9 @@ def _render_budget_curve_tab(
     *,
     current_budget: int,
     seed: int,
+    lang: str = "ru",
 ) -> None:
-    st.subheader("Кривая зависимости «Бюджет пыли → Цель SUKP (∑ W_d)»")
+    st.subheader(t(lang, "curve_subheader"))
     curve_df = compute_budget_curve(
         instance,
         solver_fn,
@@ -404,16 +423,11 @@ def _render_budget_curve_tab(
             x=curve_df["budget"],
             y=curve_df["total_winrate"],
             mode="lines+markers",
-            name="Цель SUKP (∑ WR)",
+            name=t(lang, "curve_trace_name"),
             line={"color": "#D99B26", "width": 3},
             marker={"size": 7, "color": "#F59E0B"},
             customdata=curve_df[["num_decks", "total_dust"]],
-            hovertemplate=(
-                "Бюджет: %{x:,} пыли<br>"
-                "∑ WR: %{y:.3f}<br>"
-                "Колод: %{customdata[0]}<br>"
-                "Потрачено: %{customdata[1]:,} пыли<extra></extra>"
-            ),
+            hovertemplate=t(lang, "curve_hover"),
         )
     )
     fig.add_vline(
@@ -421,7 +435,7 @@ def _render_budget_curve_tab(
         line_width=1.5,
         line_dash="dash",
         line_color="#38BDF8",
-        annotation_text=f"Текущий бюджет: {current_budget:,}",
+        annotation_text=t(lang, "curve_current_budget", budget=current_budget),
         annotation_position="bottom right",
     )
     fig.update_layout(
@@ -429,28 +443,30 @@ def _render_budget_curve_tab(
         paper_bgcolor="#0E1318",
         plot_bgcolor="#151C24",
         margin={"l": 16, "r": 16, "t": 36, "b": 16},
-        xaxis_title="Бюджет пыли",
-        yaxis_title="Цель SUKP (∑ W_d)",
+        xaxis_title=t(lang, "curve_xaxis"),
+        yaxis_title=t(lang, "curve_yaxis"),
         height=380,
     )
     st.plotly_chart(fig, width="stretch")
 
     # Show only rows where portfolio changes for a clean breakpoint table
+    col_decks = t(lang, "col_decks")
+    col_goal_wr = t(lang, "col_goal_wr")
     deck_names_by_id = {d["id"]: d["name"] for d in instance["decks"]}
     breakpoints = curve_df[
         curve_df["selected_decks"] != curve_df["selected_decks"].shift(1)
     ].copy()
-    breakpoints["Колоды"] = breakpoints["selected_decks"].apply(
+    breakpoints[col_decks] = breakpoints["selected_decks"].apply(
         lambda ids: ", ".join(deck_names_by_id.get(did, did) for did in ids) if ids else "—"
     )
-    breakpoints["Цель (∑ WR)"] = breakpoints["total_winrate"].round(3)
-    st.markdown("**Точки переключения портфеля по бюджету**")
+    breakpoints[col_goal_wr] = breakpoints["total_winrate"].round(3)
+    st.markdown(f"**{t(lang, 'breakpoints_title')}**")
     st.dataframe(
-        breakpoints[["budget", "num_decks", "total_dust", "Цель (∑ WR)", "Колоды"]].rename(
+        breakpoints[["budget", "num_decks", "total_dust", col_goal_wr, col_decks]].rename(
             columns={
-                "budget": "Бюджет",
-                "num_decks": "Колод",
-                "total_dust": "Потрачено пыли",
+                "budget": t(lang, "col_budget"),
+                "num_decks": t(lang, "col_num_decks"),
+                "total_dust": t(lang, "col_spent_dust"),
             }
         ),
         width="stretch",
@@ -461,10 +477,21 @@ def _render_budget_curve_tab(
 def _render_dataset_tab(
     instance: dict[str, Any],
     solution: dict[str, Any],
+    *,
+    lang: str = "ru",
 ) -> None:
     cards_meta = instance["cards"]
     owned = instance["player"]["owned_cards"]
     selected_set = set(solution["selected_decks"])
+
+    col_name = t(lang, "ds_col_name")
+    col_class = t(lang, "ds_col_class")
+    col_wr = t(lang, "ds_col_wr")
+    col_auto_cost = t(lang, "ds_col_auto_cost")
+    col_cards = t(lang, "ds_col_cards")
+    col_status = t(lang, "ds_col_status")
+    status_selected = t(lang, "ds_status_selected")
+    status_not_selected = t(lang, "ds_status_not_selected")
 
     rows = []
     for deck in instance["decks"]:
@@ -472,39 +499,34 @@ def _render_dataset_tab(
         rows.append(
             {
                 "id": deck["id"],
-                "Название": deck["name"],
-                "Класс": deck["card_class"],
-                "Винрейт (%)": round(float(deck["winrate"]) * 100.0, 2),
-                "Автономная цена": cost,
-                "Карт": sum(deck["cards"].values()),
-                "Статус": "Выбрана" if deck["id"] in selected_set else "Не выбрана",
+                col_name: deck["name"],
+                col_class: deck["card_class"],
+                col_wr: round(float(deck["winrate"]) * 100.0, 2),
+                col_auto_cost: cost,
+                col_cards: sum(deck["cards"].values()),
+                col_status: status_selected if deck["id"] in selected_set else status_not_selected,
             }
         )
     df = pd.DataFrame(rows)
 
     fig = go.Figure()
     for status_label, color, symbol in (
-        ("Не выбрана", "#64748B", "circle"),
-        ("Выбрана", "#D99B26", "diamond"),
+        (status_not_selected, "#64748B", "circle"),
+        (status_selected, "#D99B26", "diamond"),
     ):
-        sub = df[df["Статус"] == status_label]
+        sub = df[df[col_status] == status_label]
         if sub.empty:
             continue
         fig.add_trace(
             go.Scatter(
-                x=sub["Автономная цена"],
-                y=sub["Винрейт (%)"],
+                x=sub[col_auto_cost],
+                y=sub[col_wr],
                 mode="markers",
                 name=status_label,
-                marker={"size": 11 if status_label == "Выбрана" else 8, "color": color, "symbol": symbol},
-                text=sub["Название"],
-                customdata=sub[["Класс", "Карт"]],
-                hovertemplate=(
-                    "<b>%{text}</b> (%{customdata[0]})<br>"
-                    "Винрейт: %{y:.2f}%<br>"
-                    "Автономная цена: %{x:,} пыли<br>"
-                    "Карт: %{customdata[1]}<extra></extra>"
-                ),
+                marker={"size": 11 if status_label == status_selected else 8, "color": color, "symbol": symbol},
+                text=sub[col_name],
+                customdata=sub[[col_class, col_cards]],
+                hovertemplate=t(lang, "ds_hover"),
             )
         )
     fig.update_layout(
@@ -512,14 +534,14 @@ def _render_dataset_tab(
         paper_bgcolor="#0E1318",
         plot_bgcolor="#151C24",
         margin={"l": 16, "r": 16, "t": 32, "b": 16},
-        xaxis_title="Автономная стоимость крафта колоды (пыль)",
-        yaxis_title="Винрейт (%)",
+        xaxis_title=t(lang, "ds_xaxis"),
+        yaxis_title=t(lang, "ds_yaxis"),
         height=360,
     )
     st.plotly_chart(fig, width="stretch")
     st.dataframe(
-        df[["Название", "Класс", "Винрейт (%)", "Автономная цена", "Карт", "Статус"]].sort_values(
-            by=["Статус", "Винрейт (%)"], ascending=[True, False]
+        df[[col_name, col_class, col_wr, col_auto_cost, col_cards, col_status]].sort_values(
+            by=[col_status, col_wr], ascending=[True, False]
         ),
         width="stretch",
         hide_index=True,
@@ -537,27 +559,52 @@ def main() -> None:
     solvers = discover_solvers()
 
     with st.sidebar:
-        st.header("Параметры запуска")
+        st.session_state.setdefault("ui_lang", "ru")
+        flag_col_ru, flag_col_en = st.columns(2, gap="small")
+        with flag_col_ru:
+            if st.button(
+                "RU",
+                key="lang_ru",
+                width="stretch",
+                type="primary" if st.session_state["ui_lang"] == "ru" else "secondary",
+                help="Русский",
+            ):
+                st.session_state["ui_lang"] = "ru"
+                st.rerun()
+        with flag_col_en:
+            if st.button(
+                "EN",
+                key="lang_en",
+                width="stretch",
+                type="primary" if st.session_state["ui_lang"] == "en" else "secondary",
+                help="English",
+            ):
+                st.session_state["ui_lang"] = "en"
+                st.rerun()
+        lang = st.session_state["ui_lang"]
+
+        st.header(t(lang, "sidebar_header"))
         dataset_choice = st.radio(
-            "Источник данных",
-            options=("Реальный снимок меты", "Синтетический SUKP"),
+            t(lang, "dataset_source"),
+            options=("real", "synthetic"),
+            format_func=lambda opt: t(lang, "dataset_real" if opt == "real" else "dataset_synthetic"),
             index=0,
         )
 
-        if dataset_choice == "Реальный снимок меты":
+        if dataset_choice == "real":
             if not META_SNAPSHOT_PATH.exists():
-                st.error(f"Файл не найден: {META_SNAPSHOT_PATH}")
+                st.error(t(lang, "file_not_found", path=META_SNAPSHOT_PATH))
                 st.stop()
             base_instance = load_instance(META_SNAPSHOT_PATH)
             own_core = st.checkbox(
-                "Учитывать CORE-карты как имеющиеся",
+                t(lang, "own_core"),
                 value=True,
             )
         else:
-            syn_decks = st.slider("Число колод", min_value=10, max_value=60, value=25, step=5)
-            syn_cards = st.slider("Размер пула карт", min_value=150, max_value=500, value=250, step=25)
-            syn_profile = st.selectbox("Профиль коллекции", options=("beginner", "mid", "veteran"), index=1)
-            syn_seed = int(st.number_input("Seed генератора", min_value=0, max_value=999999, value=42, step=1))
+            syn_decks = st.slider(t(lang, "syn_decks"), min_value=10, max_value=60, value=25, step=5)
+            syn_cards = st.slider(t(lang, "syn_cards"), min_value=150, max_value=500, value=250, step=25)
+            syn_profile = st.selectbox(t(lang, "syn_profile"), options=("beginner", "mid", "veteran"), index=1)
+            syn_seed = int(st.number_input(t(lang, "syn_seed"), min_value=0, max_value=999999, value=42, step=1))
             base_instance = generate_instance(
                 num_decks=syn_decks,
                 num_cards=syn_cards,
@@ -567,19 +614,19 @@ def main() -> None:
             own_core = True
 
         st.divider()
-        budget = st.slider("Бюджет пыли", min_value=0, max_value=30000, value=12000, step=200)
-        unlimited_decks = st.checkbox("Без лимита колод (K = None)", value=False)
+        budget = st.slider(t(lang, "dust_budget"), min_value=0, max_value=30000, value=12000, step=200)
+        unlimited_decks = st.checkbox(t(lang, "unlimited_decks"), value=False)
         max_decks = None if unlimited_decks else st.slider(
-            "Максимум колод (K)", min_value=1, max_value=10, value=3, step=1
+            t(lang, "max_decks"), min_value=1, max_value=10, value=3, step=1
         )
 
         st.divider()
         solver_name = st.selectbox(
-            "Алгоритм (солвер)",
+            t(lang, "solver_label"),
             options=list(solvers.keys()),
             format_func=lambda k: SOLVER_LABELS.get(k, k),
         )
-        solver_seed = int(st.number_input("Seed солвера", min_value=0, max_value=999999, value=42, step=1))
+        solver_seed = int(st.number_input(t(lang, "solver_seed"), min_value=0, max_value=999999, value=42, step=1))
 
     effective_instance = build_effective_instance(
         base_instance,
@@ -591,35 +638,41 @@ def main() -> None:
     solution = solver_fn(effective_instance, seed=solver_seed)
     validation_errors = validate_solution(effective_instance, solution)
 
-    st.title("Оптимизатор портфеля колод Hearthstone (SUKP)")
+    st.title(t(lang, "app_title"))
     meta = effective_instance["meta"]
     st.caption(
-        f"Источник: {meta.get('source', '—')} · Дата: {meta.get('date', '—')} · "
-        f"Колод в пуле: {len(effective_instance['decks'])} · "
-        f"Уникальных карт: {len(effective_instance['cards'])} · "
-        f"Солвер: {SOLVER_LABELS.get(solver_name, solver_name)}"
+        t(
+            lang,
+            "app_caption",
+            source=meta.get("source", "—"),
+            date=meta.get("date", "—"),
+            num_decks=len(effective_instance["decks"]),
+            num_cards=len(effective_instance["cards"]),
+            solver=SOLVER_LABELS.get(solver_name, solver_name),
+        )
     )
 
     if validation_errors:
-        st.error("Ошибка валидации решения:\n" + "\n".join(f"- {err}" for err in validation_errors))
+        st.error(t(lang, "validation_error") + "\n" + "\n".join(f"- {err}" for err in validation_errors))
 
-    _render_kpi_row(effective_instance, solution, validation_errors)
+    _render_kpi_row(effective_instance, solution, validation_errors, lang=lang)
     st.write("")
 
     tab_portfolio, tab_curve, tab_dataset = st.tabs(
-        ["Оптимальный портфель", "Кривая бюджета (Budget → Winrate)", "Обзор датасета"]
+        [t(lang, "tab_portfolio"), t(lang, "tab_curve"), t(lang, "tab_dataset")]
     )
     with tab_portfolio:
-        _render_portfolio_tab(effective_instance, solution)
+        _render_portfolio_tab(effective_instance, solution, lang=lang)
     with tab_curve:
         _render_budget_curve_tab(
             effective_instance,
             solver_fn,
             current_budget=budget,
             seed=solver_seed,
+            lang=lang,
         )
     with tab_dataset:
-        _render_dataset_tab(effective_instance, solution)
+        _render_dataset_tab(effective_instance, solution, lang=lang)
 
 
 if __name__ == "__main__":

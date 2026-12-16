@@ -14,6 +14,7 @@ from app.hs_ui import (
     render_crafting_list_html,
     render_deck_html,
 )
+from app.i18n import TRANSLATIONS
 
 META_SNAPSHOT_PATH = Path(__file__).resolve().parent.parent / "data" / "processed" / "meta_snapshot.json"
 
@@ -78,7 +79,10 @@ class TestHearthstoneUI(unittest.TestCase):
 
         self.assertIn("HERO_04.jpg", html_out)
         self.assertIn("https://art.hearthstonejson.com/v1/tiles/DINO_410.webp", html_out)
-        self.assertIn("https://art.hearthstonejson.com/v1/render/latest/enUS/512x/DINO_410.png", html_out)
+        self.assertIn("https://art.hearthstonejson.com/v1/render/latest/ruRU/512x/DINO_410.png", html_out)
+        self.assertIn("calc(100% - 94px)", html_out)
+        self.assertIn("Общих карт: 1", html_out)
+        self.assertIn("Имеется:", html_out)
         self.assertIn('<div class="hs-count-box hs-count-gold">★</div>', html_out)
         self.assertIn('<div class="hs-count-box hs-count-gold">2</div>', html_out)
         self.assertIn("hs-preview-right", html_out)
@@ -89,6 +93,22 @@ class TestHearthstoneUI(unittest.TestCase):
         egg_pos = html_out.index("The Egg of Khelos")
         judgment_pos = html_out.index("Judgment")
         self.assertLess(egg_pos, judgment_pos)
+
+        html_en = render_deck_html(
+            deck,
+            cards_meta,
+            owned_cards={"126616": 1},
+            card_usage_in_portfolio=Counter({"118487": 1, "126616": 2, "69532": 1, "999001": 1}),
+            visual_index=visual_index,
+            auto_cost=3540,
+            shared_cnt=1,
+            preview_side="right",
+            lang="en",
+        )
+        self.assertIn("https://art.hearthstonejson.com/v1/render/latest/enUS/512x/DINO_410.png", html_en)
+        self.assertIn("3,540 dust", html_en)
+        self.assertIn("Shared cards: 1", html_en)
+        self.assertIn("Owned:", html_en)
 
     def test_render_deck_html_synthetic_fallback(self) -> None:
         deck = {
@@ -138,11 +158,19 @@ class TestHearthstoneUI(unittest.TestCase):
         self.assertNotIn("art.hearthstonejson.com/v1/tiles/", html_out)
         self.assertNotIn("art.hearthstonejson.com/v1/render/", html_out)
 
+    def test_i18n_keys_match_between_ru_and_en(self) -> None:
+        self.assertEqual(set(TRANSLATIONS["ru"].keys()), set(TRANSLATIONS["en"].keys()))
+
     def test_styles_contain_overflow_and_preview_rules(self) -> None:
         css = get_hs_styles()
         self.assertIn("overflow: visible !important;", css)
         self.assertIn(".hs-card-preview", css)
         self.assertIn(".hs-craft-grid", css)
+        self.assertIn(":focus-visible", css)
+        self.assertNotIn(":focus-within", css)
+        self.assertIn(".hs-card-list:has(.hs-card-row:hover) .hs-card-row:not(:hover) .hs-card-preview", css)
+        self.assertIn(".st-key-lang_ru button::before", css)
+        self.assertIn(".st-key-lang_en button::before", css)
         self.assertIn("prefers-reduced-motion: no-preference", css)
 
     def test_render_crafting_list_html_real_cards_and_groups(self) -> None:
@@ -194,12 +222,26 @@ class TestHearthstoneUI(unittest.TestCase):
         self.assertIn("800 пыли", html_out)
         self.assertLess(html_out.index("Легендарные"), html_out.index("Эпические"))
         self.assertIn("https://art.hearthstonejson.com/v1/tiles/DINO_410.webp", html_out)
-        self.assertIn("https://art.hearthstonejson.com/v1/render/latest/enUS/512x/DINO_410.png", html_out)
+        self.assertIn("https://art.hearthstonejson.com/v1/render/latest/ruRU/512x/DINO_410.png", html_out)
         self.assertIn("hs-preview-left", html_out)
         self.assertIn("Chef Neth&#x27;rek", html_out)
         self.assertIn("Колоды: Infinity Paladin, Quest Paladin", html_out)
         self.assertIn('<span class="hs-shared-badge">×2</span>', html_out)
         self.assertIn('<span class="hs-dust-pill">1,600</span>', html_out)
+
+        html_en = render_crafting_list_html(
+            crafted,
+            cards_meta,
+            usage,
+            visual_index,
+            deck_names_by_card=deck_names,
+            lang="en",
+        )
+        self.assertIn("https://art.hearthstonejson.com/v1/render/latest/enUS/512x/DINO_410.png", html_en)
+        self.assertIn("Legendary · 3 items (3 copies)", html_en)
+        self.assertIn("4,800 dust", html_en)
+        self.assertIn("Epic · 1 items (2 copies)", html_en)
+        self.assertIn("Decks: Infinity Paladin, Quest Paladin", html_en)
 
     def test_render_crafting_list_html_synthetic_fallback(self) -> None:
         cards_meta = {
@@ -222,6 +264,9 @@ class TestHearthstoneUI(unittest.TestCase):
         self.assertIn("800 пыли", html_out)
         self.assertNotIn("art.hearthstonejson.com/v1/tiles/", html_out)
         self.assertNotIn("art.hearthstonejson.com/v1/render/", html_out)
+
+    def test_i18n_keys_match_between_ru_and_en(self) -> None:
+        self.assertEqual(set(TRANSLATIONS["ru"].keys()), set(TRANSLATIONS["en"].keys()))
 
 
 if __name__ == "__main__":
