@@ -69,17 +69,10 @@ def solve(instance: dict[str, Any], time_limit: float | None = None, seed: int |
     dfs(0, [], 0.0)
 
     status = "timeout" if timed_out else "optimal"
-    return {
-        "solver": "bnb",
-        "status": status,
-        "selected_decks": best_ids,
-        "crafted_cards": best_crafted,
-        "total_winrate": best_wr,
-        "total_dust": best_dust,
-        "runtime_sec": time.perf_counter() - t0,
-        "upper_bound": best_wr if status == "optimal" else None,
-        "extra": {"nodes_visited": nodes, "candidates": len(candidates), "nodes_pruned": pruned},
-    }
+    return dict(solver="bnb", status=status, selected_decks=best_ids, crafted_cards=best_crafted, total_winrate=best_wr,
+                total_dust=best_dust, runtime_sec=time.perf_counter() - t0,
+                upper_bound=best_wr if status == "optimal" else None,
+                extra={"nodes_visited": nodes, "candidates": len(candidates), "nodes_pruned": pruned})
 
 
 if __name__ == "__main__":
