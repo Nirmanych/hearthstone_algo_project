@@ -57,6 +57,7 @@ from src.solvers.milp import (
     conquest_settings,
     missing_dust,
     objective_value,
+    unique_classes_enabled,
     worst_matchup,
 )
 
@@ -241,6 +242,8 @@ def _fill_in_order(
     player = instance["player"]
     have = {cid: int(cnt) for cid, cnt in player["owned_cards"].items()}
     remaining = int(player["budget"])
+    enforce_unique = unique_classes_enabled(player)
+    used_classes: set[str] = set()
     chosen: list[str] = []
     chosen_set: set[str] = set()
 
@@ -252,10 +255,15 @@ def _fill_in_order(
                 break
             if deck["id"] in chosen_set:
                 continue
+            cls = str(deck["card_class"])
+            if enforce_unique and cls in used_classes:
+                continue
             cost = missing_dust(deck, cards, have)
             if cost <= remaining:
                 chosen.append(deck["id"])
                 chosen_set.add(deck["id"])
+                if enforce_unique:
+                    used_classes.add(cls)
                 remaining -= cost
                 _add_deck(deck, have)
                 added = True
@@ -273,6 +281,8 @@ def _fill_cheapest_first(
     player = instance["player"]
     have = {cid: int(cnt) for cid, cnt in player["owned_cards"].items()}
     remaining = int(player["budget"])
+    enforce_unique = unique_classes_enabled(player)
+    used_classes: set[str] = set()
     index = {deck["id"]: idx for idx, deck in enumerate(instance["decks"])}
     pool = list(decks)
     chosen: list[str] = []
@@ -280,6 +290,9 @@ def _fill_cheapest_first(
     while len(chosen) < limit:
         best: tuple[tuple[float, float, float, int], Mapping[str, Any], int] | None = None
         for deck in pool:
+            cls = str(deck["card_class"])
+            if enforce_unique and cls in used_classes:
+                continue
             cost = missing_dust(deck, cards, have)
             if cost > remaining:
                 continue
@@ -295,6 +308,8 @@ def _fill_cheapest_first(
             break
         _key, deck, cost = best
         chosen.append(deck["id"])
+        if enforce_unique:
+            used_classes.add(str(deck["card_class"]))
         remaining -= cost
         _add_deck(deck, have)
         pool.remove(deck)

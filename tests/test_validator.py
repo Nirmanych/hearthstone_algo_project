@@ -207,6 +207,15 @@ class ValidatorTests(unittest.TestCase):
         s["upper_bound"] = s["total_winrate"] - 0.01
         self.assertTrue(any("upper_bound" in e for e in validate_solution(inst, s)))
 
+        # unique_classes rejects duplicate classes
+        uniq_inst = _sample_instance()
+        uniq_inst["player"]["unique_classes"] = True
+        self.assertTrue(any("unique_classes" in e for e in validate_solution(uniq_inst, base)))
+
+        # unique_classes accepts distinct classes
+        uniq_inst["decks"][1]["card_class"] = "WARRIOR"
+        self.assertEqual(validate_solution(uniq_inst, base), [])
+
 
 if __name__ == "__main__":
     unittest.main()

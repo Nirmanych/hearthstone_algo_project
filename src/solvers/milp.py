@@ -186,6 +186,11 @@ def conquest_settings(player: Mapping[str, Any]) -> tuple[bool, float]:
     return True, lam
 
 
+def unique_classes_enabled(player: Mapping[str, Any]) -> bool:
+    """Return True when at most one deck per card_class may be selected."""
+    return bool(player.get("unique_classes", False))
+
+
 def archetypes_of(matchups: Any) -> tuple[str, ...]:
     """Sorted union of opponent archetypes over all matchup rows."""
     if not isinstance(matchups, Mapping):
@@ -421,6 +426,16 @@ def build_model(
                 if value != 0.0:
                     entries.append((i, -value))
             add_row(entries, 0.0)
+
+    # Unique classes: at most one deck per card_class.
+    if unique_classes_enabled(player):
+        class_groups: dict[str, list[int]] = {}
+        for i, deck in enumerate(decks_in_model):
+            cls = str(deck["card_class"])
+            class_groups.setdefault(cls, []).append(i)
+        for indices in class_groups.values():
+            if len(indices) >= 2:
+                add_row(((i, 1.0) for i in indices), 1.0)
 
     a_ub = coo_array(
         (np.asarray(vals, dtype=float), (np.asarray(rows, dtype=np.int64), np.asarray(cols, dtype=np.int64))),

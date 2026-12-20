@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import base64
 import html
 import json
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+
+import pandas as pd
 
 try:
     from app.i18n import HS_RENDER_LOCALE, RARITY_LABELS, t
@@ -16,6 +19,16 @@ except ModuleNotFoundError:
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CARDS_RAW_PATH = PROJECT_ROOT / "data" / "raw" / "cards.collectible.json"
+CLASS_ICONS_DIR = PROJECT_ROOT / "app" / "assets" / "classes" / "icons"
+CLASS_SKINS_DIR = PROJECT_ROOT / "app" / "assets" / "classes" / "skins"
+
+_IMAGE_MIMES: dict[str, str] = {
+    ".webp": "image/webp",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".svg": "image/svg+xml",
+}
 
 HS_TILE_URL = "https://art.hearthstonejson.com/v1/tiles/{card_id}.webp"
 HS_RENDER_URL = "https://art.hearthstonejson.com/v1/render/latest/{locale}/512x/{card_id}.png"
@@ -90,6 +103,96 @@ def _load_card_visual_index_cached(path_str: str) -> dict[str, dict[str, Any]]:
 def load_card_visual_index(cards_json_path: Path = CARDS_RAW_PATH) -> dict[str, dict[str, Any]]:
     """Return mapping of str(dbfId) -> visual metadata (card_id, cost, type, rarity)."""
     return _load_card_visual_index_cached(str(Path(cards_json_path).resolve()))
+
+
+def _file_to_data_uri(path: Path) -> str | None:
+    mime = _IMAGE_MIMES.get(path.suffix.lower())
+    if not mime or not path.is_file():
+        return None
+    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:{mime};base64,{encoded}"
+
+
+@lru_cache(maxsize=4)
+def _load_class_icons_cached(dir_str: str) -> dict[str, str]:
+    icons_dir = Path(dir_str)
+    if not icons_dir.is_dir():
+        return {}
+    result: dict[str, str] = {}
+    for file_path in sorted(icons_dir.iterdir()):
+        if not file_path.is_file():
+            continue
+        uri = _file_to_data_uri(file_path)
+        if uri:
+            result[file_path.stem.upper()] = uri
+    return result
+
+
+def load_class_icon_data_uris(icons_dir: Path = CLASS_ICONS_DIR) -> dict[str, str]:
+    """Return mapping of uppercase class name -> base64 data URI from icons_dir."""
+    return _load_class_icons_cached(str(Path(icons_dir).resolve()))
+
+
+@lru_cache(maxsize=4)
+def _load_catalog_hero_ids_cached(cards_path_str: str) -> dict[str, list[str]]:
+    path = Path(cards_path_str)
+    by_class: dict[str, list[str]] = {}
+    if path.exists():
+        with path.open("r", encoding="utf-8") as fh:
+            raw_cards = json.load(fh)
+        if isinstance(raw_cards, list):
+            for entry in raw_cards:
+                if not isinstance(entry, dict):
+                    continue
+                if entry.get("type") != "HERO":
+                    continue
+                card_id = str(entry.get("id", ""))
+                card_class = str(entry.get("cardClass", "")).upper()
+                if card_id.startswith("HERO_") and card_class in CLASS_HERO_IDS:
+                    by_class.setdefault(card_class, []).append(card_id)
+    for cls, default_hero in CLASS_HERO_IDS.items():
+        ids = set(by_class.get(cls, []))
+        ids.add(default_hero)
+        by_class[cls] = sorted(ids, key=lambda hid: (len(hid), hid))
+    return by_class
+
+
+def load_class_hero_skins(
+    cards_json_path: Path = CARDS_RAW_PATH,
+    skins_dir: Path = CLASS_SKINS_DIR,
+) -> dict[str, list[str]]:
+    """Return mapping of class -> list of hero skin URLs/data URIs (local skins first)."""
+    catalog_ids = _load_catalog_hero_ids_cached(str(Path(cards_json_path).resolve()))
+    skins_path = Path(skins_dir)
+    result: dict[str, list[str]] = {}
+
+    local_by_class: dict[str, list[str]] = {}
+    if skins_path.is_dir():
+        for entry in sorted(skins_path.iterdir()):
+            if entry.is_dir():
+                cls_key = entry.name.upper()
+                if cls_key in CLASS_HERO_IDS:
+                    for img in sorted(entry.iterdir()):
+                        uri = _file_to_data_uri(img)
+                        if uri:
+                            local_by_class.setdefault(cls_key, []).append(uri)
+            elif entry.is_file() and entry.suffix.lower() in _IMAGE_MIMES:
+                stem_upper = entry.stem.upper()
+                matched_cls = next(
+                    (cls for cls in CLASS_HERO_IDS if stem_upper == cls or stem_upper.startswith(f"{cls}_") or stem_upper.startswith(f"{cls}-")),
+                    None,
+                )
+                if matched_cls:
+                    uri = _file_to_data_uri(entry)
+                    if uri:
+                        local_by_class.setdefault(matched_cls, []).append(uri)
+
+    for cls in CLASS_HERO_IDS:
+        urls = list(local_by_class.get(cls, []))
+        for hid in catalog_ids.get(cls, [CLASS_HERO_IDS[cls]]):
+            urls.append(HS_HERO_URL.format(hero_id=hid))
+        result[cls] = urls
+    return result
 
 
 def get_hs_styles() -> str:
@@ -484,6 +587,114 @@ def get_hs_styles() -> str:
 .st-key-lang_en button::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='s'%3E%3Cpath d='M0,0 v30 h60 v-30 z'/%3E%3C/clipPath%3E%3CclipPath id='t'%3E%3Cpath d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23s)'%3E%3Cpath d='M0,0 v30 h60 v-30 z' fill='%23012169'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' stroke='%23FFFFFF' stroke-width='6'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23FFFFFF' stroke-width='10'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E");
 }
+
+.hs-mu-wrap {
+  background: #10141b;
+  border: 1px solid #263140;
+  border-radius: 10px;
+  padding: 12px 14px 10px;
+  overflow-x: auto;
+}
+
+.hs-mu-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hs-mu-deck-th {
+  text-align: right;
+  padding: 6px 10px 6px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hs-mu-cell {
+  text-align: center;
+  padding: 10px 6px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0b0f15;
+  min-width: 52px;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.hs-mu-cell:hover {
+  filter: brightness(1.1);
+  transform: scale(1.04);
+}
+
+.hs-mu-avg-row .hs-mu-deck-th {
+  color: #f7c948;
+  font-weight: 800;
+  border-top: 1px solid #334155;
+  padding-top: 9px;
+}
+
+.hs-mu-avg-row .hs-mu-cell {
+  font-weight: 800;
+}
+
+.hs-mu-worst {
+  box-shadow: inset 0 0 0 2px #7f1d1d, 0 0 0 1px #ef4444;
+}
+
+.hs-mu-best {
+  box-shadow: inset 0 0 0 2px #064e3b, 0 0 0 1px #10b981;
+}
+
+.hs-mu-icon-cell {
+  text-align: center;
+  padding: 8px 2px 2px;
+  vertical-align: middle;
+}
+
+.hs-mu-class-icon {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+  transition: transform 0.14s ease;
+  display: inline-block;
+}
+
+.hs-mu-class-icon:hover {
+  transform: scale(1.16);
+}
+
+.hs-mu-text-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+  display: inline-block;
+  padding: 2px 4px;
+}
+
+.hs-mu-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.hs-mu-legend-bar {
+  width: 120px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #10b981 100%);
+}
 </style>"""
 
 
@@ -599,17 +810,19 @@ def render_deck_html(
     auto_cost: int,
     shared_cnt: int,
     preview_side: str = "right",
+    hero_bg_url: str | None = None,
     lang: str = "ru",
 ) -> str:
     """Render a Hearthstone/HSReplay-style deck card with hoverable full card previews."""
     card_class = str(deck.get("card_class", "NEUTRAL")).upper()
     class_color = CLASS_COLORS.get(card_class, "#D99B26")
     hero_id = CLASS_HERO_IDS.get(card_class)
-    if hero_id:
+    resolved_hero_url = hero_bg_url or (HS_HERO_URL.format(hero_id=hero_id) if hero_id else None)
+    if resolved_hero_url:
         hero_bg = (
             f"background-image: linear-gradient(180deg, rgba(16,20,27,0.20) 0%, "
             f"rgba(16,20,27,0.88) 85%, rgba(16,20,27,0.96) 100%), "
-            f"url('{HS_HERO_URL.format(hero_id=hero_id)}');"
+            f"url('{resolved_hero_url}');"
         )
     else:
         hero_bg = "background-image: linear-gradient(135deg, #242c3b 0%, #141820 100%);"
@@ -797,3 +1010,90 @@ def render_crafting_list_html(
         )
 
     return f'<div class="hs-craft-wrap">{"".join(group_fragments)}</div>'
+
+
+def _matchup_cell_bg(wr_pct: float) -> str:
+    """Interpolate winrate % in [30, 70] across #EF4444 -> #F59E0B -> #10B981."""
+    clamped = max(30.0, min(70.0, float(wr_pct)))
+    if clamped <= 50.0:
+        t_val = (clamped - 30.0) / 20.0
+        r = round(239 + (245 - 239) * t_val)
+        g = round(68 + (158 - 68) * t_val)
+        b = round(68 + (11 - 68) * t_val)
+    else:
+        t_val = (clamped - 50.0) / 20.0
+        r = round(245 + (16 - 245) * t_val)
+        g = round(158 + (185 - 158) * t_val)
+        b = round(11 + (129 - 11) * t_val)
+    return f"rgb({r}, {g}, {b})"
+
+
+def render_matchup_matrix_html(
+    mu_df: pd.DataFrame,
+    *,
+    icon_uris: dict[str, str],
+    worst_opp: str | None = None,
+    best_opp: str | None = None,
+    lang: str = "ru",
+) -> str:
+    """Render an HSReplay-style HTML/CSS matchup heatmap with class icons along the bottom."""
+    if mu_df.empty:
+        return ""
+
+    columns = list(mu_df.columns)
+    num_rows = len(mu_df.index)
+    body_rows: list[str] = []
+
+    for row_idx, row_label in enumerate(mu_df.index):
+        is_avg = row_idx == num_rows - 1
+        row_cls = ' class="hs-mu-avg-row"' if is_avg else ""
+        safe_row = html.escape(str(row_label))
+        cells: list[str] = [f'<th class="hs-mu-deck-th" title="{safe_row}">{safe_row}</th>']
+
+        for col in columns:
+            val = float(mu_df.loc[row_label, col])
+            bg = _matchup_cell_bg(val)
+            extra_cls = ""
+            if is_avg:
+                if col == worst_opp:
+                    extra_cls = " hs-mu-worst"
+                elif col == best_opp:
+                    extra_cls = " hs-mu-best"
+            safe_col = html.escape(str(col))
+            cells.append(
+                f'<td class="hs-mu-cell{extra_cls}" style="background:{bg};" '
+                f'title="{safe_row} vs {safe_col}: {val:.1f}%">{val:.1f}%</td>'
+            )
+        body_rows.append(f"<tr{row_cls}>{''.join(cells)}</tr>")
+
+    footer_cells: list[str] = ['<th></th>']
+    for col in columns:
+        col_str = str(col)
+        safe_col = html.escape(col_str)
+        uri = icon_uris.get(col_str.upper())
+        if uri:
+            footer_cells.append(
+                f'<th class="hs-mu-icon-cell">'
+                f'<img class="hs-mu-class-icon" src="{uri}" alt="{safe_col}" title="{safe_col}" />'
+                f"</th>"
+            )
+        else:
+            footer_cells.append(
+                f'<th class="hs-mu-icon-cell"><span class="hs-mu-text-label">{safe_col}</span></th>'
+            )
+
+    legend_label = html.escape(t(lang, "matchup_colorbar"))
+    return (
+        f'<div class="hs-mu-wrap">'
+        f'<table class="hs-mu-table">'
+        f"<tbody>{''.join(body_rows)}</tbody>"
+        f"<tfoot><tr>{''.join(footer_cells)}</tr></tfoot>"
+        f"</table>"
+        f'<div class="hs-mu-legend">'
+        f"<span>{legend_label}:</span>"
+        f"<span>30%</span>"
+        f'<span class="hs-mu-legend-bar"></span>'
+        f"<span>70%</span>"
+        f"</div>"
+        f"</div>"
+    )

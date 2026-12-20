@@ -68,6 +68,37 @@ class BnBSolverTests(unittest.TestCase):
         solve(inst)
         self.assertEqual(inst, snapshot)
 
+    def test_conquest_and_unique_classes_match_milp(self) -> None:
+        from src.solvers.milp import solve as milp_solve
+        from tests.test_milp import _make_conquest_instance
+
+        for lam in (0.0, 1.0, 5.0):
+            with self.subTest(conquest_lambda=lam):
+                inst = _make_conquest_instance(lam)
+                bnb = solve(inst)
+                exact = milp_solve(inst)
+                assert_valid_solution(inst, bnb)
+                self.assertEqual(bnb["status"], "optimal")
+                self.assertAlmostEqual(
+                    bnb["extra"]["objective"], exact["extra"]["objective"], places=9
+                )
+
+        inst_uniq = _make_pdf_sharing_instance()
+        inst_uniq["player"]["unique_classes"] = True
+        inst_uniq["decks"][1]["card_class"] = inst_uniq["decks"][2]["card_class"]
+        bnb_uniq = solve(inst_uniq)
+        exact_uniq = milp_solve(inst_uniq)
+        assert_valid_solution(inst_uniq, bnb_uniq)
+        self.assertAlmostEqual(bnb_uniq["total_winrate"], exact_uniq["total_winrate"], places=9)
+
+        inst_inf = _make_pdf_sharing_instance()
+        inst_inf["player"]["mode"] = "conquest"
+        inst_inf["player"]["max_decks"] = 3
+        inst_inf["player"]["budget"] = 3200
+        bnb_inf = solve(inst_inf)
+        assert_valid_solution(inst_inf, bnb_inf)
+        self.assertEqual(bnb_inf["status"], "infeasible")
+
 
 if __name__ == "__main__":
     unittest.main()

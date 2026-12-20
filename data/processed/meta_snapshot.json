@@ -1,16 +1,32 @@
 {
   "meta": {
-    "source": "hearthstonejson+hsguru",
-    "date": "2026-12-15",
+    "source": "hearthstonejson+hsguru+hsreplay",
+    "date": "2026-12-20",
     "is_synthetic": false,
     "seed": null,
-    "notes": "Standard meta snapshot"
+    "notes": "Standard meta snapshot (55 decks, 11 classes, with class matchups)"
   },
   "cards": {
-    "69509": {
-      "name": "Holy Smite",
+    "66176": {
+      "name": "Illidari Inquisitor",
+      "rarity": "RARE",
+      "card_class": "DEMONHUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69501": {
+      "name": "Fireball",
       "rarity": "COMMON",
-      "card_class": "PRIEST",
+      "card_class": "MAGE",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69507": {
+      "name": "Aldrachi Warblades",
+      "rarity": "COMMON",
+      "card_class": "DEMONHUNTER",
       "set": "CORE",
       "dust_cost": 0,
       "cap": 2
@@ -39,6 +55,14 @@
       "dust_cost": 0,
       "cap": 2
     },
+    "69545": {
+      "name": "Tracking",
+      "rarity": "RARE",
+      "card_class": "HUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
     "69550": {
       "name": "Innervate",
       "rarity": "RARE",
@@ -51,6 +75,38 @@
       "name": "Hex",
       "rarity": "COMMON",
       "card_class": "SHAMAN",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69553": {
+      "name": "Mortal Coil",
+      "rarity": "COMMON",
+      "card_class": "WARLOCK",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69558": {
+      "name": "Chaos Strike",
+      "rarity": "COMMON",
+      "card_class": "DEMONHUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69586": {
+      "name": "Battlefiend",
+      "rarity": "COMMON",
+      "card_class": "DEMONHUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69588": {
+      "name": "Raging Felscreamer",
+      "rarity": "RARE",
+      "card_class": "DEMONHUNTER",
       "set": "CORE",
       "dust_cost": 0,
       "cap": 2
@@ -79,6 +135,22 @@
       "dust_cost": 0,
       "cap": 2
     },
+    "69625": {
+      "name": "Lightning Bolt",
+      "rarity": "COMMON",
+      "card_class": "SHAMAN",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69629": {
+      "name": "Lightning Storm",
+      "rarity": "RARE",
+      "card_class": "SHAMAN",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
     "69638": {
       "name": "Slam",
       "rarity": "COMMON",
@@ -86,6 +158,14 @@
       "set": "CORE",
       "dust_cost": 0,
       "cap": 2
+    },
+    "69655": {
+      "name": "Bloodmage Thalnos",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 1
     },
     "69677": {
       "name": "Bloodsail Raider",
@@ -103,10 +183,50 @@
       "dust_cost": 0,
       "cap": 2
     },
+    "69683": {
+      "name": "Crimson Sigil Runner",
+      "rarity": "COMMON",
+      "card_class": "DEMONHUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69684": {
+      "name": "Spectral Sight",
+      "rarity": "COMMON",
+      "card_class": "DEMONHUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
     "69705": {
       "name": "Righteous Protector",
       "rarity": "COMMON",
       "card_class": "PALADIN",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69735": {
+      "name": "Drain Soul",
+      "rarity": "COMMON",
+      "card_class": "WARLOCK",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "69740": {
+      "name": "Eye Beam",
+      "rarity": "EPIC",
+      "card_class": "DEMONHUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "76273": {
+      "name": "Blizzard",
+      "rarity": "RARE",
+      "card_class": "MAGE",
       "set": "CORE",
       "dust_cost": 0,
       "cap": 2
@@ -127,8 +247,32 @@
       "dust_cost": 0,
       "cap": 2
     },
+    "78353": {
+      "name": "Battlefield Necromancer",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "80645": {
+      "name": "Grave Strength",
+      "rarity": "EPIC",
+      "card_class": "DEATHKNIGHT",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
     "80647": {
       "name": "Chillfallen Baron",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "80818": {
+      "name": "Body Bagger",
       "rarity": "COMMON",
       "card_class": "DEATHKNIGHT",
       "set": "CORE",
@@ -139,6 +283,14 @@
       "name": "Gnome Muncher",
       "rarity": "COMMON",
       "card_class": "DEATHKNIGHT",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "97343": {
+      "name": "Hench-Clan Thug",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
       "set": "CORE",
       "dust_cost": 0,
       "cap": 2
@@ -167,6 +319,22 @@
       "dust_cost": 0,
       "cap": 1
     },
+    "102221": {
+      "name": "Rustrot Viper",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "102222": {
+      "name": "Royal Librarian",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
     "102224": {
       "name": "Cult Neophyte",
       "rarity": "RARE",
@@ -191,6 +359,14 @@
       "dust_cost": 0,
       "cap": 2
     },
+    "102228": {
+      "name": "Murmy",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
     "102745": {
       "name": "Fan of Knives",
       "rarity": "COMMON",
@@ -199,10 +375,34 @@
       "dust_cost": 0,
       "cap": 2
     },
+    "106323": {
+      "name": "Voltaic Burst",
+      "rarity": "RARE",
+      "card_class": "SHAMAN",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "111318": {
+      "name": "Acolyte of Death",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
     "111319": {
       "name": "Nerubian Swarmguard",
       "rarity": "COMMON",
       "card_class": "DEATHKNIGHT",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "111365": {
+      "name": "Frostbolt",
+      "rarity": "COMMON",
+      "card_class": "MAGE",
       "set": "CORE",
       "dust_cost": 0,
       "cap": 2
@@ -261,6 +461,14 @@
       "card_class": "DEATHKNIGHT",
       "set": "EMERALD_DREAM",
       "dust_cost": 40,
+      "cap": 2
+    },
+    "114310": {
+      "name": "Twilight Influence",
+      "rarity": "RARE",
+      "card_class": "PRIEST",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 100,
       "cap": 2
     },
     "114510": {
@@ -327,6 +535,14 @@
       "dust_cost": 40,
       "cap": 2
     },
+    "114935": {
+      "name": "Bitterbloom Knight",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 40,
+      "cap": 2
+    },
     "114966": {
       "name": "Sanguine Infestation",
       "rarity": "RARE",
@@ -343,14 +559,6 @@
       "dust_cost": 100,
       "cap": 2
     },
-    "115080": {
-      "name": "Horn of Plenty",
-      "rarity": "COMMON",
-      "card_class": "DRUID",
-      "set": "EMERALD_DREAM",
-      "dust_cost": 40,
-      "cap": 2
-    },
     "115088": {
       "name": "Nightmare Fuel",
       "rarity": "COMMON",
@@ -359,14 +567,6 @@
       "dust_cost": 40,
       "cap": 2
     },
-    "115090": {
-      "name": "Shaladrassil",
-      "rarity": "LEGENDARY",
-      "card_class": "NEUTRAL",
-      "set": "EMERALD_DREAM",
-      "dust_cost": 1600,
-      "cap": 1
-    },
     "115139": {
       "name": "Nightmare Lord Xavius",
       "rarity": "LEGENDARY",
@@ -374,6 +574,14 @@
       "set": "EMERALD_DREAM",
       "dust_cost": 1600,
       "cap": 1
+    },
+    "115191": {
+      "name": "Petal Peddler",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 40,
+      "cap": 2
     },
     "115198": {
       "name": "Wyvern's Slumber",
@@ -395,6 +603,14 @@
       "name": "Kaldorei Priestess",
       "rarity": "RARE",
       "card_class": "PRIEST",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "115612": {
+      "name": "Twisted Webweaver",
+      "rarity": "RARE",
+      "card_class": "ROGUE",
       "set": "EMERALD_DREAM",
       "dust_cost": 100,
       "cap": 2
@@ -463,10 +679,18 @@
       "dust_cost": 1600,
       "cap": 1
     },
-    "115971": {
-      "name": "Demolition Renovator",
-      "rarity": "EPIC",
-      "card_class": "NEUTRAL",
+    "116296": {
+      "name": "Monstrous Mosquito",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "117030": {
+      "name": "Felrattler",
+      "rarity": "COMMON",
+      "card_class": "DEMONHUNTER",
       "set": "CORE",
       "dust_cost": 0,
       "cap": 2
@@ -495,6 +719,22 @@
       "dust_cost": 400,
       "cap": 2
     },
+    "117511": {
+      "name": "Meadowstrider",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "EMERALD_DREAM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "117535": {
+      "name": "Conjured Bookkeeper",
+      "rarity": "EPIC",
+      "card_class": "MAGE",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 400,
+      "cap": 2
+    },
     "117544": {
       "name": "Reach Equilibrium",
       "rarity": "LEGENDARY",
@@ -511,10 +751,26 @@
       "dust_cost": 100,
       "cap": 2
     },
-    "117648": {
-      "name": "Story of Barnabus",
+    "117606": {
+      "name": "Flight of the Firehawk",
       "rarity": "COMMON",
-      "card_class": "DRUID",
+      "card_class": "SHAMAN",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "117666": {
+      "name": "Reluctant Wrangler",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "117684": {
+      "name": "Hive Map",
+      "rarity": "COMMON",
+      "card_class": "DEMONHUNTER",
       "set": "THE_LOST_CITY",
       "dust_cost": 40,
       "cap": 2
@@ -534,14 +790,6 @@
       "set": "THE_LOST_CITY",
       "dust_cost": 100,
       "cap": 2
-    },
-    "117716": {
-      "name": "Enter the Lost City",
-      "rarity": "LEGENDARY",
-      "card_class": "WARRIOR",
-      "set": "THE_LOST_CITY",
-      "dust_cost": 1600,
-      "cap": 1
     },
     "117719": {
       "name": "Platysaur",
@@ -583,12 +831,12 @@
       "dust_cost": 100,
       "cap": 2
     },
-    "118259": {
-      "name": "Crystal Tender",
-      "rarity": "EPIC",
+    "118238": {
+      "name": "Ultragigasaur",
+      "rarity": "COMMON",
       "card_class": "NEUTRAL",
       "set": "THE_LOST_CITY",
-      "dust_cost": 400,
+      "dust_cost": 40,
       "cap": 2
     },
     "118265": {
@@ -597,6 +845,22 @@
       "card_class": "MAGE",
       "set": "THE_LOST_CITY",
       "dust_cost": 100,
+      "cap": 2
+    },
+    "118266": {
+      "name": "Storage Scuffle",
+      "rarity": "RARE",
+      "card_class": "MAGE",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "118279": {
+      "name": "Blob of Tar",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 40,
       "cap": 2
     },
     "118404": {
@@ -615,6 +879,14 @@
       "dust_cost": 40,
       "cap": 2
     },
+    "118481": {
+      "name": "Mirrex, the Crystalline",
+      "rarity": "LEGENDARY",
+      "card_class": "ROGUE",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 1600,
+      "cap": 1
+    },
     "118487": {
       "name": "The Egg of Khelos",
       "rarity": "LEGENDARY",
@@ -623,10 +895,26 @@
       "dust_cost": 1600,
       "cap": 1
     },
+    "118494": {
+      "name": "Possessed Animancer",
+      "rarity": "RARE",
+      "card_class": "WARLOCK",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 100,
+      "cap": 2
+    },
     "118496": {
       "name": "Holy Eggbearer",
       "rarity": "RARE",
       "card_class": "NEUTRAL",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "118617": {
+      "name": "Seismopod",
+      "rarity": "RARE",
+      "card_class": "DRUID",
       "set": "THE_LOST_CITY",
       "dust_cost": 100,
       "cap": 2
@@ -637,6 +925,30 @@
       "card_class": "PRIEST",
       "set": "THE_LOST_CITY",
       "dust_cost": 40,
+      "cap": 2
+    },
+    "118765": {
+      "name": "Falric",
+      "rarity": "LEGENDARY",
+      "card_class": "DEATHKNIGHT",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 1
+    },
+    "118766": {
+      "name": "Raptor-Nest Nurse",
+      "rarity": "COMMON",
+      "card_class": "HUNTER",
+      "set": "THE_LOST_CITY",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "119314": {
+      "name": "Portal Vanguard",
+      "rarity": "RARE",
+      "card_class": "NEUTRAL",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
       "cap": 2
     },
     "119432": {
@@ -663,11 +975,19 @@
       "dust_cost": 40,
       "cap": 2
     },
-    "119532": {
-      "name": "Opu the Unseen",
+    "119541": {
+      "name": "Mirror Dimension",
+      "rarity": "COMMON",
+      "card_class": "MAGE",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "119707": {
+      "name": "Ranger General Sylvanas",
       "rarity": "LEGENDARY",
-      "card_class": "ROGUE",
-      "set": "THE_LOST_CITY",
+      "card_class": "HUNTER",
+      "set": "TIME_TRAVEL",
       "dust_cost": 1600,
       "cap": 1
     },
@@ -719,6 +1039,14 @@
       "dust_cost": 1600,
       "cap": 1
     },
+    "120074": {
+      "name": "Broxigar",
+      "rarity": "LEGENDARY",
+      "card_class": "DEMONHUNTER",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 1600,
+      "cap": 1
+    },
     "120176": {
       "name": "Thunderquake",
       "rarity": "RARE",
@@ -735,6 +1063,14 @@
       "dust_cost": 0,
       "cap": 1
     },
+    "120208": {
+      "name": "Contingency",
+      "rarity": "COMMON",
+      "card_class": "DRUID",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
     "120429": {
       "name": "Prize Vendor",
       "rarity": "COMMON",
@@ -743,10 +1079,66 @@
       "dust_cost": 0,
       "cap": 2
     },
+    "120437": {
+      "name": "Primordial Overseer",
+      "rarity": "COMMON",
+      "card_class": "SHAMAN",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
     "120477": {
       "name": "Intertwined Fate",
       "rarity": "RARE",
       "card_class": "PRIEST",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "120482": {
+      "name": "Twilight Timehopper",
+      "rarity": "COMMON",
+      "card_class": "WARLOCK",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "120484": {
+      "name": "Entropic Continuity",
+      "rarity": "RARE",
+      "card_class": "WARLOCK",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "120485": {
+      "name": "Tachyon Barrage",
+      "rarity": "COMMON",
+      "card_class": "WARLOCK",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "120487": {
+      "name": "Fatebreaker",
+      "rarity": "RARE",
+      "card_class": "WARLOCK",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "120488": {
+      "name": "Ruinous Velocidrake",
+      "rarity": "COMMON",
+      "card_class": "WARLOCK",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "120490": {
+      "name": "RAFAAM LADDER!!",
+      "rarity": "RARE",
+      "card_class": "WARLOCK",
       "set": "TIME_TRAVEL",
       "dust_cost": 100,
       "cap": 2
@@ -759,10 +1151,26 @@
       "dust_cost": 100,
       "cap": 2
     },
+    "120530": {
+      "name": "Shadows of Yesterday",
+      "rarity": "RARE",
+      "card_class": "DEATHKNIGHT",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
+      "cap": 2
+    },
     "120572": {
       "name": "Blazing Invocation",
       "rarity": "RARE",
       "card_class": "SHAMAN",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "120577": {
+      "name": "Mo'arg Forgefiend",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
       "set": "CORE",
       "dust_cost": 0,
       "cap": 2
@@ -773,6 +1181,14 @@
       "card_class": "PALADIN",
       "set": "TIME_TRAVEL",
       "dust_cost": 40,
+      "cap": 2
+    },
+    "120647": {
+      "name": "Deja Vu",
+      "rarity": "RARE",
+      "card_class": "ROGUE",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
       "cap": 2
     },
     "120648": {
@@ -839,6 +1255,14 @@
       "dust_cost": 40,
       "cap": 2
     },
+    "120878": {
+      "name": "Priestess of Fury",
+      "rarity": "RARE",
+      "card_class": "DEMONHUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
     "120881": {
       "name": "Wailing Vapor",
       "rarity": "COMMON",
@@ -862,6 +1286,14 @@
       "set": "TIME_TRAVEL",
       "dust_cost": 40,
       "cap": 2
+    },
+    "120985": {
+      "name": "Chrono-Lord Deios",
+      "rarity": "LEGENDARY",
+      "card_class": "NEUTRAL",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 1600,
+      "cap": 1
     },
     "121020": {
       "name": "Static Shock",
@@ -935,12 +1367,52 @@
       "dust_cost": 40,
       "cap": 2
     },
+    "121176": {
+      "name": "Bitter End",
+      "rarity": "RARE",
+      "card_class": "NEUTRAL",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "121188": {
+      "name": "Eternal Firebolt",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "121196": {
+      "name": "Prescient Slitherdrake",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "TIME_TRAVEL",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "121675": {
+      "name": "Sands of Time",
+      "rarity": "EPIC",
+      "card_class": "NEUTRAL",
+      "set": "EVENT",
+      "dust_cost": 400,
+      "cap": 2
+    },
     "122454": {
       "name": "Spellweaver's Brilliance",
       "rarity": "COMMON",
       "card_class": "MAGE",
       "set": "CATACLYSM",
       "dust_cost": 40,
+      "cap": 2
+    },
+    "122500": {
+      "name": "Darkscale Broodmother",
+      "rarity": "RARE",
+      "card_class": "NEUTRAL",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
       "cap": 2
     },
     "122632": {
@@ -950,6 +1422,14 @@
       "set": "CATACLYSM",
       "dust_cost": 1600,
       "cap": 1
+    },
+    "122637": {
+      "name": "Sheltered Survivor",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
     },
     "122639": {
       "name": "Envoy of the End",
@@ -967,6 +1447,22 @@
       "dust_cost": 40,
       "cap": 2
     },
+    "122711": {
+      "name": "Eldritch Tentacles",
+      "rarity": "RARE",
+      "card_class": "WARLOCK",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "122712": {
+      "name": "Shrine of Twilight",
+      "rarity": "RARE",
+      "card_class": "WARLOCK",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
+      "cap": 2
+    },
     "122720": {
       "name": "Cursed Chains",
       "rarity": "EPIC",
@@ -981,6 +1477,14 @@
       "card_class": "DEATHKNIGHT",
       "set": "CATACLYSM",
       "dust_cost": 40,
+      "cap": 2
+    },
+    "122770": {
+      "name": "Broxigar's Last Stand",
+      "rarity": "RARE",
+      "card_class": "DEMONHUNTER",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
       "cap": 2
     },
     "122771": {
@@ -1015,6 +1519,30 @@
       "dust_cost": 1600,
       "cap": 1
     },
+    "122865": {
+      "name": "Magmaw",
+      "rarity": "LEGENDARY",
+      "card_class": "HUNTER",
+      "set": "CATACLYSM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "122879": {
+      "name": "Talanji's Last Stand",
+      "rarity": "RARE",
+      "card_class": "DEATHKNIGHT",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "122932": {
+      "name": "Sylvanas's Triumph",
+      "rarity": "COMMON",
+      "card_class": "HUNTER",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
     "122933": {
       "name": "Carrier Whelp",
       "rarity": "COMMON",
@@ -1029,6 +1557,14 @@
       "card_class": "SHAMAN",
       "set": "CATACLYSM",
       "dust_cost": 100,
+      "cap": 2
+    },
+    "122950": {
+      "name": "Crackling Cloudstrider",
+      "rarity": "EPIC",
+      "card_class": "SHAMAN",
+      "set": "CATACLYSM",
+      "dust_cost": 400,
       "cap": 2
     },
     "122953": {
@@ -1079,12 +1615,28 @@
       "dust_cost": 1600,
       "cap": 1
     },
+    "122978": {
+      "name": "Merithra of the Dream",
+      "rarity": "LEGENDARY",
+      "card_class": "DRUID",
+      "set": "CATACLYSM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
     "122999": {
       "name": "Muradin's Last Stand",
       "rarity": "RARE",
       "card_class": "SHAMAN",
       "set": "CATACLYSM",
       "dust_cost": 100,
+      "cap": 2
+    },
+    "123055": {
+      "name": "Cataclysmic War Axe",
+      "rarity": "COMMON",
+      "card_class": "WARRIOR",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
       "cap": 2
     },
     "123056": {
@@ -1101,6 +1653,14 @@
       "card_class": "ROGUE",
       "set": "CATACLYSM",
       "dust_cost": 40,
+      "cap": 2
+    },
+    "123072": {
+      "name": "Twilight Mistress",
+      "rarity": "EPIC",
+      "card_class": "ROGUE",
+      "set": "CATACLYSM",
+      "dust_cost": 400,
       "cap": 2
     },
     "123077": {
@@ -1139,6 +1699,14 @@
       "name": "Scalebreaker Bulwark",
       "rarity": "COMMON",
       "card_class": "PALADIN",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "123126": {
+      "name": "Twilight Egg",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
       "set": "CATACLYSM",
       "dust_cost": 40,
       "cap": 2
@@ -1183,13 +1751,21 @@
       "dust_cost": 100,
       "cap": 2
     },
-    "123321": {
-      "name": "Commander Geddon",
-      "rarity": "LEGENDARY",
-      "card_class": "WARRIOR",
+    "123351": {
+      "name": "Unstable Spellcaster",
+      "rarity": "EPIC",
+      "card_class": "MAGE",
       "set": "CATACLYSM",
-      "dust_cost": 1600,
-      "cap": 1
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "123398": {
+      "name": "Winterspring Whelp",
+      "rarity": "COMMON",
+      "card_class": "MAGE",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
     },
     "123410": {
       "name": "Sleet Storm",
@@ -1199,12 +1775,12 @@
       "dust_cost": 40,
       "cap": 2
     },
-    "123416": {
-      "name": "Welcome Home!",
-      "rarity": "EPIC",
-      "card_class": "NEUTRAL",
-      "set": "EVENT",
-      "dust_cost": 400,
+    "123419": {
+      "name": "Raincaller",
+      "rarity": "RARE",
+      "card_class": "MAGE",
+      "set": "CATACLYSM",
+      "dust_cost": 100,
       "cap": 2
     },
     "123481": {
@@ -1215,6 +1791,14 @@
       "dust_cost": 40,
       "cap": 2
     },
+    "123485": {
+      "name": "Lifebloom",
+      "rarity": "EPIC",
+      "card_class": "DRUID",
+      "set": "CATACLYSM",
+      "dust_cost": 400,
+      "cap": 2
+    },
     "123493": {
       "name": "Bashana Runetotem",
       "rarity": "LEGENDARY",
@@ -1222,6 +1806,22 @@
       "set": "CATACLYSM",
       "dust_cost": 1600,
       "cap": 1
+    },
+    "123546": {
+      "name": "Experimental Animation",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "CATACLYSM",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "123549": {
+      "name": "Maniacal Follower",
+      "rarity": "EPIC",
+      "card_class": "ROGUE",
+      "set": "CATACLYSM",
+      "dust_cost": 400,
+      "cap": 2
     },
     "123570": {
       "name": "Medivh's Triumph",
@@ -1255,6 +1855,14 @@
       "dust_cost": 40,
       "cap": 2
     },
+    "123665": {
+      "name": "Vulcanos",
+      "rarity": "LEGENDARY",
+      "card_class": "MAGE",
+      "set": "CATACLYSM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
     "123691": {
       "name": "Sandfury Aura",
       "rarity": "RARE",
@@ -1287,10 +1895,26 @@
       "dust_cost": 100,
       "cap": 2
     },
+    "124138": {
+      "name": "Arisen Onyxia",
+      "rarity": "LEGENDARY",
+      "card_class": "DEATHKNIGHT",
+      "set": "CATACLYSM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
     "125442": {
       "name": "Al'Akir, Lord of Storms",
       "rarity": "LEGENDARY",
       "card_class": "SHAMAN",
+      "set": "CATACLYSM",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "125450": {
+      "name": "Sinestra",
+      "rarity": "LEGENDARY",
+      "card_class": "ROGUE",
       "set": "CATACLYSM",
       "dust_cost": 1600,
       "cap": 1
@@ -1319,10 +1943,10 @@
       "dust_cost": 1600,
       "cap": 1
     },
-    "125914": {
-      "name": "Defias Smuggler",
+    "125917": {
+      "name": "Imp Gang Stooge",
       "rarity": "COMMON",
-      "card_class": "NEUTRAL",
+      "card_class": "WARLOCK",
       "set": "ESCAPEFROM_VIOLET_HOLD",
       "dust_cost": 40,
       "cap": 2
@@ -1431,6 +2055,14 @@
       "dust_cost": 1600,
       "cap": 1
     },
+    "126128": {
+      "name": "Annihilation",
+      "rarity": "RARE",
+      "card_class": "WARLOCK",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
     "126129": {
       "name": "Spire of Solitude",
       "rarity": "EPIC",
@@ -1479,13 +2111,13 @@
       "dust_cost": 0,
       "cap": 2
     },
-    "126243": {
-      "name": "Staff of Trickery",
-      "rarity": "LEGENDARY",
-      "card_class": "DRUID",
+    "126252": {
+      "name": "Tower of Ghouls",
+      "rarity": "EPIC",
+      "card_class": "DEATHKNIGHT",
       "set": "ESCAPEFROM_VIOLET_HOLD",
-      "dust_cost": 1600,
-      "cap": 1
+      "dust_cost": 400,
+      "cap": 2
     },
     "126253": {
       "name": "Tricksy Improviser",
@@ -1493,6 +2125,38 @@
       "card_class": "MAGE",
       "set": "ESCAPEFROM_VIOLET_HOLD",
       "dust_cost": 400,
+      "cap": 2
+    },
+    "126295": {
+      "name": "Underbelly Network",
+      "rarity": "COMMON",
+      "card_class": "HUNTER",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "126299": {
+      "name": "Guard Dog",
+      "rarity": "COMMON",
+      "card_class": "HUNTER",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "126353": {
+      "name": "Jailhouse Manastorm",
+      "rarity": "LEGENDARY",
+      "card_class": "MAGE",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "126356": {
+      "name": "Cold Snap",
+      "rarity": "COMMON",
+      "card_class": "MAGE",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
       "cap": 2
     },
     "126365": {
@@ -1551,6 +2215,22 @@
       "dust_cost": 100,
       "cap": 2
     },
+    "126482": {
+      "name": "Karov the Broken",
+      "rarity": "LEGENDARY",
+      "card_class": "PRIEST",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "126502": {
+      "name": "Corpse Cannon",
+      "rarity": "COMMON",
+      "card_class": "DEATHKNIGHT",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
     "126600": {
       "name": "Warden Maiev",
       "rarity": "LEGENDARY",
@@ -1591,6 +2271,30 @@
       "dust_cost": 40,
       "cap": 2
     },
+    "126660": {
+      "name": "Stardust Scythe",
+      "rarity": "COMMON",
+      "card_class": "DEMONHUNTER",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "126662": {
+      "name": "Void Soul",
+      "rarity": "RARE",
+      "card_class": "DEMONHUNTER",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "126663": {
+      "name": "Vicious Voidscale",
+      "rarity": "RARE",
+      "card_class": "DEMONHUNTER",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
     "126867": {
       "name": "Undeath Sentence",
       "rarity": "RARE",
@@ -1598,6 +2302,22 @@
       "set": "ESCAPEFROM_VIOLET_HOLD",
       "dust_cost": 100,
       "cap": 2
+    },
+    "126887": {
+      "name": "Tichondrius",
+      "rarity": "LEGENDARY",
+      "card_class": "DEMONHUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 1
+    },
+    "126888": {
+      "name": "Calia Menethil",
+      "rarity": "LEGENDARY",
+      "card_class": "PRIEST",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 1
     },
     "126896": {
       "name": "Holy Embrace",
@@ -1619,6 +2339,22 @@
       "name": "Low Security Wing",
       "rarity": "EPIC",
       "card_class": "SHAMAN",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "126982": {
+      "name": "Runed Orb",
+      "rarity": "COMMON",
+      "card_class": "MAGE",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "127013": {
+      "name": "Follow the Fuse",
+      "rarity": "EPIC",
+      "card_class": "WARRIOR",
       "set": "ESCAPEFROM_VIOLET_HOLD",
       "dust_cost": 400,
       "cap": 2
@@ -1669,6 +2405,22 @@
       "card_class": "ROGUE",
       "set": "ESCAPEFROM_VIOLET_HOLD",
       "dust_cost": 400,
+      "cap": 2
+    },
+    "127057": {
+      "name": "Frame Job",
+      "rarity": "RARE",
+      "card_class": "WARLOCK",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "127058": {
+      "name": "Harsh Sentence",
+      "rarity": "RARE",
+      "card_class": "WARLOCK",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
       "cap": 2
     },
     "127061": {
@@ -1727,6 +2479,14 @@
       "dust_cost": 40,
       "cap": 2
     },
+    "127157": {
+      "name": "Void Blast",
+      "rarity": "RARE",
+      "card_class": "DEMONHUNTER",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 100,
+      "cap": 2
+    },
     "127159": {
       "name": "Cosmic Manifestations",
       "rarity": "EPIC",
@@ -1750,6 +2510,14 @@
       "set": "ESCAPEFROM_VIOLET_HOLD",
       "dust_cost": 40,
       "cap": 2
+    },
+    "127711": {
+      "name": "Tiny Pal",
+      "rarity": "LEGENDARY",
+      "card_class": "SHAMAN",
+      "set": "ESCAPEFROM_VIOLET_HOLD",
+      "dust_cost": 1600,
+      "cap": 1
     },
     "127946": {
       "name": "Spiderling",
@@ -1791,12 +2559,52 @@
       "dust_cost": 40,
       "cap": 2
     },
+    "129093": {
+      "name": "Vaultkeeper",
+      "rarity": "COMMON",
+      "card_class": "NEUTRAL",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
     "129137": {
       "name": "Sun's Reckoning",
       "rarity": "RARE",
       "card_class": "PALADIN",
       "set": "BE",
       "dust_cost": 100,
+      "cap": 2
+    },
+    "129167": {
+      "name": "Netherwalker",
+      "rarity": "COMMON",
+      "card_class": "DEMONHUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "129168": {
+      "name": "Wrathspike Brute",
+      "rarity": "EPIC",
+      "card_class": "DEMONHUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "129169": {
+      "name": "Mythical Terror",
+      "rarity": "EPIC",
+      "card_class": "DEMONHUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
+    "129171": {
+      "name": "Underking",
+      "rarity": "EPIC",
+      "card_class": "DRUID",
+      "set": "CORE",
+      "dust_cost": 0,
       "cap": 2
     },
     "129245": {
@@ -1815,6 +2623,14 @@
       "dust_cost": 40,
       "cap": 2
     },
+    "129340": {
+      "name": "Shadow Dance",
+      "rarity": "COMMON",
+      "card_class": "ROGUE",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
     "129787": {
       "name": "Cosmic Springs",
       "rarity": "COMMON",
@@ -1823,11 +2639,75 @@
       "dust_cost": 40,
       "cap": 2
     },
-    "129818": {
-      "name": "Treasure Fiend",
+    "129792": {
+      "name": "Tank Regiment",
+      "rarity": "RARE",
+      "card_class": "HUNTER",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "129793": {
+      "name": "Ritual of Summoning",
+      "rarity": "COMMON",
+      "card_class": "WARLOCK",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "129801": {
+      "name": "Thaw From Ice",
+      "rarity": "EPIC",
+      "card_class": "MAGE",
+      "set": "BE",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "129802": {
+      "name": "Blasphemy",
+      "rarity": "RARE",
+      "card_class": "WARLOCK",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "129805": {
+      "name": "Floating Lessons",
       "rarity": "EPIC",
       "card_class": "WARLOCK",
-      "set": "EVENT",
+      "set": "BE",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "129820": {
+      "name": "Flamespitter",
+      "rarity": "COMMON",
+      "card_class": "HUNTER",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "129821": {
+      "name": "Tinker",
+      "rarity": "RARE",
+      "card_class": "HUNTER",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "129822": {
+      "name": "Bombardment",
+      "rarity": "RARE",
+      "card_class": "HUNTER",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "129823": {
+      "name": "Reload",
+      "rarity": "EPIC",
+      "card_class": "HUNTER",
+      "set": "BE",
       "dust_cost": 400,
       "cap": 2
     },
@@ -1839,14 +2719,6 @@
       "dust_cost": 1600,
       "cap": 1
     },
-    "129837": {
-      "name": "Steward of the Vale",
-      "rarity": "COMMON",
-      "card_class": "DRUID",
-      "set": "BE",
-      "dust_cost": 40,
-      "cap": 2
-    },
     "129839": {
       "name": "Halls of Origination",
       "rarity": "EPIC",
@@ -1854,6 +2726,14 @@
       "set": "BE",
       "dust_cost": 400,
       "cap": 2
+    },
+    "129842": {
+      "name": "Ammunae",
+      "rarity": "LEGENDARY",
+      "card_class": "DRUID",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
     },
     "129888": {
       "name": "Wanted Poster",
@@ -1886,22 +2766,6 @@
       "set": "BE",
       "dust_cost": 1600,
       "cap": 1
-    },
-    "129938": {
-      "name": "Stone Gauntlet",
-      "rarity": "COMMON",
-      "card_class": "WARRIOR",
-      "set": "BE",
-      "dust_cost": 40,
-      "cap": 2
-    },
-    "129942": {
-      "name": "Show of Force",
-      "rarity": "RARE",
-      "card_class": "WARRIOR",
-      "set": "BE",
-      "dust_cost": 100,
-      "cap": 2
     },
     "129945": {
       "name": "Drest'agath",
@@ -1943,6 +2807,14 @@
       "dust_cost": 100,
       "cap": 2
     },
+    "130283": {
+      "name": "Mawman Cultist",
+      "rarity": "RARE",
+      "card_class": "WARLOCK",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
     "130285": {
       "name": "Zakajz the Corruptor",
       "rarity": "LEGENDARY",
@@ -1951,12 +2823,28 @@
       "dust_cost": 1600,
       "cap": 1
     },
+    "130286": {
+      "name": "Augmented Porcupine",
+      "rarity": "EPIC",
+      "card_class": "HUNTER",
+      "set": "CORE",
+      "dust_cost": 0,
+      "cap": 2
+    },
     "130315": {
       "name": "Grafted Knight",
       "rarity": "COMMON",
       "card_class": "DEATHKNIGHT",
       "set": "BE",
       "dust_cost": 40,
+      "cap": 2
+    },
+    "130326": {
+      "name": "March to War",
+      "rarity": "RARE",
+      "card_class": "PALADIN",
+      "set": "BE",
+      "dust_cost": 100,
       "cap": 2
     },
     "130327": {
@@ -1989,6 +2877,22 @@
       "card_class": "PRIEST",
       "set": "BE",
       "dust_cost": 100,
+      "cap": 2
+    },
+    "130402": {
+      "name": "Blade of The Black Empire",
+      "rarity": "LEGENDARY",
+      "card_class": "PRIEST",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "130403": {
+      "name": "Elder Word: Manifest",
+      "rarity": "COMMON",
+      "card_class": "PRIEST",
+      "set": "BE",
+      "dust_cost": 40,
       "cap": 2
     },
     "130404": {
@@ -2029,6 +2933,22 @@
       "card_class": "PALADIN",
       "set": "BE",
       "dust_cost": 400,
+      "cap": 2
+    },
+    "130729": {
+      "name": "Hungering Cavern",
+      "rarity": "COMMON",
+      "card_class": "DEMONHUNTER",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "130761": {
+      "name": "Agent of N'Zoth",
+      "rarity": "RARE",
+      "card_class": "ROGUE",
+      "set": "BE",
+      "dust_cost": 100,
       "cap": 2
     },
     "130769": {
@@ -2079,10 +2999,34 @@
       "dust_cost": 1600,
       "cap": 1
     },
+    "131177": {
+      "name": "Efflorescence",
+      "rarity": "COMMON",
+      "card_class": "DRUID",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
+    },
+    "131180": {
+      "name": "Deathblossom",
+      "rarity": "EPIC",
+      "card_class": "DRUID",
+      "set": "BE",
+      "dust_cost": 400,
+      "cap": 2
+    },
     "131232": {
       "name": "Titan Sized",
       "rarity": "RARE",
       "card_class": "DRUID",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
+    "131236": {
+      "name": "Unstable Prototype",
+      "rarity": "RARE",
+      "card_class": "NEUTRAL",
       "set": "BE",
       "dust_cost": 100,
       "cap": 2
@@ -2103,6 +3047,14 @@
       "dust_cost": 0,
       "cap": 2
     },
+    "131456": {
+      "name": "Shadewing",
+      "rarity": "RARE",
+      "card_class": "NEUTRAL",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
+    },
     "131851": {
       "name": "Y'Shaarj, Titan Bane",
       "rarity": "LEGENDARY",
@@ -2110,6 +3062,22 @@
       "set": "BE",
       "dust_cost": 1600,
       "cap": 1
+    },
+    "132009": {
+      "name": "Mimiron",
+      "rarity": "LEGENDARY",
+      "card_class": "HUNTER",
+      "set": "BE",
+      "dust_cost": 1600,
+      "cap": 1
+    },
+    "132177": {
+      "name": "Mechacycle",
+      "rarity": "COMMON",
+      "card_class": "HUNTER",
+      "set": "BE",
+      "dust_cost": 40,
+      "cap": 2
     },
     "132339": {
       "name": "C'Thun, Eye of the Empire",
@@ -2119,20 +3087,28 @@
       "dust_cost": 1600,
       "cap": 1
     },
-    "132346": {
-      "name": "Ritual of Excess",
-      "rarity": "EPIC",
-      "card_class": "WARLOCK",
-      "set": "BE",
-      "dust_cost": 400,
-      "cap": 2
-    },
     "132347": {
       "name": "Spawn of C'Thun",
       "rarity": "RARE",
       "card_class": "NEUTRAL",
       "set": "BE",
       "dust_cost": 100,
+      "cap": 2
+    },
+    "132348": {
+      "name": "Dark Deacon",
+      "rarity": "EPIC",
+      "card_class": "PRIEST",
+      "set": "BE",
+      "dust_cost": 400,
+      "cap": 2
+    },
+    "132536": {
+      "name": "Whispers of the Old Gods",
+      "rarity": "EPIC",
+      "card_class": "ROGUE",
+      "set": "EVENT",
+      "dust_cost": 400,
       "cap": 2
     },
     "132547": {
@@ -2167,6 +3143,14 @@
       "dust_cost": 400,
       "cap": 2
     },
+    "132673": {
+      "name": "Dark Terraforming",
+      "rarity": "EPIC",
+      "card_class": "PRIEST",
+      "set": "EVENT",
+      "dust_cost": 400,
+      "cap": 2
+    },
     "133415": {
       "name": "Crystalline Golem",
       "rarity": "COMMON",
@@ -2174,334 +3158,22 @@
       "set": "BE",
       "dust_cost": 40,
       "cap": 2
+    },
+    "134936": {
+      "name": "Foraging Slyvern",
+      "rarity": "RARE",
+      "card_class": "DRUID",
+      "set": "BE",
+      "dust_cost": 100,
+      "cap": 2
     }
   },
   "decks": [
     {
-      "id": "40753372",
-      "name": "Pure Paladin",
-      "card_class": "PALADIN",
-      "winrate": 0.61,
-      "deckstring": "AAECAZ8FCJyfBO6oB++oB/CoB+XBB+jBB6vGB53dBwvJoAS6lgfLqQfErge+sgfiwQfqwQeDwgfc1QeZ3QfX4gcAAQGa3Qed3QcAAA==",
-      "cards": {
-        "69532": 1,
-        "69705": 2,
-        "117562": 2,
-        "119918": 1,
-        "120011": 2,
-        "120644": 2,
-        "121150": 2,
-        "123106": 2,
-        "123109": 1,
-        "123112": 1,
-        "123114": 2,
-        "123139": 2,
-        "123691": 1,
-        "125660": 2,
-        "126617": 2,
-        "126621": 1,
-        "127319": 2
-      }
-    },
-    {
-      "id": "42933774",
-      "name": "Zee Shaman",
-      "card_class": "SHAMAN",
-      "winrate": 0.598,
-      "deckstring": "AAECAaoICNOeBsODB/SqB9C/B4LUB5vUB9DbB4jdBwvt5gbXlwfgnQftrAexsAePvgfJwAfI5Qfm/Qe3/gfA/wcAAA==",
-      "cards": {
-        "102227": 1,
-        "111469": 2,
-        "115139": 1,
-        "117719": 2,
-        "118496": 2,
-        "120180": 1,
-        "120429": 2,
-        "120881": 2,
-        "122639": 2,
-        "122832": 1,
-        "122953": 2,
-        "125442": 1,
-        "125467": 1,
-        "126416": 1,
-        "126600": 1,
-        "127688": 2,
-        "130790": 2,
-        "130871": 2,
-        "131008": 2
-      }
-    },
-    {
-      "id": "43734941",
-      "name": "Chef Druid",
-      "card_class": "DRUID",
-      "winrate": 0.595,
-      "deckstring": "AAECAZICBN3YB/zuB+X2B6f3Bw31gQfXlwfIrgeqrwfWwAffwAep2Af92QfK5wet9gep+AeggQicgggAAA==",
-      "cards": {
-        "114933": 2,
-        "117719": 2,
-        "120648": 2,
-        "120746": 2,
-        "122966": 2,
-        "122975": 2,
-        "125993": 2,
-        "126045": 1,
-        "126205": 2,
-        "127946": 2,
-        "128892": 1,
-        "129837": 2,
-        "129893": 1,
-        "129959": 1,
-        "130089": 2,
-        "131232": 2,
-        "131356": 2
-      }
-    },
-    {
-      "id": "43062995",
-      "name": "Zee C'Thun Shaman",
-      "card_class": "SHAMAN",
-      "winrate": 0.5920000000000001,
-      "deckstring": "AAECAaoICMODB4++B9C/B4LUB5vUB9DbB4jdB/OJCAvt5gbgnQexsAe1wAfJwAfI5QfX6Qfm/Qe3/gfA/wf7iQgAAA==",
-      "cards": {
-        "111469": 2,
-        "115139": 1,
-        "118496": 2,
-        "120881": 2,
-        "122639": 1,
-        "122832": 1,
-        "122933": 2,
-        "122953": 2,
-        "125442": 1,
-        "125467": 1,
-        "126416": 1,
-        "126600": 1,
-        "127688": 2,
-        "128215": 2,
-        "130790": 2,
-        "130871": 2,
-        "131008": 2,
-        "132339": 1,
-        "132347": 2
-      }
-    },
-    {
-      "id": "43693381",
-      "name": "C'Thun Druid",
-      "card_class": "DRUID",
-      "winrate": 0.591,
-      "deckstring": "AAECAZICDKn1BqGBB5KDB8ODB6+HB6yIB4KYB7iyB+DAB+XEB6PaB/OJCAmunwSqrwesrwfosQe+sgfXwAfX6Qf7iQi3jAgAAA==",
-      "cards": {
-        "69550": 2,
-        "113321": 1,
-        "114849": 1,
-        "115090": 1,
-        "115139": 1,
-        "115631": 1,
-        "115756": 1,
-        "117762": 1,
-        "120746": 2,
-        "120748": 2,
-        "121064": 2,
-        "121144": 1,
-        "121150": 2,
-        "122967": 2,
-        "122976": 1,
-        "123493": 1,
-        "126243": 1,
-        "128215": 2,
-        "132339": 1,
-        "132347": 2,
-        "132663": 2
-      }
-    },
-    {
-      "id": "43129527",
-      "name": "Yogg Warrior",
-      "card_class": "WARRIOR",
-      "winrate": 0.586,
-      "deckstring": "AAECAQcG69YHstgHq+AH3fEHj/cHw4sIDOPmBqWFB8eHB+iHB5XCB5vCB5zCB6ngB/vgB5L3B5v3B4f8BwAA",
-      "cards": {
-        "111459": 2,
-        "115365": 2,
-        "115655": 2,
-        "115688": 2,
-        "123157": 2,
-        "123163": 2,
-        "123164": 2,
-        "125803": 1,
-        "126002": 1,
-        "127017": 2,
-        "127019": 1,
-        "127099": 2,
-        "129245": 1,
-        "129935": 1,
-        "129938": 2,
-        "129947": 2,
-        "130567": 2,
-        "132547": 1
-      }
-    },
-    {
-      "id": "41742312",
-      "name": "Pirate Warrior",
-      "card_class": "WARRIOR",
-      "winrate": 0.583,
-      "deckstring": "AAECAQcEt60H69YHstgHq+AHDa+gBOPmBqWFB+iHB5XCB5vCB5zCB6bgB6fgB6jgB6ngB/DgB/vgBwAA",
-      "cards": {
-        "69679": 2,
-        "111459": 2,
-        "115365": 2,
-        "115688": 2,
-        "120503": 1,
-        "123157": 2,
-        "123163": 2,
-        "123164": 2,
-        "125803": 1,
-        "126002": 1,
-        "127014": 2,
-        "127015": 2,
-        "127016": 2,
-        "127017": 2,
-        "127019": 1,
-        "127088": 2,
-        "127099": 2
-      }
-    },
-    {
-      "id": "43304272",
-      "name": "Void C'Thun DH",
-      "card_class": "DEMONHUNTER",
-      "winrate": 0.583,
-      "deckstring": "AAECAea5AwSongbDgweD2gfziQgN4fgF0J4G3v8G/oMHqocHtpcHzpsHm7AHlb8Ht+EH1+kHvoEI+4kIAAA=",
-      "cards": {
-        "97377": 2,
-        "102184": 1,
-        "102224": 2,
-        "114654": 2,
-        "115139": 1,
-        "115198": 2,
-        "115626": 2,
-        "117686": 2,
-        "118222": 2,
-        "120859": 2,
-        "122773": 2,
-        "126211": 1,
-        "127159": 2,
-        "128215": 2,
-        "131262": 2,
-        "132339": 1,
-        "132347": 2
-      }
-    },
-    {
-      "id": "42970088",
-      "name": "Infinity Paladin",
-      "card_class": "PALADIN",
-      "winrate": 0.5660000000000001,
-      "deckstring": "AAECAZ8FAtedB+CdBw7unwStoATJoASh1ATTngbP/gabqQftrAe/sgfBsgeY3Qe83Qfx8AeygAgAAA==",
-      "cards": {
-        "69614": 2,
-        "69677": 2,
-        "69705": 2,
-        "76321": 2,
-        "102227": 2,
-        "114511": 2,
-        "118487": 1,
-        "118496": 1,
-        "119963": 2,
-        "120429": 2,
-        "121151": 2,
-        "121153": 2,
-        "126616": 2,
-        "126652": 2,
-        "129137": 2,
-        "131122": 2
-      }
-    },
-    {
-      "id": "43427920",
-      "name": "Quest Priest",
-      "card_class": "PRIEST",
-      "winrate": 0.565,
-      "deckstring": "AAECAa0GBqiWB5PfB9XgB9ngB9zgB4XrBwyFnwTFlAfkngfSrwebvweyxQevyQew3wf04Afo8Qfh+gfk+gcAAA==",
-      "cards": {
-        "69509": 2,
-        "117317": 2,
-        "117544": 1,
-        "118628": 2,
-        "120786": 2,
-        "122779": 2,
-        "123570": 2,
-        "124079": 2,
-        "126867": 1,
-        "126896": 2,
-        "127061": 1,
-        "127065": 1,
-        "127068": 1,
-        "127092": 2,
-        "128389": 1,
-        "129256": 2,
-        "130401": 2,
-        "130404": 2
-      }
-    },
-    {
-      "id": "43172929",
-      "name": "Mug Shaman",
-      "card_class": "SHAMAN",
-      "winrate": 0.563,
-      "deckstring": "AAECAaoIAq+fBNDbBw7RmwfQnQfwqgf8rQe8sQfDwAfTwAf3wAfH2wfK2wfN2wfa3wfg9ge3/gcAAA==",
-      "cards": {
-        "69551": 1,
-        "118225": 2,
-        "118480": 2,
-        "120176": 2,
-        "120572": 2,
-        "121020": 2,
-        "122947": 2,
-        "122963": 2,
-        "122999": 2,
-        "126407": 2,
-        "126410": 2,
-        "126413": 2,
-        "126416": 1,
-        "126938": 2,
-        "129888": 2,
-        "130871": 2
-      }
-    },
-    {
-      "id": "42646511",
-      "name": "Holy Paladin",
-      "card_class": "PALADIN",
-      "winrate": 0.5579999999999999,
-      "deckstring": "AAECAZ8FBLSBB8ODB5f6B8OLCA2cnwTunwSF/gXP/gbI/wbLqQfErge+sgfmxQfx8Aev9gfx/AeygAgAAA==",
-      "cards": {
-        "69532": 2,
-        "69614": 2,
-        "98053": 2,
-        "114511": 2,
-        "114632": 2,
-        "114868": 1,
-        "115139": 1,
-        "120011": 2,
-        "120644": 2,
-        "121150": 2,
-        "123622": 2,
-        "129137": 2,
-        "129839": 2,
-        "130327": 1,
-        "130673": 2,
-        "131122": 2,
-        "132547": 1
-      }
-    },
-    {
-      "id": "43176383",
-      "name": "Blood DK",
+      "id": "deck_01",
+      "name": "BBB Control Death Knight",
       "card_class": "DEATHKNIGHT",
-      "winrate": 0.557,
+      "winrate": 0.599,
       "deckstring": "AAECAfHhBAaCmAfSrgeb1Ael+ge3gAiLhggMh/YE/fwGgf0GloIHk5UHupUH0MUHhOgHi/oH2/oH+/sHvYwIAAA=",
       "cards": {
         "80647": 2,
@@ -2525,133 +3197,63 @@
       }
     },
     {
-      "id": "43400330",
-      "name": "Quest Priest",
-      "card_class": "PRIEST",
-      "winrate": 0.555,
-      "deckstring": "AAECAa0GBKiWB7DfB9zgB4XrBw2FnwTFlAfkngfSrwebvweyxQevyQeT3wfV4AfZ4Af04Afo8Qfh+gcAAA==",
-      "cards": {
-        "69509": 2,
-        "117317": 2,
-        "117544": 1,
-        "118628": 2,
-        "120786": 2,
-        "122779": 2,
-        "123570": 2,
-        "124079": 2,
-        "126867": 2,
-        "126896": 1,
-        "127061": 2,
-        "127065": 2,
-        "127068": 1,
-        "127092": 2,
-        "128389": 1,
-        "129256": 2,
-        "130401": 2
-      }
-    },
-    {
-      "id": "42999802",
-      "name": "Lo'Gosh Warrior",
-      "card_class": "WARRIOR",
-      "winrate": 0.552,
-      "deckstring": "AAECAQcIw4MHm6UHnaUHnqUHstgHhesH3fEHj/cHC4agBI7UBMeHB/yvB4+xB9CyB7DBB5zCB5v3B4f8B6eSCAAA",
-      "cards": {
-        "69638": 2,
-        "76302": 2,
-        "115139": 1,
-        "115655": 2,
-        "119451": 1,
-        "120828": 2,
-        "120975": 2,
-        "121168": 2,
-        "123056": 2,
-        "123164": 2,
-        "126002": 1,
-        "128389": 1,
-        "129245": 1,
-        "129935": 1,
-        "129947": 2,
-        "130567": 2,
-        "133415": 2
-      }
-    },
-    {
-      "id": "41078309",
-      "name": "Thief Priest",
-      "card_class": "PRIEST",
-      "winrate": 0.5479999999999999,
-      "deckstring": "AAECAa0GBPypB4CqB4SqB+fYBwjwnwSg+wbD/waFhgedrQevyQeq2Qes2QcAAA==",
-      "cards": {
-        "69616": 2,
-        "114080": 2,
-        "114627": 2,
-        "115461": 2,
-        "120060": 1,
-        "120477": 2,
-        "124079": 2,
-        "126055": 1,
-        "126122": 2,
-        "126124": 2
-      }
-    },
-    {
-      "id": "42559124",
-      "name": "AYAYA Rogue",
-      "card_class": "ROGUE",
-      "winrate": 0.552,
-      "deckstring": "AAECAaIHCMODB4aoB4eoB4ioB+WvB6XYB4jZB8OLCAuRnwT3nwTZogaQgwfBlwe0wQfFwQfVxQek2AeR2QeN2gcAAA==",
-      "cards": {
-        "69521": 2,
-        "69623": 2,
-        "102745": 2,
-        "115088": 2,
-        "115139": 1,
-        "117697": 2,
-        "119814": 1,
-        "120805": 1,
-        "123060": 2,
-        "123077": 2,
-        "123605": 2,
-        "125988": 2,
-        "125989": 1,
-        "126088": 1,
-        "126097": 2,
-        "126221": 2,
-        "132547": 1
-      }
-    },
-    {
-      "id": "43304938",
-      "name": "Void C'Thun DH",
-      "card_class": "DEMONHUNTER",
-      "winrate": 0.5529999999999999,
-      "deckstring": "AAECAea5AwTDgweD2gen9wfziQgN4fgF0J4G3v8G/oMHqocHtpcHzpsHm7AHlb8Ht+EH1+kHvoEI+4kIAAA=",
-      "cards": {
-        "97377": 2,
-        "102224": 2,
-        "114654": 2,
-        "115139": 1,
-        "115198": 2,
-        "115626": 2,
-        "117686": 2,
-        "118222": 2,
-        "120859": 2,
-        "122773": 2,
-        "126211": 1,
-        "127159": 2,
-        "128215": 2,
-        "129959": 1,
-        "131262": 2,
-        "132339": 1,
-        "132347": 2
-      }
-    },
-    {
-      "id": "43010142",
-      "name": "BFU Vyranoth DK",
+      "id": "deck_02",
+      "name": "Unholy Death Knight",
       "card_class": "DEATHKNIGHT",
-      "winrate": 0.545,
+      "winrate": 0.611,
+      "deckstring": "AAECAfHhBALtnweI3QcOkeQEhfYEsvcE1J4G1uUGyIwHupUHopcH0q0H4rEH/78H9sEHrNoHptwHAAA=",
+      "cards": {
+        "78353": 2,
+        "80645": 2,
+        "80818": 2,
+        "102228": 2,
+        "111318": 2,
+        "116296": 2,
+        "117434": 2,
+        "117666": 2,
+        "118765": 1,
+        "120530": 2,
+        "121058": 2,
+        "122879": 2,
+        "123126": 2,
+        "126252": 2,
+        "126502": 2,
+        "126600": 1
+      }
+    },
+    {
+      "id": "deck_03",
+      "name": "BBB Herald Death Knight",
+      "card_class": "DEATHKNIGHT",
+      "winrate": 0.5539999999999999,
+      "deckstring": "AAECAfHhBAjDgweCmAfQvwfqyQeb1Ael+ge3gAiLhggLh/YEsvcEgf0GupUHj74HmsUH0MUHi/oH2/oH+/sHvYwIAAA=",
+      "cards": {
+        "80647": 2,
+        "80818": 2,
+        "114305": 2,
+        "115139": 1,
+        "117434": 2,
+        "117762": 1,
+        "122639": 2,
+        "122832": 1,
+        "123546": 2,
+        "123600": 2,
+        "124138": 1,
+        "125467": 1,
+        "130315": 2,
+        "130341": 1,
+        "130395": 2,
+        "130555": 2,
+        "131127": 1,
+        "131851": 1,
+        "132669": 2
+      }
+    },
+    {
+      "id": "deck_04",
+      "name": "Handbuff Death Knight",
+      "card_class": "DEATHKNIGHT",
+      "winrate": 0.524,
       "deckstring": "AAECAfHhBA6z9wTRngbX5Qal/AaB/QaXggfDgweCmAfSrgfisQePwged2we/3weLhggIh/YEupUHjr8Hk78H+/sHhfwH0f0HvYwIAAA=",
       "cards": {
         "80647": 2,
@@ -2679,38 +3281,373 @@
       }
     },
     {
-      "id": "43603292",
-      "name": "XL Rafaamlock",
-      "card_class": "WARLOCK",
-      "winrate": 0.539,
-      "deckstring": "AAECAf0GEMODB4ilB4mlB4qlB5GlB5OlB5SlB5WlB5alB5elB5qlB63ZB9vgB6D2B+35B8OLCAyPnwTTngaEmQeTvgfgvgex2Qe32QeN3AeO3Aea9gfp+Qf6iQgAAA==",
+      "id": "deck_05",
+      "name": "BBB Control Death Knight",
+      "card_class": "DEATHKNIGHT",
+      "winrate": 0.593,
+      "deckstring": "AAECAfHhBAiH9gTDgweCmAfSrgeb1Ael+ge3gAiLhggL/fwGgf0GloIHk5UHupUH0MUHhOgHi/oH2/oH+/sHvYwIAAA=",
       "cards": {
-        "69519": 2,
-        "102227": 2,
+        "80647": 1,
+        "114301": 2,
+        "114305": 2,
+        "114966": 2,
         "115139": 1,
-        "117892": 2,
-        "119432": 1,
-        "122643": 2,
-        "122720": 2,
-        "126125": 1,
-        "126129": 2,
-        "126135": 2,
-        "126477": 2,
-        "126478": 2,
-        "127067": 1,
-        "129818": 2,
-        "129824": 1,
-        "130281": 2,
-        "130285": 1,
-        "132346": 2,
-        "132547": 1
+        "117395": 2,
+        "117434": 2,
+        "117762": 1,
+        "120658": 1,
+        "123600": 2,
+        "125467": 1,
+        "128004": 2,
+        "130315": 2,
+        "130341": 1,
+        "130395": 2,
+        "130555": 2,
+        "131127": 1,
+        "131851": 1,
+        "132669": 2
       }
     },
     {
-      "id": "43125939",
-      "name": "Burn Mage",
+      "id": "deck_06",
+      "name": "C'Thun Demon Hunter",
+      "card_class": "DEMONHUNTER",
+      "winrate": 0.601,
+      "deckstring": "AAECAea5AwSongbDgweD2gfziQgN4fgF0J4G3v8G/oMHqocHtpcHzpsHm7AHlb8Ht+EH1+kHvoEI+4kIAAA=",
+      "cards": {
+        "97377": 2,
+        "102184": 1,
+        "102224": 2,
+        "114654": 2,
+        "115139": 1,
+        "115198": 2,
+        "115626": 2,
+        "117686": 2,
+        "118222": 2,
+        "120859": 2,
+        "122773": 2,
+        "126211": 1,
+        "127159": 2,
+        "128215": 2,
+        "131262": 2,
+        "132339": 1,
+        "132347": 2
+      }
+    },
+    {
+      "id": "deck_07",
+      "name": "Void Demon Hunter",
+      "card_class": "DEMONHUNTER",
+      "winrate": 0.557,
+      "deckstring": "AAECAea5AwKongbNngYOtKAE4fgF0J4G054G3v8GtJcHtpcHzpsH6LEHlb8HxN0Hxt0Hx90HteEHAAA=",
+      "cards": {
+        "69684": 2,
+        "97377": 2,
+        "102184": 1,
+        "102221": 1,
+        "102224": 2,
+        "102227": 2,
+        "114654": 2,
+        "117684": 2,
+        "117686": 2,
+        "118222": 2,
+        "121064": 2,
+        "122773": 2,
+        "126660": 2,
+        "126662": 2,
+        "126663": 2,
+        "127157": 2
+      }
+    },
+    {
+      "id": "deck_08",
+      "name": "C'Thun Demon Hunter",
+      "card_class": "DEMONHUNTER",
+      "winrate": 0.575,
+      "deckstring": "AAECAea5AwbTngbDgweKqgeSqgeTqgfziQgM4fgF0J4G3v8G/oMHtpcH4rEHkr8Hlb8H1+kHqf0HvoEI+4kIAAA=",
+      "cards": {
+        "97377": 2,
+        "102224": 2,
+        "102227": 1,
+        "114654": 2,
+        "115139": 1,
+        "115198": 2,
+        "117686": 2,
+        "120074": 1,
+        "121058": 2,
+        "122770": 2,
+        "122773": 2,
+        "128215": 2,
+        "130729": 2,
+        "131262": 2,
+        "132339": 1,
+        "132347": 2
+      }
+    },
+    {
+      "id": "deck_09",
+      "name": "Tempo Demon Hunter",
+      "card_class": "DEMONHUNTER",
+      "winrate": 0.39799999999999996,
+      "deckstring": "AAECAea5AwSongamkgen3weR8QcNgIUEg58Etp8E0p8E1J8Es6AEtKAE7KAEv/gF4fgFrrAHj/EHkPEHAAA=",
+      "cards": {
+        "66176": 2,
+        "69507": 2,
+        "69558": 2,
+        "69586": 2,
+        "69588": 2,
+        "69683": 2,
+        "69684": 2,
+        "69740": 2,
+        "97343": 2,
+        "97377": 2,
+        "102184": 1,
+        "117030": 1,
+        "120878": 2,
+        "126887": 1,
+        "129167": 2,
+        "129168": 2,
+        "129169": 1
+      }
+    },
+    {
+      "id": "deck_10",
+      "name": "Void Demon Hunter",
+      "card_class": "DEMONHUNTER",
+      "winrate": 0.575,
+      "deckstring": "AAECAea5AwKongbOngYOtKAE4fgF0J4G054G3v8GtJcHtpcHzpsH6LEHlb8HxN0Hxt0Hx90HteEHAAA=",
+      "cards": {
+        "69684": 2,
+        "97377": 2,
+        "102184": 1,
+        "102222": 1,
+        "102224": 2,
+        "102227": 2,
+        "114654": 2,
+        "117684": 2,
+        "117686": 2,
+        "118222": 2,
+        "121064": 2,
+        "122773": 2,
+        "126660": 2,
+        "126662": 2,
+        "126663": 2,
+        "127157": 2
+      }
+    },
+    {
+      "id": "deck_11",
+      "name": "Chef Druid",
+      "card_class": "DRUID",
+      "winrate": 0.594,
+      "deckstring": "AAECAZICAt3YB6f3Bw71gQfXlwfIrgeqrwesrwfWwAffwAep2Af92QfK5wfl9gep+AeggQicgggAAA==",
+      "cards": {
+        "114933": 2,
+        "117719": 2,
+        "120648": 2,
+        "120746": 2,
+        "120748": 2,
+        "122966": 2,
+        "122975": 2,
+        "125993": 2,
+        "126045": 1,
+        "126205": 2,
+        "127946": 2,
+        "129893": 2,
+        "129959": 1,
+        "130089": 2,
+        "131232": 2,
+        "131356": 2
+      }
+    },
+    {
+      "id": "deck_12",
+      "name": "Chef Druid",
+      "card_class": "DRUID",
+      "winrate": 0.607,
+      "deckstring": "AAECAZICAt3YB6f3Bw71gQfXlwfIrgeqrwfWwAffwAep2Af92QfK5wf87gfl9gep+AeggQicgggAAA==",
+      "cards": {
+        "114933": 2,
+        "117719": 2,
+        "120648": 2,
+        "120746": 2,
+        "122966": 2,
+        "122975": 2,
+        "125993": 2,
+        "126045": 1,
+        "126205": 2,
+        "127946": 2,
+        "128892": 2,
+        "129893": 2,
+        "129959": 1,
+        "130089": 2,
+        "131232": 2,
+        "131356": 2
+      }
+    },
+    {
+      "id": "deck_13",
+      "name": "Ramp Druid",
+      "card_class": "DRUID",
+      "winrate": 0.612,
+      "deckstring": "AAECAZICCqn1BqGBB8ODB6+HB6yIB4KYB+DAB+LAB+XEB/OJCAqunwTTngaqrwesrwfosQe+sgfXwAfX6Qf7iQi3jAgAAA==",
+      "cards": {
+        "69550": 2,
+        "102227": 2,
+        "113321": 1,
+        "114849": 1,
+        "115139": 1,
+        "115631": 1,
+        "115756": 1,
+        "117762": 1,
+        "120746": 2,
+        "120748": 2,
+        "121064": 2,
+        "121150": 2,
+        "122967": 2,
+        "122976": 1,
+        "122978": 1,
+        "123493": 1,
+        "128215": 2,
+        "132339": 1,
+        "132347": 2,
+        "132663": 2
+      }
+    },
+    {
+      "id": "deck_14",
+      "name": "Deathrattle Druid",
+      "card_class": "DRUID",
+      "winrate": 0.501,
+      "deckstring": "AAECAZICBsODB6+HB4eWB9nEB4XrB7L2BwyunwSHnAfZngeqrwe+sgfXwAfdxAeT8QfpgAjsgAinkgiYnggAAA==",
+      "cards": {
+        "69550": 2,
+        "115139": 1,
+        "115631": 1,
+        "117511": 1,
+        "118279": 2,
+        "118617": 2,
+        "120746": 2,
+        "121150": 2,
+        "122967": 2,
+        "123481": 1,
+        "123485": 2,
+        "128389": 1,
+        "129171": 2,
+        "129842": 1,
+        "131177": 2,
+        "131180": 2,
+        "133415": 2,
+        "134936": 2
+      }
+    },
+    {
+      "id": "deck_15",
+      "name": "Ramp Druid",
+      "card_class": "DRUID",
+      "winrate": 0.584,
+      "deckstring": "AAECAZICDKn1BsODB6+HB4KYB/ioB/moB/qoB5CrB7iyB+DAB+XEB/OJCAmunwSqrwesrwfosQe+sgfXwAfX6Qf7iQi3jAgAAA==",
+      "cards": {
+        "69550": 2,
+        "113321": 1,
+        "115139": 1,
+        "115631": 1,
+        "117762": 1,
+        "119928": 1,
+        "120208": 1,
+        "120746": 2,
+        "120748": 2,
+        "121064": 2,
+        "121144": 1,
+        "121150": 2,
+        "122967": 2,
+        "122976": 1,
+        "123493": 1,
+        "128215": 2,
+        "132339": 1,
+        "132347": 2,
+        "132663": 2
+      }
+    },
+    {
+      "id": "deck_16",
+      "name": "Mech Hunter",
+      "card_class": "HUNTER",
+      "winrate": 0.557,
+      "deckstring": "AAECAR8GmacHmqcHm6cH8b8HhesHqYcIDKmfBM6bB7TAB9faB9vaB8XwB4D2B5z2B532B572B6SBCNGICAAA",
+      "cards": {
+        "69545": 2,
+        "118222": 2,
+        "119707": 1,
+        "122865": 1,
+        "122932": 2,
+        "126295": 2,
+        "126299": 2,
+        "128389": 1,
+        "129093": 2,
+        "129792": 2,
+        "129820": 2,
+        "129821": 2,
+        "129822": 2,
+        "131236": 2,
+        "132009": 1,
+        "132177": 2
+      }
+    },
+    {
+      "id": "deck_17",
+      "name": "Mech Hunter",
+      "card_class": "HUNTER",
+      "winrate": 0.569,
+      "deckstring": "AAECAR8EmacHmqcHm6cHhesHDamfBM6bB+6fB9faB9vaB8XwB4D2B5z2B532B572B+75B6SBCNGICAAA",
+      "cards": {
+        "69545": 2,
+        "118222": 2,
+        "118766": 2,
+        "119707": 1,
+        "126295": 2,
+        "126299": 2,
+        "128389": 1,
+        "129093": 2,
+        "129792": 2,
+        "129820": 2,
+        "129821": 2,
+        "129822": 2,
+        "130286": 2,
+        "131236": 2,
+        "132177": 2
+      }
+    },
+    {
+      "id": "deck_18",
+      "name": "Mech Hunter",
+      "card_class": "HUNTER",
+      "winrate": 0.5589999999999999,
+      "deckstring": "AAECAR8GmacHmqcHm6cHhesHn/YHqYcIDKmfBM6bB7TAB9faB9vaB8XwB4D2B5z2B532B572B6SBCNGICAAA",
+      "cards": {
+        "69545": 2,
+        "118222": 2,
+        "119707": 1,
+        "122932": 2,
+        "126295": 2,
+        "126299": 2,
+        "128389": 1,
+        "129093": 2,
+        "129792": 2,
+        "129820": 2,
+        "129821": 2,
+        "129822": 2,
+        "129823": 1,
+        "131236": 2,
+        "132009": 1,
+        "132177": 2
+      }
+    },
+    {
+      "id": "deck_19",
+      "name": "Contraband Mage",
       "card_class": "MAGE",
-      "winrate": 0.5379999999999999,
+      "winrate": 0.584,
       "deckstring": "AAECAf0EBLKHB7OHB4i+B+H2Bw35mwfopQeLsQfWsgfWvAeSxAesxgeqyQed2QeT2get2gf79Qe/jAgAAA==",
       "cards": {
         "115634": 1,
@@ -2733,115 +3670,930 @@
       }
     },
     {
-      "id": "43344654",
-      "name": "Quest Warrior",
+      "id": "deck_20",
+      "name": "Contraband Mage",
+      "card_class": "MAGE",
+      "winrate": 0.574,
+      "deckstring": "AAECAf0EBLKHB4i+B63aB+H2Bw2zhwf5mwfopQeLsQfWsgfWvAeSxAesxgeqyQed2QeT2gf79Qe/jAgAAA==",
+      "cards": {
+        "115634": 1,
+        "115635": 2,
+        "118265": 2,
+        "119528": 2,
+        "120971": 2,
+        "121174": 2,
+        "122454": 2,
+        "122632": 1,
+        "123410": 2,
+        "123692": 2,
+        "124074": 2,
+        "126109": 2,
+        "126227": 2,
+        "126253": 1,
+        "129787": 2,
+        "129889": 1,
+        "132671": 2
+      }
+    },
+    {
+      "id": "deck_21",
+      "name": "Contraband Mage",
+      "card_class": "MAGE",
+      "winrate": 0.5589999999999999,
+      "deckstring": "AAECAf0EApegBIi+Bw6yhwezhwf5mwfopQeLsQfWsgfWvAeSxAesxgeqyQed2QeT2gf79Qe/jAgAAA==",
+      "cards": {
+        "69655": 1,
+        "115634": 2,
+        "115635": 2,
+        "118265": 2,
+        "119528": 2,
+        "120971": 2,
+        "121174": 2,
+        "122454": 2,
+        "122632": 1,
+        "123410": 2,
+        "123692": 2,
+        "124074": 2,
+        "126109": 2,
+        "126227": 2,
+        "129787": 2,
+        "132671": 2
+      }
+    },
+    {
+      "id": "deck_22",
+      "name": "Burn Mage",
+      "card_class": "MAGE",
+      "winrate": 0.5539999999999999,
+      "deckstring": "AAECAf0EBpegBLOHB4i+B9fDB5HGB5PaBwz9ngSF5gbHhweflgfopQeLsQfWsgfWvAeGxAeSxAebxAesxgcAAA==",
+      "cards": {
+        "69501": 2,
+        "69655": 1,
+        "111365": 2,
+        "115635": 1,
+        "115655": 2,
+        "117535": 2,
+        "119528": 2,
+        "120971": 2,
+        "121174": 2,
+        "122454": 2,
+        "122632": 1,
+        "123351": 1,
+        "123398": 2,
+        "123410": 2,
+        "123419": 2,
+        "123665": 1,
+        "123692": 2,
+        "126227": 1
+      }
+    },
+    {
+      "id": "deck_23",
+      "name": "Pure Mage",
+      "card_class": "MAGE",
+      "winrate": 0.518,
+      "deckstring": "AAECAf0EAsODB5HbBw7x0wT6mweSpAf1pQfYsgfksgeGxAeSxAeT2get2geU2weG4AeJ9ge/jAgAAA==",
+      "cards": {
+        "76273": 2,
+        "115139": 1,
+        "118266": 2,
+        "119314": 2,
+        "119541": 2,
+        "121176": 2,
+        "121188": 2,
+        "123398": 2,
+        "123410": 2,
+        "126227": 2,
+        "126253": 2,
+        "126353": 1,
+        "126356": 2,
+        "126982": 2,
+        "129801": 2,
+        "132671": 2
+      }
+    },
+    {
+      "id": "deck_24",
+      "name": "Contraband Mage",
+      "card_class": "MAGE",
+      "winrate": 0.58,
+      "deckstring": "AAECAf0EApegBIi+Bw6F5gazhwf5mwfopQfWsgfWvAeSxAesxgeqyQed2QeT2geG4Af79Qe/jAgAAA==",
+      "cards": {
+        "69655": 1,
+        "111365": 2,
+        "115635": 2,
+        "118265": 2,
+        "119528": 2,
+        "121174": 2,
+        "122454": 2,
+        "122632": 1,
+        "123410": 2,
+        "123692": 2,
+        "124074": 2,
+        "126109": 2,
+        "126227": 2,
+        "126982": 2,
+        "129787": 2,
+        "132671": 2
+      }
+    },
+    {
+      "id": "deck_25",
+      "name": "Contraband Mage",
+      "card_class": "MAGE",
+      "winrate": 0.563,
+      "deckstring": "AAECAf0EArKHB4i+Bw6zhwf5mwfopQeLsQfWsgfWvAeSxAesxgeqyQed2QeT2get2gf79Qe/jAgAAA==",
+      "cards": {
+        "115634": 1,
+        "115635": 2,
+        "118265": 2,
+        "119528": 2,
+        "120971": 2,
+        "121174": 2,
+        "122454": 2,
+        "122632": 1,
+        "123410": 2,
+        "123692": 2,
+        "124074": 2,
+        "126109": 2,
+        "126227": 2,
+        "126253": 2,
+        "129787": 2,
+        "132671": 2
+      }
+    },
+    {
+      "id": "deck_26",
+      "name": "Aura Paladin",
+      "card_class": "PALADIN",
+      "winrate": 0.624,
+      "deckstring": "AAECAZ8FCJyfBO6oB++oB/CoB+XBB+jBB6vGB53dBwvJoAS6lgfLqQfErge+sgfiwQfqwQeDwgfc1QeZ3QfX4gcAAQGa3Qed3QcAAA==",
+      "cards": {
+        "69532": 1,
+        "69705": 2,
+        "117562": 2,
+        "119918": 1,
+        "120011": 2,
+        "120644": 2,
+        "121150": 2,
+        "123106": 2,
+        "123109": 1,
+        "123112": 1,
+        "123114": 2,
+        "123139": 2,
+        "123691": 1,
+        "125660": 2,
+        "126617": 2,
+        "126621": 1,
+        "127319": 2
+      }
+    },
+    {
+      "id": "deck_27",
+      "name": "Holy Paladin",
+      "card_class": "PALADIN",
+      "winrate": 0.605,
+      "deckstring": "AAECAZ8FBLSBB8ODB5f6B8OLCA2cnwTunwSF/gXP/gbI/wbLqQfErge+sgfmxQfx8Aev9gfx/AeygAgAAA==",
+      "cards": {
+        "69532": 2,
+        "69614": 2,
+        "98053": 2,
+        "114511": 2,
+        "114632": 2,
+        "114868": 1,
+        "115139": 1,
+        "120011": 2,
+        "120644": 2,
+        "121150": 2,
+        "123622": 2,
+        "129137": 2,
+        "129839": 2,
+        "130327": 1,
+        "130673": 2,
+        "131122": 2,
+        "132547": 1
+      }
+    },
+    {
+      "id": "deck_28",
+      "name": "Egg Paladin",
+      "card_class": "PALADIN",
+      "winrate": 0.589,
+      "deckstring": "AAECAZ8FAtedB+CdBw7unwStoATJoASh1ATTngbP/gabqQftrAe/sgfBsgeY3Qe83Qfx8AeygAgAAA==",
+      "cards": {
+        "69614": 2,
+        "69677": 2,
+        "69705": 2,
+        "76321": 2,
+        "102227": 2,
+        "114511": 2,
+        "118487": 1,
+        "118496": 1,
+        "119963": 2,
+        "120429": 2,
+        "121151": 2,
+        "121153": 2,
+        "126616": 2,
+        "126652": 2,
+        "129137": 2,
+        "131122": 2
+      }
+    },
+    {
+      "id": "deck_29",
+      "name": "Holy Paladin",
+      "card_class": "PALADIN",
+      "winrate": 0.607,
+      "deckstring": "AAECAZ8FBLSBB8ODB5f6B8OLCA2cnwTunwSF/gXP/gbI/wbLqQfErge+sgfx8Aev9geW+gfx/AeygAgAAA==",
+      "cards": {
+        "69532": 2,
+        "69614": 2,
+        "98053": 2,
+        "114511": 2,
+        "114632": 2,
+        "114868": 1,
+        "115139": 1,
+        "120011": 2,
+        "120644": 2,
+        "121150": 2,
+        "129137": 2,
+        "129839": 2,
+        "130326": 2,
+        "130327": 1,
+        "130673": 2,
+        "131122": 2,
+        "132547": 1
+      }
+    },
+    {
+      "id": "deck_30",
+      "name": "Aura Paladin",
+      "card_class": "PALADIN",
+      "winrate": 0.5920000000000001,
+      "deckstring": "AAECAZ8FBM/+BrSBB+XBB53dBw2cnwTunwSF/gXLqQe+sgeDwgfmxQfc1QeZ3QfX4gfx8Aev9geygAgAAQGa3Qed3QcAAA==",
+      "cards": {
+        "69532": 2,
+        "69614": 2,
+        "98053": 2,
+        "114511": 1,
+        "114868": 1,
+        "120011": 2,
+        "121150": 2,
+        "123109": 1,
+        "123139": 2,
+        "123622": 2,
+        "125660": 2,
+        "126617": 2,
+        "126621": 1,
+        "127319": 2,
+        "129137": 2,
+        "129839": 2,
+        "131122": 2
+      }
+    },
+    {
+      "id": "deck_31",
+      "name": "Azalina Priest",
+      "card_class": "PRIEST",
+      "winrate": 0.5589999999999999,
+      "deckstring": "AAECAa0GBPypB4CqB4SqB+fYBwjwnwSg+wbD/waFhgedrQevyQeq2Qes2QcAAA==",
+      "cards": {
+        "69616": 2,
+        "114080": 2,
+        "114627": 2,
+        "115461": 2,
+        "120060": 1,
+        "120477": 2,
+        "124079": 2,
+        "126055": 1,
+        "126122": 2,
+        "126124": 2
+      }
+    },
+    {
+      "id": "deck_32",
+      "name": "Quest Priest",
+      "card_class": "PRIEST",
+      "winrate": 0.585,
+      "deckstring": "AAECAa0GBKiWB9ngB9zgB4XrBw3FlAfkngfSrwebvweyxQevyQeT3wew3wfV4Af04Afo8Qfh+gfk+gcAAA==",
+      "cards": {
+        "117317": 2,
+        "117544": 1,
+        "118628": 2,
+        "120786": 2,
+        "122779": 2,
+        "123570": 2,
+        "124079": 2,
+        "126867": 2,
+        "126896": 2,
+        "127061": 2,
+        "127065": 1,
+        "127068": 1,
+        "127092": 2,
+        "128389": 1,
+        "129256": 2,
+        "130401": 2,
+        "130404": 2
+      }
+    },
+    {
+      "id": "deck_33",
+      "name": "N'Zoth Priest",
+      "card_class": "PRIEST",
+      "winrate": 0.479,
+      "deckstring": "AAECAa0GBvypB4CqB4SqB5LcB6jfB4XrBwzwnwTRngag+wb3gQeFhgedrQeBrgevyQfV4AfZ4Af04Afh+gcAAA==",
+      "cards": {
+        "69616": 2,
+        "102225": 2,
+        "114080": 2,
+        "114935": 2,
+        "115461": 2,
+        "120060": 1,
+        "120477": 2,
+        "120577": 2,
+        "124079": 2,
+        "126482": 1,
+        "126888": 1,
+        "127061": 2,
+        "127065": 2,
+        "127092": 2,
+        "128389": 1,
+        "130401": 2
+      }
+    },
+    {
+      "id": "deck_34",
+      "name": "C'Thun Priest",
+      "card_class": "PRIEST",
+      "winrate": 0.526,
+      "deckstring": "AAECAa0GAuL6B/OJCA6g+waG/QavyQfV4Af04AfX6Qfo8Qfh+gfj+gfk+geAgwj7iQj8iQjBjAgAAA==",
+      "cards": {
+        "114080": 2,
+        "114310": 2,
+        "124079": 2,
+        "127061": 2,
+        "127092": 2,
+        "128215": 2,
+        "129256": 2,
+        "130401": 2,
+        "130402": 1,
+        "130403": 2,
+        "130404": 2,
+        "131456": 2,
+        "132339": 1,
+        "132347": 2,
+        "132348": 2,
+        "132673": 2
+      }
+    },
+    {
+      "id": "deck_35",
+      "name": "Quest Priest",
+      "card_class": "PRIEST",
+      "winrate": 0.579,
+      "deckstring": "AAECAa0GBKiWB9zgB4XrB6eSCA3FlAfkngfSrwebvweyxQevyQeT3wew3wfZ4Af04Afo8Qfh+gfk+gcAAA==",
+      "cards": {
+        "117317": 2,
+        "117544": 1,
+        "118628": 2,
+        "120786": 2,
+        "122779": 2,
+        "123570": 2,
+        "124079": 2,
+        "126867": 2,
+        "126896": 2,
+        "127065": 2,
+        "127068": 1,
+        "127092": 2,
+        "128389": 1,
+        "129256": 2,
+        "130401": 2,
+        "130404": 2,
+        "133415": 1
+      }
+    },
+    {
+      "id": "deck_36",
+      "name": "Coin Rogue",
+      "card_class": "ROGUE",
+      "winrate": 0.565,
+      "deckstring": "AAECAaIHCMODB4aoB4eoB4ioB+WvB6XYB4jZB8OLCAuRnwT3nwTZogaQgwfBlwe0wQfFwQfVxQek2AeR2QeN2gcAAA==",
+      "cards": {
+        "69521": 2,
+        "69623": 2,
+        "102745": 2,
+        "115088": 2,
+        "115139": 1,
+        "117697": 2,
+        "119814": 1,
+        "120805": 1,
+        "123060": 2,
+        "123077": 2,
+        "123605": 2,
+        "125988": 2,
+        "125989": 1,
+        "126088": 1,
+        "126097": 2,
+        "126221": 2,
+        "132547": 1
+      }
+    },
+    {
+      "id": "deck_37",
+      "name": "Herald Rogue",
+      "card_class": "ROGUE",
+      "winrate": 0.396,
+      "deckstring": "AAECAaIHCM7+BsODB9GdB4rUB6XYB4jZB4XrB5n3Bwv3nwSQgwe+hwfBlwfHrge0wQedxQfVxQeN2ge4iwinkggAAA==",
+      "cards": {
+        "69623": 2,
+        "114510": 1,
+        "115088": 2,
+        "115139": 1,
+        "115646": 2,
+        "117697": 2,
+        "118481": 1,
+        "120647": 2,
+        "123060": 2,
+        "123549": 2,
+        "123605": 2,
+        "125450": 1,
+        "125989": 1,
+        "126088": 1,
+        "126221": 2,
+        "128389": 1,
+        "129945": 1,
+        "132536": 2,
+        "133415": 2
+      }
+    },
+    {
+      "id": "deck_38",
+      "name": "Coin Rogue",
+      "card_class": "ROGUE",
+      "winrate": 0.535,
+      "deckstring": "AAECAaIHCMODB4aoB4eoB4ioB+WvB6XYB4jZB8OLCAv3nwTZogaQgwfBlwfHrge0wQfFwQfVxQek2AeR2QeN2gcAAA==",
+      "cards": {
+        "69623": 2,
+        "102745": 2,
+        "115088": 2,
+        "115139": 1,
+        "117697": 2,
+        "119814": 1,
+        "120647": 2,
+        "120805": 1,
+        "123060": 2,
+        "123077": 2,
+        "123605": 2,
+        "125988": 2,
+        "125989": 1,
+        "126088": 1,
+        "126097": 2,
+        "126221": 2,
+        "132547": 1
+      }
+    },
+    {
+      "id": "deck_39",
+      "name": "Pure Rogue",
+      "card_class": "ROGUE",
+      "winrate": 0.354,
+      "deckstring": "AAECAaIHBoaoB4eoB4ioB4jZB4XrB5n3Bwz3nwTO/gbBlwe0wQfAwQek2AeR2QeN2ge88gfJ/Qe4iwinkggAAA==",
+      "cards": {
+        "69623": 2,
+        "114510": 2,
+        "117697": 2,
+        "119814": 1,
+        "123060": 2,
+        "123072": 2,
+        "125988": 2,
+        "126088": 1,
+        "126097": 2,
+        "126221": 2,
+        "128389": 1,
+        "129340": 2,
+        "129945": 1,
+        "130761": 2,
+        "132536": 2,
+        "133415": 2
+      }
+    },
+    {
+      "id": "deck_40",
+      "name": "Mill Rogue",
+      "card_class": "ROGUE",
+      "winrate": 0.456,
+      "deckstring": "AAECAaIHBoaoB4eoB4ioB5mxB4jZB4XrBwyRnwT3nwTTngbZogbO/gachwe+hwfBlwftrAe0wQfP4AenkggAAA==",
+      "cards": {
+        "69521": 2,
+        "69623": 2,
+        "102227": 2,
+        "102745": 2,
+        "114510": 2,
+        "115612": 2,
+        "115646": 2,
+        "117697": 2,
+        "119814": 1,
+        "120429": 2,
+        "120985": 1,
+        "123060": 2,
+        "126088": 1,
+        "127055": 2,
+        "128389": 1,
+        "133415": 2
+      }
+    },
+    {
+      "id": "deck_41",
+      "name": "C'Thun Shaman",
+      "card_class": "SHAMAN",
+      "winrate": 0.596,
+      "deckstring": "AAECAaoICMODB4++B9C/B4LUB5vUB9DbB4jdB/OJCAvt5gbXlwfgnQexsAfJwAfI5QfX6Qfm/Qe3/gfA/wf7iQgAAA==",
+      "cards": {
+        "111469": 2,
+        "115139": 1,
+        "117719": 2,
+        "118496": 2,
+        "120881": 2,
+        "122639": 1,
+        "122832": 1,
+        "122953": 2,
+        "125442": 1,
+        "125467": 1,
+        "126416": 1,
+        "126600": 1,
+        "127688": 2,
+        "128215": 2,
+        "130790": 2,
+        "130871": 2,
+        "131008": 2,
+        "132339": 1,
+        "132347": 2
+      }
+    },
+    {
+      "id": "deck_42",
+      "name": "Herald Shaman",
+      "card_class": "SHAMAN",
+      "winrate": 0.605,
+      "deckstring": "AAECAaoICNOeBsODB/SqB9C/B4LUB5vUB9DbB4jdBwvt5gbXlwfgnQftrAexsAePvgfJwAfI5Qfm/Qe3/gfA/wcAAA==",
+      "cards": {
+        "102227": 1,
+        "111469": 2,
+        "115139": 1,
+        "117719": 2,
+        "118496": 2,
+        "120180": 1,
+        "120429": 2,
+        "120881": 2,
+        "122639": 2,
+        "122832": 1,
+        "122953": 2,
+        "125442": 1,
+        "125467": 1,
+        "126416": 1,
+        "126600": 1,
+        "127688": 2,
+        "130790": 2,
+        "130871": 2,
+        "131008": 2
+      }
+    },
+    {
+      "id": "deck_43",
+      "name": "Mug Shaman",
+      "card_class": "SHAMAN",
+      "winrate": 0.58,
+      "deckstring": "AAECAaoIAtDbB9/lBw6vnwTTvgbRmwfQnQfwqgf8rQe8sQfLtgfDwAfTwAfH2wfK2wfN2wfa3wcAAA==",
+      "cards": {
+        "69551": 2,
+        "106323": 2,
+        "118225": 2,
+        "118480": 2,
+        "120176": 2,
+        "120572": 2,
+        "121020": 2,
+        "121675": 2,
+        "122947": 2,
+        "122963": 2,
+        "126407": 2,
+        "126410": 2,
+        "126413": 2,
+        "126416": 1,
+        "126938": 2,
+        "127711": 1
+      }
+    },
+    {
+      "id": "deck_44",
+      "name": "Herald Shaman",
+      "card_class": "SHAMAN",
+      "winrate": 0.602,
+      "deckstring": "AAECAaoIBPmfBNC/B4LUB5vUBw2vnwT9nwTmlgf1rAexsAe8sQePvgfDwAfGwAfJwAf3wAf2wQfm/QcAAA==",
+      "cards": {
+        "69551": 2,
+        "69625": 1,
+        "69629": 2,
+        "117606": 2,
+        "120437": 2,
+        "120881": 2,
+        "121020": 2,
+        "122639": 2,
+        "122832": 1,
+        "122947": 2,
+        "122950": 2,
+        "122953": 2,
+        "122999": 2,
+        "123126": 2,
+        "125442": 1,
+        "125467": 1,
+        "130790": 2
+      }
+    },
+    {
+      "id": "deck_45",
+      "name": "Mug Shaman",
+      "card_class": "SHAMAN",
+      "winrate": 0.584,
+      "deckstring": "AAECAaoIAq+fBNDbBw7RmwfQnQfwqgf8rQe8sQfDwAfTwAf3wAfH2wfK2wfN2wfa3wfg9ge3/gcAAA==",
+      "cards": {
+        "69551": 1,
+        "118225": 2,
+        "118480": 2,
+        "120176": 2,
+        "120572": 2,
+        "121020": 2,
+        "122947": 2,
+        "122963": 2,
+        "122999": 2,
+        "126407": 2,
+        "126410": 2,
+        "126413": 2,
+        "126416": 1,
+        "126938": 2,
+        "129888": 2,
+        "130871": 2
+      }
+    },
+    {
+      "id": "deck_46",
+      "name": "C'Thun Warlock",
+      "card_class": "WARLOCK",
+      "winrate": 0.56,
+      "deckstring": "AAECAf0GBK3ZB9vgB6D2B/OJCA2PnwTnoASEmQfd1wew2Qex2Qe32QeN3AfX6QeB9gfp+Qf7iQinkggAAA==",
+      "cards": {
+        "69519": 2,
+        "69735": 2,
+        "117892": 2,
+        "125917": 2,
+        "126125": 1,
+        "126128": 2,
+        "126129": 2,
+        "126135": 2,
+        "126477": 2,
+        "127067": 1,
+        "128215": 2,
+        "129793": 2,
+        "129824": 1,
+        "130281": 2,
+        "132339": 1,
+        "132347": 2,
+        "133415": 2
+      }
+    },
+    {
+      "id": "deck_47",
+      "name": "Hand Warlock",
+      "card_class": "WARLOCK",
+      "winrate": 0.578,
+      "deckstring": "AAECAf0GBNe+B9C/B5vUB63ZBw2PnwTnoATTngaTvgfYvgfd1wew2Qex2Qe32QeN3AeO3AfR4AfS4AcAAA==",
+      "cards": {
+        "69519": 2,
+        "69735": 2,
+        "102227": 2,
+        "122643": 2,
+        "122711": 1,
+        "122712": 2,
+        "122832": 1,
+        "125467": 1,
+        "125917": 2,
+        "126125": 1,
+        "126128": 2,
+        "126129": 2,
+        "126135": 2,
+        "126477": 2,
+        "126478": 2,
+        "127057": 2,
+        "127058": 2
+      }
+    },
+    {
+      "id": "deck_48",
+      "name": "Zoo Warlock",
+      "card_class": "WARLOCK",
+      "winrate": 0.5770000000000001,
+      "deckstring": "AAECAf0GBMODB9vgB6D2B+35Bw3QngbTngbXlweEmQeirQekrQeorQf2wQeB9geK9geN9gfp+Qfr+QcAAA==",
+      "cards": {
+        "102224": 2,
+        "102227": 2,
+        "115139": 1,
+        "117719": 2,
+        "117892": 2,
+        "120482": 2,
+        "120484": 2,
+        "120488": 2,
+        "123126": 2,
+        "127067": 1,
+        "129793": 2,
+        "129802": 2,
+        "129805": 2,
+        "129824": 1,
+        "130281": 2,
+        "130283": 2,
+        "130285": 1
+      }
+    },
+    {
+      "id": "deck_49",
+      "name": "Rafaam Warlock",
+      "card_class": "WARLOCK",
+      "winrate": 0.552,
+      "deckstring": "AAECAf0GDsODB4SZB4ilB4mlB4qlB5GlB5OlB5SlB5WlB5alB5elB5qlB42+B63ZBw2PnwSxnwTnoATemwfenQeqrQfQsgeTvgfgvgex2Qe32QeN3AeO3AcAAA==",
+      "cards": {
+        "69519": 2,
+        "69553": 2,
+        "69735": 2,
+        "115139": 1,
+        "117892": 1,
+        "118238": 2,
+        "118494": 2,
+        "119432": 1,
+        "120490": 2,
+        "121168": 2,
+        "122637": 1,
+        "122643": 2,
+        "122720": 2,
+        "126125": 1,
+        "126129": 2,
+        "126135": 2,
+        "126477": 2,
+        "126478": 2
+      }
+    },
+    {
+      "id": "deck_50",
+      "name": "Zoo Warlock",
+      "card_class": "WARLOCK",
+      "winrate": 0.561,
+      "deckstring": "AAECAf0GAA/3gweEmQeirQekrQelrQenrQeorQfssgeEvQe1wAeB9geK9geN9gfp+Qfr+QcAAA==",
+      "cards": {
+        "115191": 2,
+        "117892": 2,
+        "120482": 2,
+        "120484": 2,
+        "120485": 2,
+        "120487": 2,
+        "120488": 2,
+        "121196": 2,
+        "122500": 2,
+        "122933": 2,
+        "129793": 2,
+        "129802": 2,
+        "129805": 2,
+        "130281": 2,
+        "130283": 2
+      }
+    },
+    {
+      "id": "deck_51",
+      "name": "Cannon Warrior",
       "card_class": "WARRIOR",
-      "winrate": 0.47700000000000004,
-      "deckstring": "AAECAQcK0Z4GqfUGw4MH1JcHhJ0HucMHstgH3fEHj/cHi4YICoagBI7UBOiHB/yvB4+xB7DBB5zCB5TZB5b3B4f8BwAA",
+      "winrate": 0.615,
+      "deckstring": "AAECAQcEt60H69YHstgHq+AHDa+gBOPmBqWFB+iHB5XCB5vCB5zCB6bgB6fgB6jgB6ngB/DgB/vgBwAA",
+      "cards": {
+        "69679": 2,
+        "111459": 2,
+        "115365": 2,
+        "115688": 2,
+        "120503": 1,
+        "123157": 2,
+        "123163": 2,
+        "123164": 2,
+        "125803": 1,
+        "126002": 1,
+        "127014": 2,
+        "127015": 2,
+        "127016": 2,
+        "127017": 2,
+        "127019": 1,
+        "127088": 2,
+        "127099": 2
+      }
+    },
+    {
+      "id": "deck_52",
+      "name": "Control Warrior",
+      "card_class": "WARRIOR",
+      "winrate": 0.581,
+      "deckstring": "AAECAQcIw4MHm6UHnaUHnqUHstgHhesH3fEHj/cHC4agBI7UBMeHB/yvB4+xB9CyB7DBB5zCB5v3B4f8B6eSCAAA",
       "cards": {
         "69638": 2,
         "76302": 2,
-        "102225": 1,
-        "113321": 1,
         "115139": 1,
-        "115688": 2,
-        "117716": 1,
-        "118404": 1,
+        "115655": 2,
+        "119451": 1,
         "120828": 2,
         "120975": 2,
+        "121168": 2,
         "123056": 2,
         "123164": 2,
-        "123321": 1,
+        "126002": 1,
+        "128389": 1,
+        "129245": 1,
+        "129935": 1,
+        "129947": 2,
+        "130567": 2,
+        "133415": 2
+      }
+    },
+    {
+      "id": "deck_53",
+      "name": "Cannon Warrior",
+      "card_class": "WARRIOR",
+      "winrate": 0.613,
+      "deckstring": "AAECAQcI4+YG0LIH69YHstgHq+AH3fEHj/cHw4sIC6WFB8eHB+iHB5XCB5vCB5zCB6bgB6fgB6jgB6ngB/vgBwAA",
+      "cards": {
+        "111459": 1,
+        "115365": 2,
+        "115655": 2,
+        "115688": 2,
+        "121168": 1,
+        "123157": 2,
+        "123163": 2,
+        "123164": 2,
+        "125803": 1,
+        "126002": 1,
+        "127014": 2,
+        "127015": 2,
+        "127016": 2,
+        "127017": 2,
+        "127019": 1,
+        "127099": 2,
+        "129245": 1,
+        "129935": 1,
+        "132547": 1
+      }
+    },
+    {
+      "id": "deck_54",
+      "name": "Control Warrior",
+      "card_class": "WARRIOR",
+      "winrate": 0.595,
+      "deckstring": "AAECAQcKw4MHhJ0Hm6UHnaUHnqUHstgH3fEHj/cHm/cHi4YICoagBI7UBMeHB/yvB4+xB9CyB7DBB5zCB5TZB4f8BwAA",
+      "cards": {
+        "69638": 2,
+        "76302": 2,
+        "115139": 1,
+        "115655": 2,
+        "118404": 1,
+        "119451": 1,
+        "120828": 2,
+        "120975": 2,
+        "121168": 2,
+        "123056": 2,
+        "123164": 2,
         "126002": 1,
         "126100": 2,
         "129245": 1,
         "129935": 1,
-        "129942": 2,
+        "129947": 1,
         "130567": 2,
         "131851": 1
       }
     },
     {
-      "id": "43566032",
-      "name": "N'Zoth Rogue",
-      "card_class": "ROGUE",
-      "winrate": 0.451,
-      "deckstring": "AAECAaIHCOylB4aoB4eoB4ioB6XYB4jZB4XrB5n3BwuRnwT3nwTO/ga+hwfBlwe0wQfVxQfa1weN2gfP4AenkggAAA==",
+      "id": "deck_55",
+      "name": "Cannon Warrior",
+      "card_class": "WARRIOR",
+      "winrate": 0.589,
+      "deckstring": "AAECAQcEzZ4Gt60Hq+AHp/cHDa+gBOiHB6/BB5XCB5vCB5zCB6XgB6bgB6fgB6jgB6ngB/DgB/vgBwAA",
       "cards": {
-        "69521": 2,
-        "69623": 2,
-        "114510": 2,
-        "115646": 2,
-        "117697": 2,
-        "119532": 1,
-        "119814": 1,
-        "123060": 2,
-        "123605": 2,
-        "125914": 2,
-        "125989": 1,
-        "126088": 1,
-        "126221": 2,
-        "127055": 2,
-        "128389": 1,
-        "129945": 1,
-        "133415": 2
-      }
-    },
-    {
-      "id": "43731180",
-      "name": "C'Thun Druid Standard",
-      "card_class": "DRUID",
-      "winrate": 0.514,
-      "deckstring": "AAECAZICDKn1BsODB6+HB5CXB/ioB/moB/qoB+DAB5jEB+XEB6PaB/OJCAmunwSIgweqrwesrwe+sgfXwAfZxAf7iQi3jAgAAA==",
-      "cards": {
-        "69550": 2,
-        "113321": 1,
-        "115080": 2,
-        "115139": 1,
-        "115631": 1,
-        "117648": 1,
-        "119928": 1,
-        "120746": 2,
-        "120748": 2,
-        "121150": 2,
-        "122967": 2,
-        "122976": 1,
-        "123416": 1,
-        "123481": 2,
-        "123493": 1,
-        "126243": 1,
-        "132339": 1,
-        "132347": 2,
-        "132663": 2
-      }
-    },
-    {
-      "id": "43726545",
-      "name": "Blood DK",
-      "card_class": "DEATHKNIGHT",
-      "winrate": 0.514,
-      "deckstring": "AAECAfHhBAqH9gTDgweDigeCmAfzmwfSrgeb1Ael+ge3gAiLhggK/fwGgf0GloIHupUH0MUHhOgHi/oH2/oH+/sHvYwIAAA=",
-      "cards": {
-        "80647": 1,
-        "114301": 2,
-        "114305": 2,
-        "114966": 2,
-        "115139": 1,
-        "115971": 1,
-        "117434": 2,
-        "117762": 1,
-        "118259": 1,
-        "120658": 1,
-        "123600": 2,
-        "125467": 1,
-        "128004": 2,
-        "130315": 2,
-        "130341": 1,
-        "130395": 2,
-        "130555": 2,
-        "131127": 1,
-        "131851": 1,
-        "132669": 2
+        "69679": 2,
+        "102221": 1,
+        "115688": 2,
+        "120503": 1,
+        "123055": 2,
+        "123157": 2,
+        "123163": 2,
+        "123164": 2,
+        "127013": 2,
+        "127014": 2,
+        "127015": 2,
+        "127016": 2,
+        "127017": 2,
+        "127019": 1,
+        "127088": 2,
+        "127099": 2,
+        "129959": 1
       }
     }
   ],
@@ -2850,49 +4602,801 @@
     "budget": 3200,
     "max_decks": 3,
     "owned_cards": {
-      "69532": 2,
-      "69705": 2,
-      "102227": 2,
-      "111469": 2,
-      "120180": 1,
-      "120429": 2,
-      "120881": 2,
-      "130790": 2,
-      "131356": 2,
-      "69550": 2,
-      "111459": 2,
-      "69679": 2,
-      "127088": 2,
+      "80647": 2,
+      "117395": 2,
+      "78353": 2,
+      "80645": 2,
+      "80818": 2,
+      "102228": 2,
+      "111318": 2,
+      "118765": 1,
+      "80819": 2,
+      "102225": 2,
+      "111319": 2,
       "97377": 2,
       "102184": 1,
       "102224": 2,
+      "69684": 2,
+      "102221": 2,
+      "102227": 2,
+      "66176": 2,
+      "69507": 2,
+      "69558": 2,
+      "69586": 2,
+      "69588": 2,
+      "69683": 2,
+      "69740": 2,
+      "97343": 2,
+      "117030": 2,
+      "120878": 2,
+      "126887": 1,
+      "129167": 2,
+      "129168": 2,
+      "129169": 2,
+      "102222": 2,
+      "131356": 2,
+      "69550": 2,
+      "129171": 2,
+      "69545": 2,
+      "130286": 2,
+      "120971": 2,
+      "126227": 2,
+      "69655": 1,
+      "69501": 2,
+      "111365": 2,
+      "76273": 2,
+      "126982": 2,
+      "69532": 2,
+      "69705": 2,
       "69614": 2,
+      "98053": 2,
       "69677": 2,
       "76321": 2,
-      "69509": 2,
-      "120786": 2,
-      "69551": 2,
-      "120572": 2,
-      "98053": 2,
-      "80647": 2,
-      "117395": 2,
-      "69638": 2,
-      "76302": 2,
+      "120429": 2,
       "69616": 2,
+      "120786": 2,
+      "120577": 2,
+      "126888": 1,
       "69521": 2,
       "69623": 2,
       "102745": 2,
       "126088": 1,
-      "80819": 2,
-      "102225": 2,
-      "111319": 2,
+      "111469": 2,
+      "120881": 2,
+      "130790": 2,
+      "120180": 1,
+      "69551": 2,
+      "106323": 2,
+      "120572": 2,
+      "69625": 2,
+      "69629": 2,
       "69519": 2,
-      "120971": 2,
-      "126227": 2,
-      "115971": 2
+      "69735": 2,
+      "69553": 2,
+      "69679": 2,
+      "111459": 2,
+      "127088": 2,
+      "69638": 2,
+      "76302": 2
     },
     "mode": "standard",
     "conquest_lambda": 0.0
   },
-  "matchups": null
+  "matchups": {
+    "deck_01": {
+      "DEATHKNIGHT": 0.5660000000000001,
+      "DEMONHUNTER": 0.6559999999999999,
+      "DRUID": 0.5820000000000001,
+      "HUNTER": 0.649,
+      "MAGE": 0.635,
+      "PALADIN": 0.565,
+      "PRIEST": 0.584,
+      "ROGUE": 0.555,
+      "SHAMAN": 0.628,
+      "WARLOCK": 0.608,
+      "WARRIOR": 0.631
+    },
+    "deck_02": {
+      "DEATHKNIGHT": 0.516,
+      "DEMONHUNTER": 0.589,
+      "DRUID": 0.625,
+      "HUNTER": 0.789,
+      "MAGE": 0.701,
+      "PALADIN": 0.639,
+      "PRIEST": 0.539,
+      "ROGUE": 0.7190000000000001,
+      "SHAMAN": 0.5579999999999999,
+      "WARLOCK": 0.652,
+      "WARRIOR": 0.591
+    },
+    "deck_03": {
+      "DEATHKNIGHT": 0.5579999999999999,
+      "DEMONHUNTER": 0.545,
+      "DRUID": 0.534,
+      "HUNTER": 0.62,
+      "MAGE": 0.5479999999999999,
+      "PALADIN": 0.491,
+      "PRIEST": 0.5670000000000001,
+      "ROGUE": 0.5660000000000001,
+      "SHAMAN": 0.64,
+      "WARLOCK": 0.5670000000000001,
+      "WARRIOR": 0.516
+    },
+    "deck_04": {
+      "DEATHKNIGHT": 0.551,
+      "DEMONHUNTER": 0.449,
+      "DRUID": 0.512,
+      "HUNTER": 0.588,
+      "MAGE": 0.589,
+      "PALADIN": 0.451,
+      "PRIEST": 0.5579999999999999,
+      "ROGUE": 0.5539999999999999,
+      "SHAMAN": 0.542,
+      "WARLOCK": 0.519,
+      "WARRIOR": 0.498
+    },
+    "deck_05": {
+      "DEATHKNIGHT": 0.561,
+      "DEMONHUNTER": 0.648,
+      "DRUID": 0.556,
+      "HUNTER": 0.742,
+      "MAGE": 0.6559999999999999,
+      "PALADIN": 0.535,
+      "PRIEST": 0.5710000000000001,
+      "ROGUE": 0.48200000000000004,
+      "SHAMAN": 0.614,
+      "WARLOCK": 0.606,
+      "WARRIOR": 0.65
+    },
+    "deck_06": {
+      "DEATHKNIGHT": 0.541,
+      "DEMONHUNTER": 0.613,
+      "DRUID": 0.563,
+      "HUNTER": 0.644,
+      "MAGE": 0.67,
+      "PALADIN": 0.624,
+      "PRIEST": 0.59,
+      "ROGUE": 0.721,
+      "SHAMAN": 0.514,
+      "WARLOCK": 0.67,
+      "WARRIOR": 0.574
+    },
+    "deck_07": {
+      "DEATHKNIGHT": 0.49700000000000005,
+      "DEMONHUNTER": 0.606,
+      "DRUID": 0.536,
+      "HUNTER": 0.629,
+      "MAGE": 0.614,
+      "PALADIN": 0.532,
+      "PRIEST": 0.517,
+      "ROGUE": 0.6990000000000001,
+      "SHAMAN": 0.5589999999999999,
+      "WARLOCK": 0.594,
+      "WARRIOR": 0.512
+    },
+    "deck_08": {
+      "DEATHKNIGHT": 0.552,
+      "DEMONHUNTER": 0.623,
+      "DRUID": 0.5489999999999999,
+      "HUNTER": 0.608,
+      "MAGE": 0.597,
+      "PALADIN": 0.5660000000000001,
+      "PRIEST": 0.57,
+      "ROGUE": 0.6629999999999999,
+      "SHAMAN": 0.555,
+      "WARLOCK": 0.5529999999999999,
+      "WARRIOR": 0.5670000000000001
+    },
+    "deck_09": {
+      "DEATHKNIGHT": 0.40399999999999997,
+      "DEMONHUNTER": 0.43700000000000006,
+      "DRUID": 0.43200000000000005,
+      "HUNTER": 0.47100000000000003,
+      "MAGE": 0.5329999999999999,
+      "PALADIN": 0.36200000000000004,
+      "PRIEST": 0.312,
+      "ROGUE": 0.431,
+      "SHAMAN": 0.449,
+      "WARLOCK": 0.318,
+      "WARRIOR": 0.322
+    },
+    "deck_10": {
+      "DEATHKNIGHT": 0.511,
+      "DEMONHUNTER": 0.621,
+      "DRUID": 0.5670000000000001,
+      "HUNTER": 0.6890000000000001,
+      "MAGE": 0.625,
+      "PALADIN": 0.551,
+      "PRIEST": 0.545,
+      "ROGUE": 0.721,
+      "SHAMAN": 0.593,
+      "WARLOCK": 0.5770000000000001,
+      "WARRIOR": 0.52
+    },
+    "deck_11": {
+      "DEATHKNIGHT": 0.544,
+      "DEMONHUNTER": 0.6,
+      "DRUID": 0.63,
+      "HUNTER": 0.68,
+      "MAGE": 0.654,
+      "PALADIN": 0.569,
+      "PRIEST": 0.5589999999999999,
+      "ROGUE": 0.698,
+      "SHAMAN": 0.546,
+      "WARLOCK": 0.62,
+      "WARRIOR": 0.561
+    },
+    "deck_12": {
+      "DEATHKNIGHT": 0.5820000000000001,
+      "DEMONHUNTER": 0.613,
+      "DRUID": 0.638,
+      "HUNTER": 0.6920000000000001,
+      "MAGE": 0.633,
+      "PALADIN": 0.575,
+      "PRIEST": 0.603,
+      "ROGUE": 0.718,
+      "SHAMAN": 0.545,
+      "WARLOCK": 0.628,
+      "WARRIOR": 0.5539999999999999
+    },
+    "deck_13": {
+      "DEATHKNIGHT": 0.6659999999999999,
+      "DEMONHUNTER": 0.63,
+      "DRUID": 0.515,
+      "HUNTER": 0.701,
+      "MAGE": 0.6990000000000001,
+      "PALADIN": 0.5539999999999999,
+      "PRIEST": 0.622,
+      "ROGUE": 0.6970000000000001,
+      "SHAMAN": 0.515,
+      "WARLOCK": 0.619,
+      "WARRIOR": 0.664
+    },
+    "deck_14": {
+      "DEATHKNIGHT": 0.6629999999999999,
+      "DEMONHUNTER": 0.452,
+      "DRUID": 0.408,
+      "HUNTER": 0.523,
+      "MAGE": 0.5710000000000001,
+      "PALADIN": 0.39799999999999996,
+      "PRIEST": 0.607,
+      "ROGUE": 0.484,
+      "SHAMAN": 0.368,
+      "WARLOCK": 0.444,
+      "WARRIOR": 0.462
+    },
+    "deck_15": {
+      "DEATHKNIGHT": 0.713,
+      "DEMONHUNTER": 0.583,
+      "DRUID": 0.486,
+      "HUNTER": 0.579,
+      "MAGE": 0.578,
+      "PALADIN": 0.593,
+      "PRIEST": 0.725,
+      "ROGUE": 0.6459999999999999,
+      "SHAMAN": 0.382,
+      "WARLOCK": 0.586,
+      "WARRIOR": 0.5539999999999999
+    },
+    "deck_16": {
+      "DEATHKNIGHT": 0.522,
+      "DEMONHUNTER": 0.56,
+      "DRUID": 0.523,
+      "HUNTER": 0.609,
+      "MAGE": 0.613,
+      "PALADIN": 0.562,
+      "PRIEST": 0.584,
+      "ROGUE": 0.623,
+      "SHAMAN": 0.456,
+      "WARLOCK": 0.6609999999999999,
+      "WARRIOR": 0.49
+    },
+    "deck_17": {
+      "DEATHKNIGHT": 0.521,
+      "DEMONHUNTER": 0.598,
+      "DRUID": 0.542,
+      "HUNTER": 0.59,
+      "MAGE": 0.6779999999999999,
+      "PALADIN": 0.547,
+      "PRIEST": 0.5579999999999999,
+      "ROGUE": 0.6759999999999999,
+      "SHAMAN": 0.524,
+      "WARLOCK": 0.6709999999999999,
+      "WARRIOR": 0.46299999999999997
+    },
+    "deck_18": {
+      "DEATHKNIGHT": 0.508,
+      "DEMONHUNTER": 0.527,
+      "DRUID": 0.5429999999999999,
+      "HUNTER": 0.54,
+      "MAGE": 0.609,
+      "PALADIN": 0.544,
+      "PRIEST": 0.557,
+      "ROGUE": 0.645,
+      "SHAMAN": 0.556,
+      "WARLOCK": 0.6579999999999999,
+      "WARRIOR": 0.49
+    },
+    "deck_19": {
+      "DEATHKNIGHT": 0.57,
+      "DEMONHUNTER": 0.5329999999999999,
+      "DRUID": 0.53,
+      "HUNTER": 0.6809999999999999,
+      "MAGE": 0.679,
+      "PALADIN": 0.608,
+      "PRIEST": 0.578,
+      "ROGUE": 0.716,
+      "SHAMAN": 0.5660000000000001,
+      "WARLOCK": 0.645,
+      "WARRIOR": 0.474
+    },
+    "deck_20": {
+      "DEATHKNIGHT": 0.5720000000000001,
+      "DEMONHUNTER": 0.525,
+      "DRUID": 0.478,
+      "HUNTER": 0.618,
+      "MAGE": 0.633,
+      "PALADIN": 0.615,
+      "PRIEST": 0.564,
+      "ROGUE": 0.68,
+      "SHAMAN": 0.551,
+      "WARLOCK": 0.6759999999999999,
+      "WARRIOR": 0.473
+    },
+    "deck_21": {
+      "DEATHKNIGHT": 0.524,
+      "DEMONHUNTER": 0.535,
+      "DRUID": 0.478,
+      "HUNTER": 0.573,
+      "MAGE": 0.632,
+      "PALADIN": 0.644,
+      "PRIEST": 0.546,
+      "ROGUE": 0.6809999999999999,
+      "SHAMAN": 0.555,
+      "WARLOCK": 0.639,
+      "WARRIOR": 0.41700000000000004
+    },
+    "deck_22": {
+      "DEATHKNIGHT": 0.498,
+      "DEMONHUNTER": 0.645,
+      "DRUID": 0.488,
+      "HUNTER": 0.7020000000000001,
+      "MAGE": 0.648,
+      "PALADIN": 0.594,
+      "PRIEST": 0.5,
+      "ROGUE": 0.6970000000000001,
+      "SHAMAN": 0.5720000000000001,
+      "WARLOCK": 0.664,
+      "WARRIOR": 0.35200000000000004
+    },
+    "deck_23": {
+      "DEATHKNIGHT": 0.415,
+      "DEMONHUNTER": 0.591,
+      "DRUID": 0.644,
+      "HUNTER": 0.667,
+      "MAGE": 0.535,
+      "PALADIN": 0.465,
+      "PRIEST": 0.42,
+      "ROGUE": 0.545,
+      "SHAMAN": 0.604,
+      "WARLOCK": 0.452,
+      "WARRIOR": 0.575
+    },
+    "deck_24": {
+      "DEATHKNIGHT": 0.607,
+      "DEMONHUNTER": 0.5479999999999999,
+      "DRUID": 0.5,
+      "HUNTER": 0.5,
+      "MAGE": 0.696,
+      "PALADIN": 0.636,
+      "PRIEST": 0.564,
+      "ROGUE": 0.595,
+      "SHAMAN": 0.648,
+      "WARLOCK": 0.521,
+      "WARRIOR": 0.46799999999999997
+    },
+    "deck_25": {
+      "DEATHKNIGHT": 0.523,
+      "DEMONHUNTER": 0.5870000000000001,
+      "DRUID": 0.503,
+      "HUNTER": 0.66,
+      "MAGE": 0.633,
+      "PALADIN": 0.6990000000000001,
+      "PRIEST": 0.523,
+      "ROGUE": 0.6459999999999999,
+      "SHAMAN": 0.555,
+      "WARLOCK": 0.66,
+      "WARRIOR": 0.40299999999999997
+    },
+    "deck_26": {
+      "DEATHKNIGHT": 0.617,
+      "DEMONHUNTER": 0.6609999999999999,
+      "DRUID": 0.648,
+      "HUNTER": 0.7240000000000001,
+      "MAGE": 0.6940000000000001,
+      "PALADIN": 0.596,
+      "PRIEST": 0.542,
+      "ROGUE": 0.7190000000000001,
+      "SHAMAN": 0.657,
+      "WARLOCK": 0.5870000000000001,
+      "WARRIOR": 0.61
+    },
+    "deck_27": {
+      "DEATHKNIGHT": 0.69,
+      "DEMONHUNTER": 0.544,
+      "DRUID": 0.551,
+      "HUNTER": 0.542,
+      "MAGE": 0.62,
+      "PALADIN": 0.584,
+      "PRIEST": 0.667,
+      "ROGUE": 0.687,
+      "SHAMAN": 0.563,
+      "WARLOCK": 0.631,
+      "WARRIOR": 0.523
+    },
+    "deck_28": {
+      "DEATHKNIGHT": 0.667,
+      "DEMONHUNTER": 0.451,
+      "DRUID": 0.615,
+      "HUNTER": 0.622,
+      "MAGE": 0.5670000000000001,
+      "PALADIN": 0.5329999999999999,
+      "PRIEST": 0.665,
+      "ROGUE": 0.616,
+      "SHAMAN": 0.531,
+      "WARLOCK": 0.5870000000000001,
+      "WARRIOR": 0.5539999999999999
+    },
+    "deck_29": {
+      "DEATHKNIGHT": 0.687,
+      "DEMONHUNTER": 0.542,
+      "DRUID": 0.537,
+      "HUNTER": 0.565,
+      "MAGE": 0.615,
+      "PALADIN": 0.578,
+      "PRIEST": 0.664,
+      "ROGUE": 0.6609999999999999,
+      "SHAMAN": 0.574,
+      "WARLOCK": 0.636,
+      "WARRIOR": 0.5539999999999999
+    },
+    "deck_30": {
+      "DEATHKNIGHT": 0.45899999999999996,
+      "DEMONHUNTER": 0.611,
+      "DRUID": 0.63,
+      "HUNTER": 0.72,
+      "MAGE": 0.618,
+      "PALADIN": 0.589,
+      "PRIEST": 0.49,
+      "ROGUE": 0.759,
+      "SHAMAN": 0.6609999999999999,
+      "WARLOCK": 0.579,
+      "WARRIOR": 0.602
+    },
+    "deck_31": {
+      "DEATHKNIGHT": 0.536,
+      "DEMONHUNTER": 0.5920000000000001,
+      "DRUID": 0.552,
+      "HUNTER": 0.667,
+      "MAGE": 0.623,
+      "PALADIN": 0.5670000000000001,
+      "PRIEST": 0.507,
+      "ROGUE": 0.564,
+      "SHAMAN": 0.5379999999999999,
+      "WARLOCK": 0.499,
+      "WARRIOR": 0.621
+    },
+    "deck_32": {
+      "DEATHKNIGHT": 0.7140000000000001,
+      "DEMONHUNTER": 0.501,
+      "DRUID": 0.5870000000000001,
+      "HUNTER": 0.551,
+      "MAGE": 0.5710000000000001,
+      "PALADIN": 0.568,
+      "PRIEST": 0.604,
+      "ROGUE": 0.508,
+      "SHAMAN": 0.6409999999999999,
+      "WARLOCK": 0.53,
+      "WARRIOR": 0.5720000000000001
+    },
+    "deck_33": {
+      "DEATHKNIGHT": 0.498,
+      "DEMONHUNTER": 0.326,
+      "DRUID": 0.47100000000000003,
+      "HUNTER": 0.5479999999999999,
+      "MAGE": 0.5,
+      "PALADIN": 0.48,
+      "PRIEST": 0.479,
+      "ROGUE": 0.504,
+      "SHAMAN": 0.507,
+      "WARLOCK": 0.424,
+      "WARRIOR": 0.465
+    },
+    "deck_34": {
+      "DEATHKNIGHT": 0.514,
+      "DEMONHUNTER": 0.528,
+      "DRUID": 0.5479999999999999,
+      "HUNTER": 0.583,
+      "MAGE": 0.569,
+      "PALADIN": 0.442,
+      "PRIEST": 0.48700000000000004,
+      "ROGUE": 0.561,
+      "SHAMAN": 0.526,
+      "WARLOCK": 0.586,
+      "WARRIOR": 0.527
+    },
+    "deck_35": {
+      "DEATHKNIGHT": 0.693,
+      "DEMONHUNTER": 0.484,
+      "DRUID": 0.5820000000000001,
+      "HUNTER": 0.622,
+      "MAGE": 0.5579999999999999,
+      "PALADIN": 0.5479999999999999,
+      "PRIEST": 0.611,
+      "ROGUE": 0.47700000000000004,
+      "SHAMAN": 0.621,
+      "WARLOCK": 0.535,
+      "WARRIOR": 0.585
+    },
+    "deck_36": {
+      "DEATHKNIGHT": 0.6679999999999999,
+      "DEMONHUNTER": 0.47600000000000003,
+      "DRUID": 0.5760000000000001,
+      "HUNTER": 0.581,
+      "MAGE": 0.57,
+      "PALADIN": 0.521,
+      "PRIEST": 0.625,
+      "ROGUE": 0.614,
+      "SHAMAN": 0.478,
+      "WARLOCK": 0.541,
+      "WARRIOR": 0.5379999999999999
+    },
+    "deck_37": {
+      "DEATHKNIGHT": 0.462,
+      "DEMONHUNTER": 0.341,
+      "DRUID": 0.345,
+      "HUNTER": 0.271,
+      "MAGE": 0.426,
+      "PALADIN": 0.29600000000000004,
+      "PRIEST": 0.5539999999999999,
+      "ROGUE": 0.514,
+      "SHAMAN": 0.29100000000000004,
+      "WARLOCK": 0.315,
+      "WARRIOR": 0.401
+    },
+    "deck_38": {
+      "DEATHKNIGHT": 0.616,
+      "DEMONHUNTER": 0.47,
+      "DRUID": 0.551,
+      "HUNTER": 0.521,
+      "MAGE": 0.556,
+      "PALADIN": 0.495,
+      "PRIEST": 0.607,
+      "ROGUE": 0.612,
+      "SHAMAN": 0.42100000000000004,
+      "WARLOCK": 0.527,
+      "WARRIOR": 0.48700000000000004
+    },
+    "deck_39": {
+      "DEATHKNIGHT": 0.414,
+      "DEMONHUNTER": 0.282,
+      "DRUID": 0.306,
+      "HUNTER": 0.306,
+      "MAGE": 0.426,
+      "PALADIN": 0.41,
+      "PRIEST": 0.455,
+      "ROGUE": 0.41100000000000003,
+      "SHAMAN": 0.23199999999999998,
+      "WARLOCK": 0.33,
+      "WARRIOR": 0.27
+    },
+    "deck_40": {
+      "DEATHKNIGHT": 0.583,
+      "DEMONHUNTER": 0.425,
+      "DRUID": 0.43700000000000006,
+      "HUNTER": 0.455,
+      "MAGE": 0.515,
+      "PALADIN": 0.366,
+      "PRIEST": 0.542,
+      "ROGUE": 0.523,
+      "SHAMAN": 0.377,
+      "WARLOCK": 0.33799999999999997,
+      "WARRIOR": 0.419
+    },
+    "deck_41": {
+      "DEATHKNIGHT": 0.504,
+      "DEMONHUNTER": 0.643,
+      "DRUID": 0.627,
+      "HUNTER": 0.68,
+      "MAGE": 0.6459999999999999,
+      "PALADIN": 0.556,
+      "PRIEST": 0.575,
+      "ROGUE": 0.6729999999999999,
+      "SHAMAN": 0.556,
+      "WARLOCK": 0.655,
+      "WARRIOR": 0.562
+    },
+    "deck_42": {
+      "DEATHKNIGHT": 0.586,
+      "DEMONHUNTER": 0.645,
+      "DRUID": 0.654,
+      "HUNTER": 0.6679999999999999,
+      "MAGE": 0.621,
+      "PALADIN": 0.5529999999999999,
+      "PRIEST": 0.591,
+      "ROGUE": 0.664,
+      "SHAMAN": 0.5660000000000001,
+      "WARLOCK": 0.647,
+      "WARRIOR": 0.5429999999999999
+    },
+    "deck_43": {
+      "DEATHKNIGHT": 0.546,
+      "DEMONHUNTER": 0.565,
+      "DRUID": 0.591,
+      "HUNTER": 0.648,
+      "MAGE": 0.682,
+      "PALADIN": 0.534,
+      "PRIEST": 0.556,
+      "ROGUE": 0.6659999999999999,
+      "SHAMAN": 0.595,
+      "WARLOCK": 0.547,
+      "WARRIOR": 0.545
+    },
+    "deck_44": {
+      "DEATHKNIGHT": 0.5329999999999999,
+      "DEMONHUNTER": 0.568,
+      "DRUID": 0.599,
+      "HUNTER": 0.6990000000000001,
+      "MAGE": 0.648,
+      "PALADIN": 0.586,
+      "PRIEST": 0.5870000000000001,
+      "ROGUE": 0.6729999999999999,
+      "SHAMAN": 0.602,
+      "WARLOCK": 0.624,
+      "WARRIOR": 0.5760000000000001
+    },
+    "deck_45": {
+      "DEATHKNIGHT": 0.5660000000000001,
+      "DEMONHUNTER": 0.5710000000000001,
+      "DRUID": 0.591,
+      "HUNTER": 0.59,
+      "MAGE": 0.647,
+      "PALADIN": 0.5870000000000001,
+      "PRIEST": 0.616,
+      "ROGUE": 0.648,
+      "SHAMAN": 0.551,
+      "WARLOCK": 0.5379999999999999,
+      "WARRIOR": 0.5489999999999999
+    },
+    "deck_46": {
+      "DEATHKNIGHT": 0.556,
+      "DEMONHUNTER": 0.586,
+      "DRUID": 0.59,
+      "HUNTER": 0.555,
+      "MAGE": 0.557,
+      "PALADIN": 0.5760000000000001,
+      "PRIEST": 0.531,
+      "ROGUE": 0.643,
+      "SHAMAN": 0.5379999999999999,
+      "WARLOCK": 0.54,
+      "WARRIOR": 0.5539999999999999
+    },
+    "deck_47": {
+      "DEATHKNIGHT": 0.599,
+      "DEMONHUNTER": 0.613,
+      "DRUID": 0.634,
+      "HUNTER": 0.545,
+      "MAGE": 0.596,
+      "PALADIN": 0.61,
+      "PRIEST": 0.52,
+      "ROGUE": 0.682,
+      "SHAMAN": 0.623,
+      "WARLOCK": 0.5579999999999999,
+      "WARRIOR": 0.49
+    },
+    "deck_48": {
+      "DEATHKNIGHT": 0.52,
+      "DEMONHUNTER": 0.574,
+      "DRUID": 0.618,
+      "HUNTER": 0.599,
+      "MAGE": 0.685,
+      "PALADIN": 0.609,
+      "PRIEST": 0.522,
+      "ROGUE": 0.789,
+      "SHAMAN": 0.529,
+      "WARLOCK": 0.627,
+      "WARRIOR": 0.461
+    },
+    "deck_49": {
+      "DEATHKNIGHT": 0.536,
+      "DEMONHUNTER": 0.5760000000000001,
+      "DRUID": 0.535,
+      "HUNTER": 0.535,
+      "MAGE": 0.5529999999999999,
+      "PALADIN": 0.45299999999999996,
+      "PRIEST": 0.669,
+      "ROGUE": 0.604,
+      "SHAMAN": 0.514,
+      "WARLOCK": 0.478,
+      "WARRIOR": 0.573
+    },
+    "deck_50": {
+      "DEATHKNIGHT": 0.512,
+      "DEMONHUNTER": 0.593,
+      "DRUID": 0.5760000000000001,
+      "HUNTER": 0.6629999999999999,
+      "MAGE": 0.657,
+      "PALADIN": 0.5539999999999999,
+      "PRIEST": 0.45899999999999996,
+      "ROGUE": 0.815,
+      "SHAMAN": 0.531,
+      "WARLOCK": 0.564,
+      "WARRIOR": 0.49200000000000005
+    },
+    "deck_51": {
+      "DEATHKNIGHT": 0.539,
+      "DEMONHUNTER": 0.598,
+      "DRUID": 0.612,
+      "HUNTER": 0.768,
+      "MAGE": 0.6940000000000001,
+      "PALADIN": 0.634,
+      "PRIEST": 0.569,
+      "ROGUE": 0.69,
+      "SHAMAN": 0.575,
+      "WARLOCK": 0.705,
+      "WARRIOR": 0.542
+    },
+    "deck_52": {
+      "DEATHKNIGHT": 0.633,
+      "DEMONHUNTER": 0.632,
+      "DRUID": 0.534,
+      "HUNTER": 0.6759999999999999,
+      "MAGE": 0.6809999999999999,
+      "PALADIN": 0.531,
+      "PRIEST": 0.509,
+      "ROGUE": 0.5870000000000001,
+      "SHAMAN": 0.621,
+      "WARLOCK": 0.527,
+      "WARRIOR": 0.603
+    },
+    "deck_53": {
+      "DEATHKNIGHT": 0.5760000000000001,
+      "DEMONHUNTER": 0.57,
+      "DRUID": 0.563,
+      "HUNTER": 0.7020000000000001,
+      "MAGE": 0.6609999999999999,
+      "PALADIN": 0.605,
+      "PRIEST": 0.63,
+      "ROGUE": 0.6809999999999999,
+      "SHAMAN": 0.5379999999999999,
+      "WARLOCK": 0.7340000000000001,
+      "WARRIOR": 0.537
+    },
+    "deck_54": {
+      "DEATHKNIGHT": 0.63,
+      "DEMONHUNTER": 0.684,
+      "DRUID": 0.53,
+      "HUNTER": 0.778,
+      "MAGE": 0.594,
+      "PALADIN": 0.6759999999999999,
+      "PRIEST": 0.429,
+      "ROGUE": 0.7240000000000001,
+      "SHAMAN": 0.682,
+      "WARLOCK": 0.58,
+      "WARRIOR": 0.5770000000000001
+    },
+    "deck_55": {
+      "DEATHKNIGHT": 0.49,
+      "DEMONHUNTER": 0.57,
+      "DRUID": 0.607,
+      "HUNTER": 0.7170000000000001,
+      "MAGE": 0.6990000000000001,
+      "PALADIN": 0.593,
+      "PRIEST": 0.541,
+      "ROGUE": 0.6679999999999999,
+      "SHAMAN": 0.5379999999999999,
+      "WARLOCK": 0.677,
+      "WARRIOR": 0.519
+    }
+  }
 }

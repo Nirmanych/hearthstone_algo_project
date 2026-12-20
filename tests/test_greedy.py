@@ -10,6 +10,7 @@ from src.core.schema import load_instance
 from src.core.validator import assert_valid_solution
 from src.data.generator import generate_instance
 from src.solvers.greedy import solve
+from src.solvers.milp import missing_dust
 
 
 def _make_pdf_sharing_instance() -> dict:
@@ -129,6 +130,9 @@ class GreedySolverTests(unittest.TestCase):
     def test_real_meta_snapshot_across_budgets(self) -> None:
         meta_path = Path("data/processed/meta_snapshot.json")
         base = load_instance(meta_path)
+        min_deck_cost = min(
+            missing_dust(d, base["cards"], base["player"]["owned_cards"]) for d in base["decks"]
+        )
 
         for budget in (0, 3200, 6000, 12000, 20000):
             inst = copy.deepcopy(base)
@@ -139,7 +143,7 @@ class GreedySolverTests(unittest.TestCase):
             assert_valid_solution(inst, sol)
             self.assertEqual(inst, snapshot)
 
-            if budget < 3540:
+            if budget < min_deck_cost:
                 self.assertEqual(sol["selected_decks"], [])
                 self.assertEqual(sol["total_dust"], 0)
             else:
@@ -181,6 +185,33 @@ class GreedySolverTests(unittest.TestCase):
         assert_valid_solution(inst, sol)
         self.assertEqual(sol["selected_decks"], ["deck_B"])
         self.assertEqual(sol["total_dust"], 0)
+
+    def test_conquest_with_matchups_and_unique_classes(self) -> None:
+        from src.solvers.milp import objective_value
+        from tests.test_milp import _make_conquest_instance
+
+        inst = _make_conquest_instance(1.0)
+        sol = solve(inst)
+        assert_valid_solution(inst, sol)
+        self.assertEqual(len(sol["selected_decks"]), 2)
+        self.assertIn("worst_matchup", sol["extra"])
+        self.assertAlmostEqual(
+            sol["extra"]["objective"],
+            objective_value(inst, sol["selected_decks"]),
+            places=9,
+        )
+
+        inst_uniq = _make_pdf_sharing_instance()
+        inst_uniq["player"]["unique_classes"] = True
+        inst_uniq["decks"][0]["card_class"] = "MAGE"
+        inst_uniq["decks"][1]["card_class"] = "MAGE"
+        inst_uniq["decks"][2]["card_class"] = "WARRIOR"
+        sol_uniq = solve(inst_uniq)
+        assert_valid_solution(inst_uniq, sol_uniq)
+        classes = {
+            d["card_class"] for d in inst_uniq["decks"] if d["id"] in sol_uniq["selected_decks"]
+        }
+        self.assertEqual(len(classes), len(sol_uniq["selected_decks"]))
 
 
 if __name__ == "__main__":

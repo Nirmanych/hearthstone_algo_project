@@ -51,10 +51,21 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "dust_budget": "Бюджет пыли",
         "unlimited_decks": "Без лимита колод (K = None)",
         "max_decks": "Максимум колод (K)",
+        "exact_decks": "Точное число колод (K)",
+        "mode_label": "Режим оптимизации",
+        "mode_standard": "Standard (макс. ∑ WR)",
+        "mode_conquest": "Conquest (== K + защита матчапов)",
+        "unique_classes_label": "Только уникальные классы",
+        "unique_classes_help": "Не более одной колоды каждого класса (правило турнира Conquest).",
+        "conquest_lambda_label": "Вес худшего матчапа (λ)",
+        "conquest_lambda_help": "Чем выше λ, тем сильнее алгоритм избегает слабых матчапов лайнапа.",
         "solver_label": "Алгоритм (солвер)",
         "solver_seed": "Seed солвера",
         "kpi_goal_label": "Цель SUKP (∑ WR)",
         "kpi_goal_sub": "Средний WR колод: {avg_wr:.1f}%",
+        "kpi_conquest_goal_label": "Цель Conquest (∑ WR + λ·z)",
+        "kpi_conquest_goal_sub": "∑ WR: {total_wr:.3f} · Худший MU: {worst:.1f}%",
+        "kpi_conquest_goal_sub_no_mu": "∑ WR: {total_wr:.3f} · Средний WR: {avg_wr:.1f}%",
         "kpi_dust_label": "Потрачено пыли",
         "kpi_dust_sub": "Бюджет: {budget:,} · Остаток: {remaining:,}",
         "kpi_saved_label": "Экономия на общих картах",
@@ -69,9 +80,20 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "tab_compare": "Сравнительный анализ",
         "no_decks_selected": (
             "При текущем бюджете и ограничениях ни одна колода не выбрана. "
-            "Увеличьте бюджет пыли в боковой панели (для реального снимка минимум — 3 540 пыли)."
+            "Увеличьте бюджет пыли в боковой панели или ослабьте ограничения."
+        ),
+        "no_decks_conquest": (
+            "Невозможно собрать ровно K колод в рамках текущего бюджета и ограничений. "
+            "Увеличьте бюджет или ослабьте ограничения."
         ),
         "selected_decks_header": "Выбранные колоды ({count})",
+        "matchup_header": "Матрица матчапов выбранного лайнапа",
+        "matchup_worst_caption": (
+            "Худший средний матчап лайнапа: **{opponent}** ({wr:.1f}%) · "
+            "Лучший: **{best_opp}** ({best_wr:.1f}%)"
+        ),
+        "matchup_avg_row": "Среднее лайнапа",
+        "matchup_colorbar": "WR (%)",
         "deckstring_expander": "Deckstring: {name}",
         "crafting_list_header": "Список крафта ({count} поз.)",
         "no_craft_needed": "Все карты для выбранных колод уже есть в коллекции — крафт не требуется.",
@@ -133,6 +155,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "compare_subheader": "Сравнительный анализ всех солверов",
         "compare_caption": "Все доступные солверы запущены на текущих параметрах (лимит времени на солвер: {limit:.1f} с).",
         "cmp_kpi_best_wr": "Лучшая цель (∑ WR)",
+        "cmp_kpi_best_obj": "Лучшая цель Conquest",
         "cmp_kpi_best_wr_sub": "Лидер: {solver} ({dust:,} пыли)",
         "cmp_kpi_fastest": "Самый быстрый солвер",
         "cmp_kpi_fastest_sub": "{solver} · WR: {wr:.3f}",
@@ -144,6 +167,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "cmp_kpi_shadow_zero": "Бюджет не является узким местом",
         "cmp_chart_quality_title": "Качество решения (∑ WR)",
         "cmp_chart_quality_yaxis": "Цель SUKP (∑ WR)",
+        "cmp_chart_quality_conquest_title": "Качество решения (Цель Conquest)",
+        "cmp_chart_quality_conquest_yaxis": "Цель Conquest (∑ WR + λ·z)",
         "cmp_chart_lp_ub_line": "LP Upper Bound: {ub:.3f}",
         "cmp_chart_time_title": "Время работы (мс, лог. шкала)",
         "cmp_chart_time_xaxis": "Время (мс)",
@@ -165,6 +190,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "cmp_col_solver": "Солвер",
         "cmp_col_status": "Статус",
         "cmp_col_wr": "Цель (∑ WR)",
+        "cmp_col_obj": "Цель (Obj)",
+        "cmp_col_worst_mu": "Худший MU (%)",
         "cmp_col_gap": "Отставание (%)",
         "cmp_col_time_ms": "Время (мс)",
         "cmp_col_decks": "Колод",
@@ -199,10 +226,21 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "dust_budget": "Dust budget",
         "unlimited_decks": "No deck limit (K = None)",
         "max_decks": "Max decks (K)",
+        "exact_decks": "Exact deck count (K)",
+        "mode_label": "Optimization Mode",
+        "mode_standard": "Standard (max ∑ WR)",
+        "mode_conquest": "Conquest (== K + matchup robustness)",
+        "unique_classes_label": "Unique classes only",
+        "unique_classes_help": "At most one deck per class (Conquest tournament rule).",
+        "conquest_lambda_label": "Worst-matchup weight (λ)",
+        "conquest_lambda_help": "Higher λ puts more weight on improving the lineup's worst average matchup.",
         "solver_label": "Algorithm (solver)",
         "solver_seed": "Solver seed",
         "kpi_goal_label": "SUKP Objective (∑ WR)",
         "kpi_goal_sub": "Avg deck WR: {avg_wr:.1f}%",
+        "kpi_conquest_goal_label": "Conquest Objective (∑ WR + λ·z)",
+        "kpi_conquest_goal_sub": "∑ WR: {total_wr:.3f} · Worst MU: {worst:.1f}%",
+        "kpi_conquest_goal_sub_no_mu": "∑ WR: {total_wr:.3f} · Avg WR: {avg_wr:.1f}%",
         "kpi_dust_label": "Dust Spent",
         "kpi_dust_sub": "Budget: {budget:,} · Remaining: {remaining:,}",
         "kpi_saved_label": "Shared Card Savings",
@@ -217,9 +255,20 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "tab_compare": "Comparative Analysis",
         "no_decks_selected": (
             "No decks can be selected under the current budget and constraints. "
-            "Increase the dust budget in the sidebar (minimum for the real snapshot is 3,540 dust)."
+            "Increase the dust budget in the sidebar or relax constraints."
+        ),
+        "no_decks_conquest": (
+            "Cannot assemble exactly K decks under the current budget and constraints. "
+            "Increase the budget or relax constraints."
         ),
         "selected_decks_header": "Selected Decks ({count})",
+        "matchup_header": "Selected Lineup Matchup Matrix",
+        "matchup_worst_caption": (
+            "Worst average lineup matchup: **{opponent}** ({wr:.1f}%) · "
+            "Best: **{best_opp}** ({best_wr:.1f}%)"
+        ),
+        "matchup_avg_row": "Lineup Average",
+        "matchup_colorbar": "WR (%)",
         "deckstring_expander": "Deckstring: {name}",
         "crafting_list_header": "Crafting List ({count} items)",
         "no_craft_needed": "All cards for the selected decks are already in your collection — no crafting required.",
@@ -281,6 +330,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "compare_subheader": "Comparative Analysis of All Solvers",
         "compare_caption": "All available solvers evaluated on the current settings (per-solver time limit: {limit:.1f} s).",
         "cmp_kpi_best_wr": "Best Objective (∑ WR)",
+        "cmp_kpi_best_obj": "Best Conquest Objective",
         "cmp_kpi_best_wr_sub": "Leader: {solver} ({dust:,} dust)",
         "cmp_kpi_fastest": "Fastest Solver",
         "cmp_kpi_fastest_sub": "{solver} · WR: {wr:.3f}",
@@ -292,6 +342,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "cmp_kpi_shadow_zero": "Budget is not the binding constraint",
         "cmp_chart_quality_title": "Solution Quality (∑ WR)",
         "cmp_chart_quality_yaxis": "SUKP Objective (∑ WR)",
+        "cmp_chart_quality_conquest_title": "Solution Quality (Conquest Objective)",
+        "cmp_chart_quality_conquest_yaxis": "Conquest Objective (∑ WR + λ·z)",
         "cmp_chart_lp_ub_line": "LP Upper Bound: {ub:.3f}",
         "cmp_chart_time_title": "Runtime (ms, log scale)",
         "cmp_chart_time_xaxis": "Runtime (ms)",
@@ -313,6 +365,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "cmp_col_solver": "Solver",
         "cmp_col_status": "Status",
         "cmp_col_wr": "Objective (∑ WR)",
+        "cmp_col_obj": "Objective",
+        "cmp_col_worst_mu": "Worst MU (%)",
         "cmp_col_gap": "Gap (%)",
         "cmp_col_time_ms": "Time (ms)",
         "cmp_col_decks": "Decks",

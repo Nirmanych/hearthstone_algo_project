@@ -27,22 +27,34 @@ try:
     from app.hs_ui import (  # noqa: E402
         get_hs_styles,
         load_card_visual_index,
+        load_class_hero_skins,
+        load_class_icon_data_uris,
         render_crafting_list_html,
         render_deck_html,
+        render_matchup_matrix_html,
     )
     from app.i18n import t  # noqa: E402
 except ModuleNotFoundError:
     from hs_ui import (  # noqa: E402
         get_hs_styles,
         load_card_visual_index,
+        load_class_hero_skins,
+        load_class_icon_data_uris,
         render_crafting_list_html,
         render_deck_html,
+        render_matchup_matrix_html,
     )
     from i18n import t  # noqa: E402
 from src.core.schema import load_instance  # noqa: E402
 from src.core.validator import validate_solution  # noqa: E402
 from src.data.generator import generate_instance  # noqa: E402
 from src.solvers.greedy import solve as greedy_solve  # noqa: E402
+from src.solvers.milp import (  # noqa: E402
+    archetypes_of,
+    matchup_value,
+    objective_value,
+    worst_matchup,
+)
 
 SolverFn = Callable[..., dict[str, Any]]
 
@@ -112,11 +124,21 @@ def build_effective_instance(
     budget: int,
     max_decks: int | None,
     own_core: bool,
+    mode: str = "standard",
+    conquest_lambda: float = 0.0,
+    unique_classes: bool = False,
 ) -> dict[str, Any]:
     """Return a non-mutated copy of base_instance with sidebar player overrides."""
     inst = copy.deepcopy(base_instance)
     inst["player"]["budget"] = int(budget)
-    inst["player"]["max_decks"] = max_decks
+    if mode == "conquest":
+        inst["player"]["max_decks"] = 3 if max_decks is None else int(max_decks)
+        inst["player"]["conquest_lambda"] = float(conquest_lambda)
+    else:
+        inst["player"]["max_decks"] = max_decks
+        inst["player"]["conquest_lambda"] = 0.0
+    inst["player"]["mode"] = mode
+    inst["player"]["unique_classes"] = bool(unique_classes)
     if not own_core:
         cards = inst["cards"]
         inst["player"]["owned_cards"] = {
@@ -127,6 +149,49 @@ def build_effective_instance(
     return inst
 
 
+def build_matchup_matrix(
+    instance: dict[str, Any],
+    selected_ids: list[str],
+    *,
+    avg_label: str = "Lineup Average",
+) -> tuple[pd.DataFrame, str | None, float | None, str | None, float | None]:
+    """Build percentage matchup DataFrame for selected_ids plus lineup average row."""
+    archetypes = archetypes_of(instance.get("matchups"))
+    if not archetypes or not selected_ids:
+        return pd.DataFrame(), None, None, None, None
+
+    decks_by_id = {str(d["id"]): d for d in instance["decks"]}
+    row_labels: list[str] = []
+    name_counts: Counter[str] = Counter(decks_by_id[did]["name"] for did in selected_ids if did in decks_by_id)
+    rows: list[list[float]] = []
+
+    for did in selected_ids:
+        deck = decks_by_id.get(did)
+        if deck is None:
+            continue
+        label = deck["name"] if name_counts[deck["name"]] == 1 else f"{deck['name']} ({did})"
+        row_labels.append(label)
+        rows.append([round(matchup_value(instance, deck, arch) * 100.0, 2) for arch in archetypes])
+
+    if not rows:
+        return pd.DataFrame(), None, None, None, None
+
+    avg_row = [round(sum(r[col] for r in rows) / len(rows), 2) for col in range(len(archetypes))]
+    rows.append(avg_row)
+    row_labels.append(avg_label)
+
+    df = pd.DataFrame(rows, index=row_labels, columns=list(archetypes))
+    worst_idx = min(range(len(archetypes)), key=lambda idx: avg_row[idx])
+    best_idx = max(range(len(archetypes)), key=lambda idx: avg_row[idx])
+    return (
+        df,
+        archetypes[worst_idx],
+        avg_row[worst_idx],
+        archetypes[best_idx],
+        avg_row[best_idx],
+    )
+
+
 def compute_budget_curve(
     base_instance: dict[str, Any],
     solver_fn: SolverFn,
@@ -135,7 +200,7 @@ def compute_budget_curve(
     seed: int,
     steps: int = 20,
 ) -> pd.DataFrame:
-    """Evaluate solver across a range of budgets to plot Budget -> Winrate."""
+    """Evaluate solver across a range of budgets to plot Budget -> Winrate/Objective."""
     max_budget = max(24000, int(current_budget * 1.4))
     step_size = max(200, (max_budget // steps // 200) * 200 or 200)
     budgets = sorted({*range(0, max_budget + 1, step_size), current_budget})
@@ -144,14 +209,17 @@ def compute_budget_curve(
     for b in budgets:
         inst = copy.deepcopy(base_instance)
         inst["player"]["budget"] = b
-        sol = solver_fn(inst, seed=seed)
+        sol = solver_fn(inst, seed=seed, time_limit=1.5)
+        selected = sol["selected_decks"]
+        obj = float(objective_value(inst, selected)) if selected else 0.0
         rows.append(
             {
                 "budget": b,
                 "total_winrate": float(sol["total_winrate"]),
+                "objective": obj,
                 "total_dust": int(sol["total_dust"]),
-                "num_decks": len(sol["selected_decks"]),
-                "selected_decks": tuple(sol["selected_decks"]),
+                "num_decks": len(selected),
+                "selected_decks": tuple(selected),
                 "status": sol["status"],
             }
         )
@@ -168,6 +236,7 @@ def _load_base_instance(dataset_key: tuple[Any, ...]) -> dict[str, Any]:
         num_cards=int(syn_cards),
         profile=str(syn_profile),
         seed=int(syn_seed),
+        with_matchups=True,
     )
 
 
@@ -179,6 +248,9 @@ def _solve_cached(
     own_core: bool,
     solver_name: str,
     solver_seed: int,
+    mode: str = "standard",
+    conquest_lambda: float = 0.0,
+    unique_classes: bool = False,
 ) -> tuple[dict[str, Any], dict[str, Any], list[str]]:
     base_instance = _load_base_instance(dataset_key)
     effective_instance = build_effective_instance(
@@ -186,6 +258,9 @@ def _solve_cached(
         budget=budget,
         max_decks=max_decks,
         own_core=own_core,
+        mode=mode,
+        conquest_lambda=conquest_lambda,
+        unique_classes=unique_classes,
     )
     solver_fn = discover_solvers()[solver_name]
     solution = solver_fn(effective_instance, seed=solver_seed)
@@ -202,6 +277,9 @@ def _budget_curve_cached(
     solver_name: str,
     solver_seed: int,
     steps: int = 20,
+    mode: str = "standard",
+    conquest_lambda: float = 0.0,
+    unique_classes: bool = False,
 ) -> pd.DataFrame:
     base_instance = _load_base_instance(dataset_key)
     effective_instance = build_effective_instance(
@@ -209,6 +287,9 @@ def _budget_curve_cached(
         budget=current_budget,
         max_decks=max_decks,
         own_core=own_core,
+        mode=mode,
+        conquest_lambda=conquest_lambda,
+        unique_classes=unique_classes,
     )
     solver_fn = discover_solvers()[solver_name]
     return compute_budget_curve(
@@ -247,6 +328,9 @@ def _compare_solvers_cached(
     own_core: bool,
     solver_seed: int,
     time_limit: float = COMPARE_TIME_LIMIT_SEC,
+    mode: str = "standard",
+    conquest_lambda: float = 0.0,
+    unique_classes: bool = False,
 ) -> list[dict[str, Any]]:
     """Run all discovered solvers on the same effective instance and collect benchmark metrics."""
     base_instance = _load_base_instance(dataset_key)
@@ -255,6 +339,9 @@ def _compare_solvers_cached(
         budget=budget,
         max_decks=max_decks,
         own_core=own_core,
+        mode=mode,
+        conquest_lambda=conquest_lambda,
+        unique_classes=unique_classes,
     )
     rows: list[dict[str, Any]] = []
     for name, fn in discover_solvers().items():
@@ -263,6 +350,8 @@ def _compare_solvers_cached(
         total_dust = int(sol["total_dust"])
         total_wr = float(sol["total_winrate"])
         selected = list(sol["selected_decks"])
+        obj_val = float(objective_value(effective_instance, selected)) if selected else 0.0
+        w_mu = worst_matchup(effective_instance, selected) if (mode == "conquest" and selected) else None
         standalone_dust, saved_dust, saved_pct = _compute_savings(
             effective_instance, selected, total_dust
         )
@@ -274,6 +363,8 @@ def _compare_solvers_cached(
                 "status": str(sol["status"]),
                 "is_valid": len(errors) == 0,
                 "total_winrate": total_wr,
+                "objective": obj_val,
+                "worst_matchup": w_mu,
                 "runtime_ms": float(sol["runtime_sec"]) * 1000.0,
                 "num_decks": len(selected),
                 "total_dust": total_dust,
@@ -367,15 +458,29 @@ def _render_kpi_row(
     *,
     lang: str = "ru",
 ) -> None:
-    selected_count = len(solution["selected_decks"])
+    selected_ids = solution["selected_decks"]
+    selected_count = len(selected_ids)
     budget = int(instance["player"]["budget"])
     total_dust = int(solution["total_dust"])
     remaining = budget - total_dust
     total_wr = float(solution["total_winrate"])
     avg_wr = (total_wr / selected_count * 100.0) if selected_count else 0.0
+    is_conquest = instance["player"]["mode"] == "conquest"
+    if is_conquest:
+        goal_label = t(lang, "kpi_conquest_goal_label")
+        goal_val = float(objective_value(instance, selected_ids)) if selected_ids else 0.0
+        w_mu = worst_matchup(instance, selected_ids) if selected_ids else None
+        if w_mu is not None:
+            goal_sub = t(lang, "kpi_conquest_goal_sub", total_wr=total_wr, worst=w_mu * 100.0)
+        else:
+            goal_sub = t(lang, "kpi_conquest_goal_sub_no_mu", total_wr=total_wr, avg_wr=avg_wr)
+    else:
+        goal_label = t(lang, "kpi_goal_label")
+        goal_val = total_wr
+        goal_sub = t(lang, "kpi_goal_sub", avg_wr=avg_wr)
 
     _, saved_dust, saved_pct = _compute_savings(
-        instance, solution["selected_decks"], total_dust
+        instance, selected_ids, total_dust
     )
 
     max_decks = instance["player"]["max_decks"]
@@ -394,9 +499,9 @@ def _render_kpi_row(
         st.markdown(
             f"""
             <div class="kpi-card">
-              <div class="kpi-label">{t(lang, "kpi_goal_label")}</div>
-              <div class="kpi-value">{total_wr:.3f}</div>
-              <div class="kpi-sub">{t(lang, "kpi_goal_sub", avg_wr=avg_wr)}</div>
+              <div class="kpi-label">{goal_label}</div>
+              <div class="kpi-value">{goal_val:.3f}</div>
+              <div class="kpi-sub">{goal_sub}</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -451,13 +556,18 @@ def _render_portfolio_tab(
     selected_ids: list[str] = solution["selected_decks"]
 
     if not selected_ids:
-        st.info(t(lang, "no_decks_selected"))
+        msg_key = "no_decks_conquest" if instance["player"]["mode"] == "conquest" else "no_decks_selected"
+        st.info(t(lang, msg_key))
         return
 
     card_usage_in_portfolio = Counter(
         cid for did in selected_ids for cid in decks_by_id[did]["cards"]
     )
-    visual_index = {} if instance.get("meta", {}).get("is_synthetic") else load_card_visual_index()
+    is_synthetic = bool(instance.get("meta", {}).get("is_synthetic"))
+    visual_index = {} if is_synthetic else load_card_visual_index()
+    skins_by_class = {} if is_synthetic else load_class_hero_skins()
+    icon_uris = load_class_icon_data_uris()
+    class_occurrence: Counter[str] = Counter()
 
     st.subheader(t(lang, "selected_decks_header", count=len(selected_ids)))
     num_cols = 3
@@ -469,6 +579,11 @@ def _render_portfolio_tab(
             auto_cost = deck_autonomous_cost(deck, cards_meta, owned)
             shared_cnt = sum(1 for cid in deck["cards"] if card_usage_in_portfolio[cid] >= 2)
             preview_side = "left" if col_idx == 2 else "right"
+            card_cls = str(deck.get("card_class", "")).upper()
+            class_skins = skins_by_class.get(card_cls) or []
+            skin_idx = class_occurrence[card_cls]
+            class_occurrence[card_cls] += 1
+            hero_bg_url = class_skins[skin_idx % len(class_skins)] if class_skins else None
             with deck_cols[col_idx]:
                 st.html(
                     render_deck_html(
@@ -480,6 +595,7 @@ def _render_portfolio_tab(
                         auto_cost=auto_cost,
                         shared_cnt=shared_cnt,
                         preview_side=preview_side,
+                        hero_bg_url=hero_bg_url,
                         lang=lang,
                     )
                 )
@@ -489,6 +605,34 @@ def _render_portfolio_tab(
             with exp_cols[col_idx]:
                 with st.expander(t(lang, "deckstring_expander", name=deck["name"])):
                     st.code(deck["deckstring"], language="text")
+
+    if instance.get("matchups"):
+        mu_df, worst_opp, worst_val, best_opp, best_val = build_matchup_matrix(
+            instance, selected_ids, avg_label=t(lang, "matchup_avg_row")
+        )
+        if not mu_df.empty:
+            st.write("")
+            st.subheader(t(lang, "matchup_header"))
+            if worst_opp is not None and best_opp is not None and worst_val is not None and best_val is not None:
+                st.caption(
+                    t(
+                        lang,
+                        "matchup_worst_caption",
+                        opponent=worst_opp,
+                        wr=worst_val,
+                        best_opp=best_opp,
+                        best_wr=best_val,
+                    )
+                )
+            st.html(
+                render_matchup_matrix_html(
+                    mu_df,
+                    icon_uris=icon_uris,
+                    worst_opp=worst_opp,
+                    best_opp=best_opp,
+                    lang=lang,
+                )
+            )
 
     st.write("")
     crafted_cards: dict[str, int] = solution["crafted_cards"]
@@ -577,11 +721,16 @@ def _render_budget_curve_tab(
             seed=seed,
         )
 
+    y_col = (
+        "objective"
+        if instance["player"]["mode"] == "conquest" and "objective" in curve_df.columns
+        else "total_winrate"
+    )
     fig = go.Figure()
     fig.add_trace(
         go.Scatter(
             x=curve_df["budget"],
-            y=curve_df["total_winrate"],
+            y=curve_df[y_col],
             mode="lines+markers",
             name=t(lang, "curve_trace_name"),
             line={"color": "#D99B26", "width": 3},
@@ -719,6 +868,12 @@ def _format_solver_details(row: dict[str, Any]) -> str:
         parts.append(f"nodes={int(extra['nodes_visited']):,}")
     if "nodes_pruned" in extra:
         parts.append(f"pruned={int(extra['nodes_pruned']):,}")
+    if "iterations" in extra:
+        parts.append(f"iters={int(extra['iterations']):,}")
+    if "improvements" in extra:
+        parts.append(f"impr={int(extra['improvements']):,}")
+    if "worst_matchup" in extra and extra["worst_matchup"] is not None:
+        parts.append(f"worst_mu={float(extra['worst_matchup']) * 100.0:.1f}%")
     if "shadow_price_dust" in extra and extra["shadow_price_dust"] is not None:
         parts.append(f"shadow={float(extra['shadow_price_dust']) * 1000.0:.4f}/1k")
     if "mip_gap" in extra and extra["mip_gap"] is not None:
@@ -749,8 +904,14 @@ def _render_compare_tab(
     if not compare_rows:
         return
 
-    best_wr = max(r["total_winrate"] for r in compare_rows)
-    best_row = max(compare_rows, key=lambda r: (r["total_winrate"], -r["runtime_ms"]))
+    is_conquest = instance["player"]["mode"] == "conquest"
+    metric_key = "objective" if is_conquest else "total_winrate"
+    kpi_best_label = t(lang, "cmp_kpi_best_obj" if is_conquest else "cmp_kpi_best_wr")
+    chart_q_title = t(lang, "cmp_chart_quality_conquest_title" if is_conquest else "cmp_chart_quality_title")
+    chart_q_yaxis = t(lang, "cmp_chart_quality_conquest_yaxis" if is_conquest else "cmp_chart_quality_yaxis")
+
+    best_wr = max(r.get(metric_key, r["total_winrate"]) for r in compare_rows)
+    best_row = max(compare_rows, key=lambda r: (r.get(metric_key, r["total_winrate"]), -r["runtime_ms"]))
     fastest_row = min(compare_rows, key=lambda r: r["runtime_ms"])
     lp_row = next((r for r in compare_rows if r["solver"] == "lp"), None)
     lp_ub = lp_row.get("upper_bound") if lp_row else None
@@ -761,7 +922,7 @@ def _render_compare_tab(
         st.markdown(
             f"""
             <div class="kpi-card">
-              <div class="kpi-label">{t(lang, "cmp_kpi_best_wr")}</div>
+              <div class="kpi-label">{kpi_best_label}</div>
               <div class="kpi-value">{best_wr:.3f}</div>
               <div class="kpi-sub">{t(lang, "cmp_kpi_best_wr_sub", solver=SHORT_SOLVER_LABELS.get(best_row["solver"], best_row["label"]), dust=best_row["total_dust"])}</div>
             </div>
@@ -821,10 +982,10 @@ def _render_compare_tab(
         )
 
     st.write("")
-    ordered = sorted(compare_rows, key=lambda r: (-r["total_winrate"], r["runtime_ms"]))
+    ordered = sorted(compare_rows, key=lambda r: (-r.get(metric_key, r["total_winrate"]), r["runtime_ms"]))
     short_labels = [SHORT_SOLVER_LABELS.get(r["solver"], r["label"]) for r in ordered]
     full_labels = [r["label"] for r in ordered]
-    wrs = [r["total_winrate"] for r in ordered]
+    wrs = [r.get(metric_key, r["total_winrate"]) for r in ordered]
     times = [max(r["runtime_ms"], 0.05) for r in ordered]
     bar_colors = [
         "#D99B26" if r["solver"] == current_solver else ("#10B981" if r["status"] == "optimal" else "#38BDF8")
@@ -863,13 +1024,13 @@ def _render_compare_tab(
             )
         y_top = max([*wrs, float(lp_ub) if lp_ub is not None else 0.0, 0.1]) * 1.24
         fig_wr.update_layout(
-            title=t(lang, "cmp_chart_quality_title"),
+            title=chart_q_title,
             template="plotly_dark",
             paper_bgcolor="#0E1318",
             plot_bgcolor="#151C24",
             margin={"l": 16, "r": 16, "t": 48, "b": 24},
             xaxis={"tickangle": 0, "automargin": True},
-            yaxis_title=t(lang, "cmp_chart_quality_yaxis"),
+            yaxis_title=chart_q_yaxis,
             yaxis_range=[0, y_top],
             height=340,
             showlegend=False,
@@ -921,7 +1082,7 @@ def _render_compare_tab(
     # Sort by runtime ascending so staggered top/bottom positions separate adjacent points cleanly.
     scatter_rows = sorted(compare_rows, key=lambda r: r["runtime_ms"])
     s_times = [max(r["runtime_ms"], 0.05) for r in scatter_rows]
-    s_wrs = [r["total_winrate"] for r in scatter_rows]
+    s_wrs = [r.get(metric_key, r["total_winrate"]) for r in scatter_rows]
     s_colors = [
         "#D99B26" if r["solver"] == current_solver else ("#10B981" if r["status"] == "optimal" else "#38BDF8")
         for r in scatter_rows
@@ -929,7 +1090,7 @@ def _render_compare_tab(
     s_short = [SHORT_SOLVER_LABELS.get(r["solver"], r["label"]) for r in scatter_rows]
     s_full = [r["label"] for r in scatter_rows]
     s_gaps = [
-        ((best_wr - r["total_winrate"]) / best_wr * 100.0) if best_wr > 0 else 0.0
+        ((best_wr - r.get(metric_key, r["total_winrate"])) / best_wr * 100.0) if best_wr > 0 else 0.0
         for r in scatter_rows
     ]
 
@@ -939,7 +1100,7 @@ def _render_compare_tab(
     s_positions: list[str] = []
     top_band_toggle = False
     for r in scatter_rows:
-        if r["total_winrate"] >= max_wr - 0.05:
+        if r.get(metric_key, r["total_winrate"]) >= max_wr - 0.05:
             s_positions.append("bottom center" if not top_band_toggle else "top center")
             top_band_toggle = not top_band_toggle
         else:
@@ -990,6 +1151,8 @@ def _render_compare_tab(
     col_solver = t(lang, "cmp_col_solver")
     col_status = t(lang, "cmp_col_status")
     col_wr = t(lang, "cmp_col_wr")
+    col_obj = t(lang, "cmp_col_obj")
+    col_worst_mu = t(lang, "cmp_col_worst_mu")
     col_gap = t(lang, "cmp_col_gap")
     col_time = t(lang, "cmp_col_time_ms")
     col_decks = t(lang, "cmp_col_decks")
@@ -1000,13 +1163,20 @@ def _render_compare_tab(
 
     table_rows = []
     for r in ordered:
-        gap_pct = ((best_wr - r["total_winrate"]) / best_wr * 100.0) if best_wr > 0 else 0.0
+        metric_val = float(r.get(metric_key, r["total_winrate"]))
+        gap_pct = ((best_wr - metric_val) / best_wr * 100.0) if best_wr > 0 else 0.0
         status_badge = r["status"].upper() if r["is_valid"] else "INVALID"
-        table_rows.append(
+        row_dict: dict[str, Any] = {
+            col_solver: SHORT_SOLVER_LABELS.get(r["solver"], r["label"]),
+            col_status: status_badge,
+            col_wr: float(r["total_winrate"]),
+        }
+        if is_conquest:
+            row_dict[col_obj] = float(r.get("objective", r["total_winrate"]))
+            w_mu = r.get("worst_matchup")
+            row_dict[col_worst_mu] = (float(w_mu) * 100.0) if w_mu is not None else None
+        row_dict.update(
             {
-                col_solver: SHORT_SOLVER_LABELS.get(r["solver"], r["label"]),
-                col_status: status_badge,
-                col_wr: float(r["total_winrate"]),
                 col_gap: max(0.0, float(gap_pct)),
                 col_time: float(r["runtime_ms"]),
                 col_decks: int(r["num_decks"]),
@@ -1016,20 +1186,25 @@ def _render_compare_tab(
                 col_details: _format_solver_details(r),
             }
         )
+        table_rows.append(row_dict)
     st.markdown(f"**{t(lang, 'cmp_table_title')}**")
+    col_cfg: dict[str, Any] = {
+        col_wr: st.column_config.NumberColumn(format="%.3f"),
+        col_gap: st.column_config.NumberColumn(format="%.2f%%"),
+        col_time: st.column_config.NumberColumn(format="%.2f"),
+        col_decks: st.column_config.NumberColumn(format="%d"),
+        col_dust: st.column_config.NumberColumn(format="%d"),
+        col_saved: st.column_config.NumberColumn(format="%d"),
+        col_saved_pct: st.column_config.NumberColumn(format="%.1f%%"),
+    }
+    if is_conquest:
+        col_cfg[col_obj] = st.column_config.NumberColumn(format="%.3f")
+        col_cfg[col_worst_mu] = st.column_config.NumberColumn(format="%.1f%%")
     st.dataframe(
         pd.DataFrame(table_rows),
         width="stretch",
         hide_index=True,
-        column_config={
-            col_wr: st.column_config.NumberColumn(format="%.3f"),
-            col_gap: st.column_config.NumberColumn(format="%.2f%%"),
-            col_time: st.column_config.NumberColumn(format="%.2f"),
-            col_decks: st.column_config.NumberColumn(format="%d"),
-            col_dust: st.column_config.NumberColumn(format="%d"),
-            col_saved: st.column_config.NumberColumn(format="%d"),
-            col_saved_pct: st.column_config.NumberColumn(format="%.1f%%"),
-        },
+        column_config=col_cfg,
     )
 
 
@@ -1113,13 +1288,46 @@ def main() -> None:
             own_core = True
 
         st.divider()
+        st.session_state.setdefault("opt_mode_choice", "standard")
+        std_mode_label = t(lang, "mode_standard")
+        conq_mode_label = t(lang, "mode_conquest")
+        selected_mode_label = st.radio(
+            t(lang, "mode_label"),
+            options=(std_mode_label, conq_mode_label),
+            index=0 if st.session_state["opt_mode_choice"] == "standard" else 1,
+        )
+        mode = "standard" if selected_mode_label == std_mode_label else "conquest"
+        st.session_state["opt_mode_choice"] = mode
+
+        unique_classes = st.checkbox(
+            t(lang, "unique_classes_label"),
+            value=False,
+            help=t(lang, "unique_classes_help"),
+            key="opt_unique_classes",
+        )
+
         budget = st.slider(
             t(lang, "dust_budget"), min_value=0, max_value=30000, value=12000, step=200, key="opt_budget"
         )
-        unlimited_decks = st.checkbox(t(lang, "unlimited_decks"), value=False, key="opt_unlimited_decks")
-        max_decks = None if unlimited_decks else st.slider(
-            t(lang, "max_decks"), min_value=1, max_value=10, value=3, step=1, key="opt_max_decks"
-        )
+        if mode == "conquest":
+            max_decks: int | None = st.slider(
+                t(lang, "exact_decks"), min_value=1, max_value=10, value=3, step=1, key="opt_max_decks"
+            )
+            conquest_lambda = st.slider(
+                t(lang, "conquest_lambda_label"),
+                min_value=0.0,
+                max_value=5.0,
+                value=1.0,
+                step=0.25,
+                help=t(lang, "conquest_lambda_help"),
+                key="opt_conquest_lambda",
+            )
+        else:
+            unlimited_decks = st.checkbox(t(lang, "unlimited_decks"), value=False, key="opt_unlimited_decks")
+            max_decks = None if unlimited_decks else st.slider(
+                t(lang, "max_decks"), min_value=1, max_value=10, value=3, step=1, key="opt_max_decks"
+            )
+            conquest_lambda = 0.0
 
         st.divider()
         solver_name = st.selectbox(
@@ -1139,6 +1347,9 @@ def main() -> None:
         own_core,
         solver_name,
         solver_seed,
+        mode=mode,
+        conquest_lambda=conquest_lambda,
+        unique_classes=unique_classes,
     )
     solver_fn = solvers[solver_name]
     curve_df = _budget_curve_cached(
@@ -1148,6 +1359,9 @@ def main() -> None:
         own_core,
         solver_name,
         solver_seed,
+        mode=mode,
+        conquest_lambda=conquest_lambda,
+        unique_classes=unique_classes,
     )
     compare_rows = _compare_solvers_cached(
         dataset_key,
@@ -1155,6 +1369,9 @@ def main() -> None:
         max_decks,
         own_core,
         solver_seed,
+        mode=mode,
+        conquest_lambda=conquest_lambda,
+        unique_classes=unique_classes,
     )
 
     st.title(t(lang, "app_title"))

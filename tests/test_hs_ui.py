@@ -268,6 +268,136 @@ class TestHearthstoneUI(unittest.TestCase):
     def test_i18n_keys_match_between_ru_and_en(self) -> None:
         self.assertEqual(set(TRANSLATIONS["ru"].keys()), set(TRANSLATIONS["en"].keys()))
 
+    def test_build_effective_instance_conquest_and_unique_classes(self) -> None:
+        import copy
+        from app.app import build_effective_instance
+
+        with META_SNAPSHOT_PATH.open("r", encoding="utf-8") as fh:
+            base = json.load(fh)
+        snapshot = copy.deepcopy(base)
+
+        eff = build_effective_instance(
+            base,
+            budget=12000,
+            max_decks=3,
+            own_core=True,
+            mode="conquest",
+            conquest_lambda=1.5,
+            unique_classes=True,
+        )
+        self.assertEqual(base, snapshot)
+        self.assertEqual(eff["player"]["mode"], "conquest")
+        self.assertEqual(eff["player"]["conquest_lambda"], 1.5)
+        self.assertTrue(eff["player"]["unique_classes"])
+
+    def test_build_matchup_matrix_real_snapshot(self) -> None:
+        from app.app import build_matchup_matrix
+
+        with META_SNAPSHOT_PATH.open("r", encoding="utf-8") as fh:
+            snapshot = json.load(fh)
+
+        selected = [d["id"] for d in snapshot["decks"][:3]]
+        df, worst_opp, worst_val, best_opp, best_val = build_matchup_matrix(
+            snapshot, selected, avg_label="Lineup Average"
+        )
+        self.assertEqual(df.shape, (4, 11))
+        self.assertEqual(df.index[-1], "Lineup Average")
+        self.assertIsNotNone(worst_opp)
+        self.assertIsNotNone(best_opp)
+        assert worst_val is not None and best_val is not None
+        self.assertLessEqual(worst_val, best_val)
+
+    def test_format_solver_details_sa_and_conquest(self) -> None:
+        from app.app import _format_solver_details
+
+        row = {
+            "upper_bound": None,
+            "extra": {
+                "iterations": 5000,
+                "improvements": 12,
+                "worst_matchup": 0.542,
+            },
+        }
+        details = _format_solver_details(row)
+        self.assertIn("iters=5,000", details)
+        self.assertIn("impr=12", details)
+        self.assertIn("worst_mu=54.2%", details)
+
+    def test_load_class_icon_data_uris_covers_all_11_classes(self) -> None:
+        from app.hs_ui import CLASS_HERO_IDS, load_class_icon_data_uris
+
+        icons = load_class_icon_data_uris()
+        for cls in CLASS_HERO_IDS:
+            self.assertIn(cls, icons)
+            self.assertTrue(icons[cls].startswith("data:image/webp;base64,"))
+
+    def test_load_class_hero_skins_returns_multiple_skins_and_prefers_local(self) -> None:
+        import tempfile
+        from app.hs_ui import CLASS_HERO_IDS, load_class_hero_skins
+
+        skins = load_class_hero_skins()
+        for cls in CLASS_HERO_IDS:
+            self.assertGreaterEqual(len(skins[cls]), 10)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            skins_dir = Path(tmp)
+            dh_dir = skins_dir / "demonhunter"
+            dh_dir.mkdir(parents=True)
+            (dh_dir / "custom_1.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+            local_skins = load_class_hero_skins(skins_dir=skins_dir)
+            self.assertTrue(local_skins["DEMONHUNTER"][0].startswith("data:image/png;base64,"))
+            self.assertGreater(len(local_skins["DEMONHUNTER"]), 10)
+
+    def test_render_matchup_matrix_html_with_icons_and_fallback(self) -> None:
+        import pandas as pd
+        from app.app import build_matchup_matrix
+        from app.hs_ui import load_class_icon_data_uris, render_matchup_matrix_html
+
+        with META_SNAPSHOT_PATH.open("r", encoding="utf-8") as fh:
+            snapshot = json.load(fh)
+        selected = [d["id"] for d in snapshot["decks"][:3]]
+        mu_df, worst_opp, _w, best_opp, _b = build_matchup_matrix(
+            snapshot, selected, avg_label="Среднее лайнапа"
+        )
+        html_out = render_matchup_matrix_html(
+            mu_df,
+            icon_uris=load_class_icon_data_uris(),
+            worst_opp=worst_opp,
+            best_opp=best_opp,
+            lang="ru",
+        )
+        self.assertEqual(html_out.count('class="hs-mu-class-icon"'), 11)
+        self.assertIn("hs-mu-worst", html_out)
+        self.assertIn("hs-mu-best", html_out)
+        self.assertIn("Среднее лайнапа", html_out)
+
+        syn_df = pd.DataFrame([[50.0, 60.0]], index=["Deck A"], columns=["Archetype_1", "Archetype_2"])
+        syn_html = render_matchup_matrix_html(syn_df, icon_uris={}, lang="en")
+        self.assertIn("hs-mu-text-label", syn_html)
+        self.assertIn("Archetype_1", syn_html)
+
+    def test_render_deck_html_custom_hero_bg_url(self) -> None:
+        deck = {
+            "id": "dh_1",
+            "name": "Void DH",
+            "card_class": "DEMONHUNTER",
+            "winrate": 0.55,
+            "deckstring": "AAEC...",
+            "cards": {},
+        }
+        custom_url = "https://art.hearthstonejson.com/v1/512x/HERO_10a.jpg"
+        html_out = render_deck_html(
+            deck,
+            {},
+            {},
+            Counter(),
+            {},
+            auto_cost=0,
+            shared_cnt=0,
+            hero_bg_url=custom_url,
+        )
+        self.assertIn(custom_url, html_out)
+
 
 if __name__ == "__main__":
     unittest.main()

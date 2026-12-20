@@ -217,6 +217,40 @@ class ParserPipelineTests(unittest.TestCase):
         self.assertEqual(instance["decks"][0]["cards"], {"69566": 1})
         self.assertNotIn("999999", instance["cards"])
 
+    def test_per_deck_matchups_parsing_and_normalization(self) -> None:
+        mage_ds = encode_deckstring(
+            DecodedDeck(format=DeckFormat.STANDARD, heroes=[637], cards={69566: 1, 102418: 2})
+        )
+        decks_json = self.tmp_path / "matchups.json"
+        decks_json.write_text(
+            json.dumps(
+                [
+                    {
+                        "id": "deck_01",
+                        "name": "Rainbow Mage",
+                        "winrate": 54.2,
+                        "deckstring": mage_ds,
+                        "matchups": {
+                            "MAGE": 50.0,
+                            "WARRIOR": 56.6,
+                            "PRIEST": "44.5%",
+                        },
+                    }
+                ]
+            ),
+            encoding="utf-8",
+        )
+        instance = build_instance(load_raw_decks(decks_json), self.catalog, mode="standard")
+        assert_valid_instance(instance)
+        self.assertIsNotNone(instance["matchups"])
+        self.assertAlmostEqual(instance["matchups"]["deck_01"]["MAGE"], 0.50)
+        self.assertAlmostEqual(instance["matchups"]["deck_01"]["WARRIOR"], 0.566)
+        self.assertAlmostEqual(instance["matchups"]["deck_01"]["PRIEST"], 0.445)
+
+        instance["player"]["mode"] = "conquest"
+        instance["player"]["conquest_lambda"] = 1.0
+        assert_valid_instance(instance)
+
     def test_cli_end_to_end_and_validator(self) -> None:
         mage_ds = encode_deckstring(
             DecodedDeck(format=DeckFormat.STANDARD, heroes=[637], cards={69566: 1, 102418: 2})

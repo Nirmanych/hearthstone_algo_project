@@ -13,7 +13,7 @@ from src.core.validator import assert_valid_solution, minimal_crafted_cards
 from src.data.generator import generate_instance
 from src.solvers.brute_force import solve as brute_force_solve
 from src.solvers.greedy import solve as greedy_solve
-from src.solvers.milp import build_model, objective_value, solve, solve_milp
+from src.solvers.milp import build_model, missing_dust, objective_value, solve, solve_milp
 from tests.test_greedy import _make_pdf_sharing_instance
 
 META_PATH = Path(__file__).resolve().parents[1] / "data" / "processed" / "meta_snapshot.json"
@@ -237,7 +237,10 @@ class MilpSolverTests(unittest.TestCase):
 
     def test_real_meta_snapshot_matches_brute_force(self) -> None:
         base = load_instance(META_PATH)
-        for budget in (0, 3200, 3540, 5000, 10000, 15000, 20000):
+        min_deck_cost = min(
+            missing_dust(d, base["cards"], base["player"]["owned_cards"]) for d in base["decks"]
+        )
+        for budget in (0, 3200, 5000, 10000, 15000, 20000):
             with self.subTest(budget=budget):
                 inst = copy.deepcopy(base)
                 inst["player"]["budget"] = budget
@@ -250,7 +253,7 @@ class MilpSolverTests(unittest.TestCase):
                 self.assertAlmostEqual(
                     sol["total_winrate"], brute_force_solve(inst)["total_winrate"], places=9
                 )
-                if budget < 3540:
+                if budget < min_deck_cost:
                     self.assertEqual(sol["selected_decks"], [])
                 else:
                     self.assertGreaterEqual(len(sol["selected_decks"]), 1)
@@ -344,6 +347,26 @@ class MilpConquestTests(unittest.TestCase):
     def test_negative_lambda_is_rejected(self) -> None:
         with self.assertRaises(ValueError):
             solve(_make_conquest_instance(-1.0))
+
+    def test_real_meta_snapshot_conquest_unique_classes(self) -> None:
+        inst = load_instance(META_PATH)
+        inst["player"]["budget"] = 10000
+        inst["player"]["mode"] = "conquest"
+        inst["player"]["conquest_lambda"] = 1.0
+        inst["player"]["unique_classes"] = True
+        assert_valid_instance(inst)
+
+        sol = solve(inst)
+        assert_valid_solution(inst, sol)
+        self.assertEqual(sol["status"], "optimal")
+        self.assertEqual(len(sol["selected_decks"]), 3)
+        classes = {d["card_class"] for d in inst["decks"] if d["id"] in sol["selected_decks"]}
+        self.assertEqual(len(classes), 3)
+        self.assertAlmostEqual(
+            sol["extra"]["objective"],
+            objective_value(inst, sol["selected_decks"]),
+            places=9,
+        )
 
 
 if __name__ == "__main__":

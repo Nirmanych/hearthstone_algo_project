@@ -148,6 +148,18 @@ def validate_solution(instance: dict[str, Any], solution: dict[str, Any]) -> lis
             f"Selected {len(selected_decks)} deck(s), exceeding max_decks={max_decks}"
         )
 
+    if player.get("unique_classes", False):
+        seen_classes: dict[str, str] = {}
+        for deck_id in valid_selected:
+            cls = str(decks_by_id[deck_id]["card_class"])
+            if cls in seen_classes:
+                errors.append(
+                    f"unique_classes enabled: duplicate class {cls!r} for decks "
+                    f"{seen_classes[cls]!r} and {deck_id!r}"
+                )
+            else:
+                seen_classes[cls] = deck_id
+
     computed_dust = 0
     validated_crafted: dict[str, int] = {}
     for cid, count in crafted_cards.items():

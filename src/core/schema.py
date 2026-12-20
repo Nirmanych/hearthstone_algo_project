@@ -209,6 +209,11 @@ def _validate_player(
     if not _is_number(conquest_lambda):
         errors.append(f"player['conquest_lambda'] must be numeric, got {conquest_lambda!r}")
 
+    if "unique_classes" in player and not isinstance(player["unique_classes"], bool):
+        errors.append(
+            f"player['unique_classes'] must be a bool, got {player['unique_classes']!r}"
+        )
+
     owned_cards = player.get("owned_cards")
     if not isinstance(owned_cards, dict):
         errors.append("player['owned_cards'] must be a dict")
@@ -235,11 +240,6 @@ def _validate_matchups(
     deck_ids: set[str],
     errors: list[str],
 ) -> None:
-    if mode != "conquest":
-        if matchups is not None:
-            errors.append("'matchups' must be None when player['mode'] != 'conquest'")
-        return
-
     if matchups is None:
         return
     if not isinstance(matchups, dict):

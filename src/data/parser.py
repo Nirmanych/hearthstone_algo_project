@@ -31,6 +31,7 @@ class RawDeckEntry:
     deckstring: str
     id: str | None = None
     card_class: str | None = None
+    matchups: dict[str, float] | None = None
 
 
 def _normalize_winrate(raw_value: Any, deck_label: str) -> float:
@@ -76,12 +77,29 @@ def _entry_from_mapping(item: dict[str, Any], index: int) -> RawDeckEntry:
         str(card_class_raw).strip().upper() if card_class_raw not in (None, "") else None
     )
 
+    raw_matchups = item.get("matchups")
+    normalized_matchups: dict[str, float] | None = None
+    if raw_matchups is not None:
+        if not isinstance(raw_matchups, dict):
+            raise ValueError(
+                f"Deck entry #{index} ({name!r}) field 'matchups' must be a dict or null"
+            )
+        normalized_matchups = {}
+        for opp_key, opp_wr in raw_matchups.items():
+            opp_label = str(opp_key).strip()
+            if not opp_label:
+                raise ValueError(
+                    f"Deck entry #{index} ({name!r}) has an empty opponent key in 'matchups'"
+                )
+            normalized_matchups[opp_label] = _normalize_winrate(opp_wr, f"{name} vs {opp_label}")
+
     return RawDeckEntry(
         name=name,
         winrate=_normalize_winrate(item["winrate"], name),
         deckstring=str(item["deckstring"]).strip(),
         id=deck_id,
         card_class=card_class,
+        matchups=normalized_matchups,
     )
 
 
@@ -154,6 +172,7 @@ def _build_instance_with_skipped(
     used_cards: dict[str, dict[str, Any]] = {}
     skipped_card_ids: set[str] = set()
     parsed_decks: list[dict[str, Any]] = []
+    parsed_matchups: dict[str, dict[str, float]] = {}
 
     for idx, entry in enumerate(raw_decks, start=1):
         clean_deckstring = extract_deckstring(entry.deckstring)
@@ -203,6 +222,8 @@ def _build_instance_with_skipped(
                 "cards": deck_cards,
             }
         )
+        if entry.matchups is not None:
+            parsed_matchups[deck_id] = dict(entry.matchups)
 
     resolved_owned: dict[str, int] = {}
     if owned_cards:
@@ -236,7 +257,7 @@ def _build_instance_with_skipped(
             "mode": mode,
             "conquest_lambda": conquest_lambda,
         },
-        "matchups": None,
+        "matchups": parsed_matchups if parsed_matchups else None,
     }
 
     assert_valid_instance(instance)
@@ -347,6 +368,18 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Include collectible sideboard cards (e.g. E.T.C. band) in deck card requirements.",
     )
     arg_parser.add_argument(
+        "--mode",
+        choices=("standard", "conquest"),
+        default="standard",
+        help="Default player mode ('standard' or 'conquest'). Default: standard",
+    )
+    arg_parser.add_argument(
+        "--conquest-lambda",
+        type=float,
+        default=0.0,
+        help="Default conquest_lambda weight for worst matchup. Default: 0.0",
+    )
+    arg_parser.add_argument(
         "--strict-cards",
         action="store_true",
         help=(
@@ -384,6 +417,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         budget=args.budget,
         max_decks=args.max_decks,
         own_core_cards=args.own_core,
+        mode=args.mode,
+        conquest_lambda=args.conquest_lambda,
         include_sideboards=args.include_sideboards,
         skip_unknown_cards=not args.strict_cards,
     )

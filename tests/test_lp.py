@@ -12,7 +12,7 @@ from src.core.schema import assert_valid_instance, load_instance
 from src.core.validator import assert_valid_solution, minimal_crafted_cards
 from src.data.generator import generate_instance
 from src.solvers.lp import round_relaxation, solve, solve_relaxation
-from src.solvers.milp import build_model
+from src.solvers.milp import build_model, missing_dust
 from src.solvers.milp import solve as milp_solve
 from tests.test_greedy import _make_pdf_sharing_instance
 from tests.test_milp import _make_conquest_instance
@@ -251,6 +251,9 @@ class LpSolverTests(unittest.TestCase):
 
     def test_real_meta_snapshot(self) -> None:
         base = load_instance(META_PATH)
+        min_deck_cost = min(
+            missing_dust(d, base["cards"], base["player"]["owned_cards"]) for d in base["decks"]
+        )
         for budget in (3200, 5000, 10000, 15000, 20000):
             with self.subTest(budget=budget):
                 inst = copy.deepcopy(base)
@@ -260,7 +263,7 @@ class LpSolverTests(unittest.TestCase):
                 self.assertGreaterEqual(
                     sol["upper_bound"], milp_solve(inst)["total_winrate"] - 1e-9
                 )
-                if budget == 3200:  # no deck is affordable (cheapest costs 3540)
+                if budget < min_deck_cost:
                     self.assertEqual(sol["status"], "optimal")
                     self.assertEqual(sol["upper_bound"], 0.0)
                     self.assertEqual(sol["selected_decks"], [])
@@ -307,6 +310,24 @@ class LpSolverTests(unittest.TestCase):
         assert_valid_solution(inst, sol)
         self.assertEqual(sol["status"], "timeout")
         self.assertEqual(sol["selected_decks"], [])
+
+    def test_real_meta_snapshot_conquest_unique_classes(self) -> None:
+        inst = load_instance(META_PATH)
+        inst["player"]["budget"] = 10000
+        inst["player"]["mode"] = "conquest"
+        inst["player"]["conquest_lambda"] = 1.0
+        inst["player"]["unique_classes"] = True
+        assert_valid_instance(inst)
+
+        sol = solve(inst)
+        exact = milp_solve(inst)
+        assert_valid_solution(inst, sol)
+        self.assertEqual(len(sol["selected_decks"]), 3)
+        classes = {d["card_class"] for d in inst["decks"] if d["id"] in sol["selected_decks"]}
+        self.assertEqual(len(classes), 3)
+        self.assertGreaterEqual(
+            sol["extra"]["lp_objective"], exact["extra"]["objective"] - 1e-7
+        )
 
 
 if __name__ == "__main__":
