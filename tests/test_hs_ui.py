@@ -398,6 +398,36 @@ class TestHearthstoneUI(unittest.TestCase):
         )
         self.assertIn(custom_url, html_out)
 
+    def test_compute_budget_curve_progress_callback(self) -> None:
+        from app.app import compute_budget_curve
+        from src.solvers.greedy import solve as greedy_solve
+
+        with META_SNAPSHOT_PATH.open("r", encoding="utf-8") as fh:
+            snapshot = json.load(fh)
+
+        seen: list[tuple[int, int, int]] = []
+        df = compute_budget_curve(
+            snapshot,
+            greedy_solve,
+            current_budget=10000,
+            seed=42,
+            steps=4,
+            on_progress=lambda step, total, b: seen.append((step, total, b)),
+        )
+        self.assertEqual(len(seen), len(df))
+        self.assertEqual([s for s, _t, _b in seen], list(range(1, len(df) + 1)))
+        self.assertTrue(all(t == len(df) for _s, t, _b in seen))
+
+    def test_render_progress_html_has_badge_and_scale(self) -> None:
+        from app.app import _render_progress_html
+
+        out = _render_progress_html(0.42, "Solving...")
+        self.assertIn("position:fixed", out)
+        self.assertIn("42%", out)
+        self.assertIn("width:42.0%", out)
+        for mark in ("0%", "25%", "50%", "75%", "100%"):
+            self.assertIn(f"<span>{mark}</span>", out)
+
 
 if __name__ == "__main__":
     unittest.main()

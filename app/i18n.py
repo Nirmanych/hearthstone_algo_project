@@ -201,6 +201,9 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "cmp_col_wr_per_1k": "∑ WR / 1к пыли",
         "cmp_col_selected_decks": "Выбранные колоды",
         "cmp_col_details": "Детали алгоритма",
+        "progress_solve": "Расчёт портфеля ({solver})...",
+        "progress_curve": "Кривая бюджета: {step}/{total} (бюджет {budget:,})...",
+        "progress_compare": "Сравнение солверов: {solver} ({step}/{total})...",
     },
     "en": {
         "app_title": "Hearthstone Deck Portfolio Optimizer (SUKP)",
@@ -376,6 +379,9 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "cmp_col_wr_per_1k": "∑ WR / 1k dust",
         "cmp_col_selected_decks": "Selected Decks",
         "cmp_col_details": "Algorithm Details",
+        "progress_solve": "Solving portfolio ({solver})...",
+        "progress_curve": "Budget curve: {step}/{total} (budget {budget:,})...",
+        "progress_compare": "Comparing solvers: {solver} ({step}/{total})...",
     },
 }
 

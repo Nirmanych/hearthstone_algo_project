@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import html
 import importlib
 import math
 import sys
@@ -199,14 +200,18 @@ def compute_budget_curve(
     current_budget: int,
     seed: int,
     steps: int = 20,
+    on_progress: Callable[[int, int, int], None] | None = None,
 ) -> pd.DataFrame:
     """Evaluate solver across a range of budgets to plot Budget -> Winrate/Objective."""
     max_budget = max(24000, int(current_budget * 1.4))
     step_size = max(200, (max_budget // steps // 200) * 200 or 200)
     budgets = sorted({*range(0, max_budget + 1, step_size), current_budget})
+    total_steps = len(budgets)
 
     rows: list[dict[str, Any]] = []
-    for b in budgets:
+    for idx, b in enumerate(budgets, start=1):
+        if on_progress is not None:
+            on_progress(idx, total_steps, b)
         inst = copy.deepcopy(base_instance)
         inst["player"]["budget"] = b
         sol = solver_fn(inst, seed=seed, time_limit=1.5)
@@ -320,31 +325,27 @@ def _compute_savings(
     return standalone_dust, saved_dust, saved_pct
 
 
-@st.cache_data(show_spinner=False)
-def _compare_solvers_cached(
-    dataset_key: tuple[Any, ...],
-    budget: int,
-    max_decks: int | None,
-    own_core: bool,
+def _cache_put(store: dict[Any, Any], key: Any, value: Any, max_entries: int = 16) -> None:
+    store[key] = value
+    while len(store) > max_entries:
+        store.pop(next(iter(store)))
+
+
+def compare_solvers(
+    effective_instance: dict[str, Any],
+    *,
     solver_seed: int,
     time_limit: float = COMPARE_TIME_LIMIT_SEC,
-    mode: str = "standard",
-    conquest_lambda: float = 0.0,
-    unique_classes: bool = False,
+    on_progress: Callable[[int, int, str], None] | None = None,
 ) -> list[dict[str, Any]]:
-    """Run all discovered solvers on the same effective instance and collect benchmark metrics."""
-    base_instance = _load_base_instance(dataset_key)
-    effective_instance = build_effective_instance(
-        base_instance,
-        budget=budget,
-        max_decks=max_decks,
-        own_core=own_core,
-        mode=mode,
-        conquest_lambda=conquest_lambda,
-        unique_classes=unique_classes,
-    )
+    """Run all discovered solvers on effective_instance and collect benchmark metrics."""
+    mode = effective_instance["player"]["mode"]
+    discovered = list(discover_solvers().items())
+    total_solvers = len(discovered)
     rows: list[dict[str, Any]] = []
-    for name, fn in discover_solvers().items():
+    for idx, (name, fn) in enumerate(discovered, start=1):
+        if on_progress is not None:
+            on_progress(idx, total_solvers, name)
         sol = fn(copy.deepcopy(effective_instance), time_limit=time_limit, seed=solver_seed)
         errors = validate_solution(effective_instance, sol)
         total_dust = int(sol["total_dust"])
@@ -378,6 +379,63 @@ def _compare_solvers_cached(
             }
         )
     return rows
+
+
+@st.cache_data(show_spinner=False)
+def _compare_solvers_cached(
+    dataset_key: tuple[Any, ...],
+    budget: int,
+    max_decks: int | None,
+    own_core: bool,
+    solver_seed: int,
+    time_limit: float = COMPARE_TIME_LIMIT_SEC,
+    mode: str = "standard",
+    conquest_lambda: float = 0.0,
+    unique_classes: bool = False,
+) -> list[dict[str, Any]]:
+    """Cached wrapper around compare_solvers."""
+    base_instance = _load_base_instance(dataset_key)
+    effective_instance = build_effective_instance(
+        base_instance,
+        budget=budget,
+        max_decks=max_decks,
+        own_core=own_core,
+        mode=mode,
+        conquest_lambda=conquest_lambda,
+        unique_classes=unique_classes,
+    )
+    return compare_solvers(
+        effective_instance,
+        solver_seed=solver_seed,
+        time_limit=time_limit,
+    )
+
+
+def _render_progress_html(ratio: float, label: str) -> str:
+    """Render a centered overlay progress bar with a bold percentage badge and 0-100% scale."""
+    clamped = min(1.0, max(0.0, float(ratio)))
+    pct = int(round(clamped * 100.0))
+    width_pct = clamped * 100.0
+    safe_label = html.escape(label)
+    ticks = "".join(f"<span>{t_val}%</span>" for t_val in (0, 25, 50, 75, 100))
+    return (
+        f'<div style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;'
+        f'justify-content:center;background:rgba(11,15,21,0.55);backdrop-filter:blur(4px);">'
+        f'<div style="background:#151C24;border:1px solid #334155;border-radius:12px;'
+        f'padding:20px 24px;width:90%;max-width:520px;box-shadow:0 20px 50px rgba(0,0,0,0.65);">'
+        f'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:12px;">'
+        f'<span style="font-size:14px;color:#E2E8F0;font-weight:600;">{safe_label}</span>'
+        f'<span style="font-size:22px;color:#F59E0B;font-weight:800;font-variant-numeric:tabular-nums;">{pct}%</span>'
+        f'</div>'
+        f'<div style="width:100%;height:12px;background:#0B0F15;border-radius:999px;overflow:hidden;border:1px solid #1F2937;">'
+        f'<div style="width:{width_pct:.1f}%;height:100%;background:linear-gradient(90deg,#D99B26,#F59E0B,#10B981);border-radius:999px;transition:width 0.12s linear;"></div>'
+        f'</div>'
+        f'<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:#94A3B8;font-variant-numeric:tabular-nums;">'
+        f'{ticks}'
+        f'</div>'
+        f'</div>'
+        f'</div>'
+    )
 
 
 def _inject_styles() -> None:
@@ -1340,39 +1398,116 @@ def main() -> None:
             st.number_input(t(lang, "solver_seed"), min_value=0, max_value=999999, value=42, step=1, key="opt_solver_seed")
         )
 
-    effective_instance, solution, validation_errors = _solve_cached(
-        dataset_key,
-        budget,
-        max_decks,
-        own_core,
-        solver_name,
-        solver_seed,
-        mode=mode,
-        conquest_lambda=conquest_lambda,
-        unique_classes=unique_classes,
-    )
     solver_fn = solvers[solver_name]
-    curve_df = _budget_curve_cached(
+    solve_cache: dict[Any, Any] = st.session_state.setdefault("_cache_solve", {})
+    curve_cache: dict[Any, Any] = st.session_state.setdefault("_cache_curve", {})
+    compare_cache: dict[Any, Any] = st.session_state.setdefault("_cache_compare", {})
+
+    solve_key = (
         dataset_key,
         budget,
         max_decks,
         own_core,
+        mode,
+        conquest_lambda,
+        unique_classes,
         solver_name,
         solver_seed,
-        mode=mode,
-        conquest_lambda=conquest_lambda,
-        unique_classes=unique_classes,
     )
-    compare_rows = _compare_solvers_cached(
+    curve_key = solve_key
+    compare_key = (
         dataset_key,
         budget,
         max_decks,
         own_core,
+        mode,
+        conquest_lambda,
+        unique_classes,
         solver_seed,
-        mode=mode,
-        conquest_lambda=conquest_lambda,
-        unique_classes=unique_classes,
     )
+
+    need_solve = solve_key not in solve_cache
+    need_curve = curve_key not in curve_cache
+    need_compare = compare_key not in compare_cache
+
+    if need_solve or need_curve or need_compare:
+        base_instance = _load_base_instance(dataset_key)
+        eff_inst = build_effective_instance(
+            base_instance,
+            budget=budget,
+            max_decks=max_decks,
+            own_core=own_core,
+            mode=mode,
+            conquest_lambda=conquest_lambda,
+            unique_classes=unique_classes,
+        )
+        total_weight = (10.0 if need_solve else 0.0) + (40.0 if need_curve else 0.0) + (50.0 if need_compare else 0.0)
+        done_weight = 0.0
+        progress_slot = st.empty()
+
+        def _update_progress(current_done: float, label: str) -> None:
+            ratio = min(1.0, max(0.0, current_done / total_weight)) if total_weight > 0 else 1.0
+            progress_slot.html(_render_progress_html(ratio, label))
+
+        if need_solve:
+            _update_progress(
+                done_weight,
+                t(lang, "progress_solve", solver=SHORT_SOLVER_LABELS.get(solver_name, solver_name)),
+            )
+            solution = solver_fn(eff_inst, seed=solver_seed)
+            validation_errors = validate_solution(eff_inst, solution)
+            _cache_put(solve_cache, solve_key, (eff_inst, solution, validation_errors))
+            done_weight += 10.0
+
+        if need_curve:
+            curve_base = done_weight
+
+            def _on_curve_step(step: int, total: int, step_budget: int) -> None:
+                cur_done = curve_base + 40.0 * ((step - 1) / max(1, total))
+                _update_progress(
+                    cur_done,
+                    t(lang, "progress_curve", step=step, total=total, budget=step_budget),
+                )
+
+            curve_df = compute_budget_curve(
+                eff_inst,
+                solver_fn,
+                current_budget=budget,
+                seed=solver_seed,
+                on_progress=_on_curve_step,
+            )
+            _cache_put(curve_cache, curve_key, curve_df)
+            done_weight += 40.0
+
+        if need_compare:
+            compare_base = done_weight
+
+            def _on_compare_step(step: int, total: int, cmp_solver: str) -> None:
+                cur_done = compare_base + 50.0 * ((step - 1) / max(1, total))
+                _update_progress(
+                    cur_done,
+                    t(
+                        lang,
+                        "progress_compare",
+                        solver=SHORT_SOLVER_LABELS.get(cmp_solver, cmp_solver),
+                        step=step,
+                        total=total,
+                    ),
+                )
+
+            compare_rows = compare_solvers(
+                eff_inst,
+                solver_seed=solver_seed,
+                on_progress=_on_compare_step,
+            )
+            _cache_put(compare_cache, compare_key, compare_rows)
+            done_weight += 50.0
+
+        progress_slot.empty()
+
+    effective_instance, solution, validation_errors = solve_cache[solve_key]
+    curve_df = curve_cache[curve_key]
+    compare_rows = compare_cache[compare_key]
 
     st.title(t(lang, "app_title"))
     meta = effective_instance["meta"]
