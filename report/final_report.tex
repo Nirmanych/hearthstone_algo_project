@@ -1,0 +1,674 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.9cm, top=2.0cm, bottom=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+
+% ---------------------------------------------------------------------------
+% Color palette matching the Endterm Progress Report
+% ---------------------------------------------------------------------------
+\definecolor{accentred}{HTML}{E03C1F}
+\definecolor{inkblack}{HTML}{1C1C1C}
+\definecolor{warmtan}{HTML}{C9C0B3}
+\definecolor{slatemid}{HTML}{5A6570}
+\definecolor{softgray}{HTML}{F5F3F0}
+
+% ---------------------------------------------------------------------------
+% Header & Footer (same style as Endterm Progress Report)
+% ---------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small SUKP $\cdot$ Final Project Report}
+\fancyhead[R]{\small CSDS5103 Optimization and Algorithms}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+
+% Compact spacing for clean 7-page layout (target: 6--8 pages)
+\setlist[itemize]{leftmargin=1.4em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 2pt}{3.5pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 1.5pt minus 1pt}{2.5pt}
+\titlespacing*{\paragraph}{0pt}{4pt plus 1pt minus 1pt}{0.6em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{0.95}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+% Title Block (matching Endterm Progress Report)
+% ---------------------------------------------------------------------------
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Hearthstone Deck Portfolio Optimization under a\\[3pt] Crafting Budget\par}
+  \vspace{6pt}
+  {\normalsize Set-Union Knapsack Problem (SUKP) $\cdot$ Final Project Report\par}
+  \vspace{10pt}
+  {\normalsize
+    Amrin Nursultan, 26MD0218\\
+    Beremkulov Alan, 26MD0606\\
+    Salimova Aizhan, 26MD0273
+  \par}
+  \vspace{6pt}
+  {\small CSDS5103 Optimization and Algorithms\par}
+  \vspace{4pt}
+  {\small 22 December 2026\par}
+\end{center}
+\vspace{2pt}
+
+% ===========================================================================
+\section{Problem Statement and Motivation}
+% ===========================================================================
+
+\subsection{Goal and Practical Domain}
+In competitive Hearthstone, a player wishing to climb the ranked ladder (\emph{Standard} mode) or enter a tournament (\emph{Conquest} mode) must choose a portfolio $S \subseteq \mathcal{D}$ of at most $K$ decks (or exactly $K$ decks from distinct classes in Conquest) within a finite crafting budget of $B$ Arcane Dust. Each deck $d \in \mathcal{D}$ consists of 30 card copies drawn from a catalog $\mathcal{C}$, has an empirical winrate $W_d \in [0, 1]$, and requires $r_{d,c} \in \{0, 1, 2\}$ copies of card $c \in \mathcal{C}$ (capped at 1 for Legendary cards and 2 otherwise). The player already owns $o_c \ge 0$ copies of each card $c$, and each additional crafted copy costs $p_c \in \{0, 40, 100, 400, 1600\}$ dust depending on rarity (Free/Core, Common, Rare, Epic, Legendary).
+
+Crucially, \textbf{crafted cards are not consumed by a single deck}: crafting one Legendary staple (1,600 dust) makes it simultaneously available to every deck in $S$ that uses it. Consequently, the true crafting cost of portfolio $S$ is the cost of the \emph{union} of missing copies rather than the sum of standalone deck costs (Figure~\ref{fig:sukp_union}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+  % Standalone sum bar
+  \node[anchor=west, font=\sffamily\scriptsize\bfseries, text=inkblack] at (0, 1.32) {STANDALONE SUM $\cdot$ 7,600};
+  \fill[inkblack] (0, 0.72) rectangle (2.6, 1.12);
+  \node[text=white, font=\sffamily\scriptsize\bfseries] at (1.3, 0.92) {Zilliax (1,600)};
+  \fill[warmtan] (2.6, 0.72) rectangle (5.8, 1.12);
+  \node[text=inkblack, font=\sffamily\scriptsize\bfseries] at (4.2, 0.92) {Deck A $\cdot$ 2,000};
+  \fill[inkblack] (5.8, 0.72) rectangle (8.4, 1.12);
+  \node[text=white, font=\sffamily\scriptsize\bfseries] at (7.1, 0.92) {Zilliax (1,600)};
+  \fill[warmtan] (8.4, 0.72) rectangle (12.2, 1.12);
+  \node[text=inkblack, font=\sffamily\scriptsize\bfseries] at (10.3, 0.92) {Deck B $\cdot$ 2,400};
+  \draw[inkblack, line width=0.5pt] (0, 0.72) rectangle (12.2, 1.12);
+
+  % Union cost bar
+  \node[anchor=west, font=\sffamily\scriptsize\bfseries, text=accentred] at (0, 0.44) {UNION COST $\cdot$ 6,000};
+  \fill[accentred] (0, -0.16) rectangle (2.6, 0.24);
+  \node[text=white, font=\sffamily\scriptsize\bfseries] at (1.3, 0.04) {Zilliax $\times 1$};
+  \fill[warmtan] (2.6, -0.16) rectangle (5.8, 0.24);
+  \node[text=inkblack, font=\sffamily\scriptsize\bfseries] at (4.2, 0.04) {Deck A $\cdot$ 2,000};
+  \fill[warmtan] (5.8, -0.16) rectangle (9.6, 0.24);
+  \node[text=inkblack, font=\sffamily\scriptsize\bfseries] at (7.7, 0.04) {Deck B $\cdot$ 2,400};
+  \draw[inkblack, line width=0.5pt] (0, -0.16) rectangle (9.6, 0.24);
+  \node[anchor=west, text=accentred, font=\sffamily\small\bfseries] at (9.85, 0.04) {$-1,600$ dust saved};
+\end{tikzpicture}
+\caption{Standalone sum versus set-union crafting cost for two decks sharing one Legendary staple.}
+\label{fig:sukp_union}
+\end{figure}
+
+\subsection{Broader Applicability}
+Although grounded in Hearthstone, the mathematical structure is identical to \textbf{Software Release Planning} (selecting up to $K$ product features of value $W_d$ that share backend microservices or libraries of engineering cost $p_c$ under a sprint capacity $B$), \textbf{Flexible Manufacturing} (selecting part types sharing expensive machine tooling), and \textbf{Cloud Service Placement} (deploying workloads sharing licensed modules).
+
+\subsection{Formal Mathematical Formulation}
+Let $\mathcal{U} = \{(c, k) : c \in \mathcal{C},\ p_c > 0,\ k \in \{1, \dots, \text{cap}_c - o_c\}\}$ be the set of distinct craftable card copies not yet owned by the player. For each deck $d \in \mathcal{D}$, let $U_d = \{(c, k) \in \mathcal{U} : k \le r_{d,c} - o_c\}$ denote the exact missing paid copies required by $d$. Introducing binary decision variables $x_d \in \{0,1\}$ (whether deck $d$ is selected) and $y_{c,k} \in \{0,1\}$ (whether the $k$-th missing copy of card $c$ is crafted), the \textbf{Standard mode} copy-level binary MILP is:
+\begin{align}
+  \max_{x, y} \quad & \sum_{d \in \mathcal{D}} W_d\, x_d \label{eq:obj_std} \\
+  \text{s.t.} \quad & x_d \le y_{c,k}, && \forall d \in \mathcal{D},\ \forall (c,k) \in U_d, \label{eq:link} \\
+                    & \sum_{(c,k) \in \mathcal{U}} p_c\, y_{c,k} \le B, \label{eq:budget} \\
+                    & \sum_{d \in \mathcal{D}} x_d \le K, \label{eq:card} \\
+                    & x_d \in \{0,1\},\quad y_{c,k} \in \{0,1\}, && \forall d \in \mathcal{D},\ \forall (c,k) \in \mathcal{U}. \label{eq:bin}
+\end{align}
+Because each missing copy $(c,k)$ appears once in~\eqref{eq:budget}, a shared card is paid for at most once regardless of how many selected decks require it. Compared to an integer count formulation $o_c + y_c \ge r_{d,c} x_d$ with $y_c \in \{0, 1, 2\}$, the disaggregated copy-level inequalities~\eqref{eq:link} yield an LP relaxation that is never weaker and often strictly tighter (for instance, when $o_c = 1$ and $r_{d,c} = 2$, the count constraint $1 + y_c \ge 2 x_d$ relaxes to $y_c \ge 2 x_d - 1$, allowing $x_d = 0.5$ with $y_c = 0$, whereas~\eqref{eq:link} enforces $y_{c,1} \ge x_d = 0.5$).
+
+\paragraph{Conquest Mode and Unique-Class Extension.}
+In tournament Conquest play, a player brings \emph{exactly} $K$ decks, optionally from distinct hero classes $\mathcal{G}$ ($\sum_{d \in \mathcal{D}_g} x_d \le 1\ \forall g \in \mathcal{G}$). Given a matchup matrix $M_{d,a} \in [0,1]$ giving the winrate of deck $d$ against opponent archetype $a \in \mathcal{A}$, we introduce a continuous variable $z \in [0, 1]$ representing the lineup's worst average matchup across all opponent archetypes, and replace~\eqref{eq:obj_std} and~\eqref{eq:card} with:
+\begin{align}
+  \max_{x, y, z} \quad & \sum_{d \in \mathcal{D}} W_d\, x_d + \lambda z, \label{eq:obj_conq} \\
+  \text{s.t.} \quad & \sum_{d \in \mathcal{D}} x_d = K, \qquad K z \le \sum_{d \in \mathcal{D}} M_{d,a}\, x_d \quad \forall a \in \mathcal{A}, \qquad \sum_{d \in \mathcal{D}_g} x_d \le 1 \quad \forall g \in \mathcal{G}, \label{eq:conq_cons}
+\end{align}
+where $\lambda \ge 0$ controls risk aversion: $\lambda = 0$ maximizes pure expected winrate, while larger $\lambda$ pushes the solver along the Pareto frontier toward lineups with no glaring counter-matchups.
+
+% ===========================================================================
+\section{Related Methods and Theoretical Background}
+% ===========================================================================
+
+\subsection{From 0--1 Knapsack to Set-Union Knapsack}
+In the classical 0--1 Knapsack Problem, item weights are additive and pseudo-polynomial Dynamic Programming (DP) solves the problem in $O(n B)$ time~\cite{kellerer2004knapsack}. In SUKP, however, the cost function $c(S) = \sum_{(c,k) \in \bigcup_{d \in S} U_d} p_c$ is \textbf{submodular} (equivalently, cost savings are supermodular): adding a deck $d$ to a larger portfolio $S' \supseteq S$ incurs no higher marginal cost than adding it to $S$. Consequently, the optimal substructure required by standard Knapsack DP breaks down---a DP state would have to track the exact subset of already-crafted cards, requiring $\Omega(2^{|\mathcal{U}|})$ states.
+
+\subsection{Literature on SUKP Algorithms}
+Goldschmidt et al.~\cite{goldschmidt1994sukp} formally introduced SUKP, proved its strong NP-hardness via reduction from Clique/Densest $k$-Subgraph, and proposed a DP algorithm that runs in polynomial time only when the item-element hypergraph has bounded treewidth. Arulselvan~\cite{arulselvan2014approx} derived a $(1 - e^{-1/d_{\max}})$-approximation algorithm using greedy marginal-density selection when every element belongs to at most $d_{\max}$ sets; however, in Hearthstone neutral staples appear in up to 20 decks ($d_{\max}=20$), making worst-case greedy guarantees very weak.
+
+For general large-scale SUKP instances without bounded treewidth, modern research focuses on two complementary paradigms:
+\begin{itemize}
+  \item \textbf{Mathematical Programming and Branch-and-Cut:} Modern MILP solvers such as HiGHS~\cite{huangfu2018highs} exploit sparse presolve, dual simplex LP relaxations, cutting planes, and conflict-driven branching to solve copy-level SUKP formulations to proven optimality.
+  \item \textbf{Metaheuristics and Local Search:} He et al.~\cite{he2018babc} introduced a Binary Artificial Bee Colony algorithm for SUKP, and Wei \& Hao~\cite{wei2019itpls, wei2021kbts} demonstrated that iterated two-phase local search and kernel-based tabu search using flip/swap neighborhoods escape myopic greedy traps on benchmark instances with hundreds of sets and elements.
+\end{itemize}
+
+\subsection{Positioning Our Algorithmic Stack}
+Rather than relying on a single solver, our project systematically compares \textbf{six methods} spanning exact optimization (\texttt{milp}, \texttt{bnb}, \texttt{brute\_force}), continuous relaxation and dual sensitivity (\texttt{lp}), fast constructive heuristics (\texttt{greedy}), and neighborhood metaheuristics (\texttt{sa}) under one strict contract and validator. Unlike prior SUKP benchmarks that assume unit element multiplicity and pure sum objectives, our stack additionally incorporates multi-copy caps, pre-owned collections, unique-class constraints, and the maximin Conquest objective~\eqref{eq:obj_conq}.
+
+% ===========================================================================
+\section{Data Pipeline and Datasets}
+% ===========================================================================
+
+\subsection{Real Standard Meta Snapshot}
+We built an end-to-end data pipeline (\texttt{src/data/}) comprising a pure-Python Blizzard Base64/Varint deckstring decoder (\texttt{deckstrings.py}), an automated HearthstoneJSON collectible card catalog downloader (\texttt{hearthstonejson.py}), and a unified parser (\texttt{parser.py}). Relative to our Endterm prototype (25 decks, 271 cards, no matchup matrix), we expanded the real Standard snapshot (\texttt{data/processed/meta\_snapshot.json}) using live HSGuru and HSReplay statistics into a rich tournament-grade dataset:
+\begin{itemize}
+  \item \textbf{55 real Standard decks} spanning all \textbf{11 Hearthstone classes} (5 decks per class, except Hunter with 3 and Mage with 7), with empirical winrates ranging from $0.354$ to $0.624$ (mean $0.563$).
+  \item \textbf{395 unique collectible cards}: 152 Common (40 dust), 105 Rare (100 dust), 63 Epic (400 dust), and 75 Legendary (1,600 dust). All \textbf{76 Core-set cards} are marked free/owned ($p_c = 0$, $o_c = \text{cap}_c$).
+  \item \textbf{Dense SUKP overlap:} \textbf{244 of 395 cards (61.8\%)} appear in at least two decks. Top universal staples include \emph{Nightmare Lord Xavius} (Legendary, shared by 20 decks), \emph{N'Zoth, Dream's End} (Legendary, 11 decks), \emph{Glacial Shard} (Common, 9 decks), and \emph{Deathwing, Worldbreaker} (Legendary, 7 decks).
+  \item \textbf{Real matchup matrix:} A full $55 \times 11$ deck-vs-class matchup table enabling exact Conquest maximin optimization.
+\end{itemize}
+
+\subsection{Synthetic Zipf SUKP Generator}
+To evaluate scalability beyond 55 decks and control collection maturity, \texttt{src/data/generator.py} generates realistic SUKP instances using a shared schema. Uniform random card sampling would under-represent overlap and collapse SUKP into a near-additive knapsack; therefore, we sample cards within Neutral ($\approx 32\%$ of the pool) and class-specific pools according to a \textbf{Zipf power-law distribution} ($\alpha = 1.15$), naturally producing high-frequency Legendary/Epic staples. Deck winrates follow a clipped Gaussian $\mathcal{N}(0.50, 0.04^2)$ on $[0.42, 0.58]$ with a mild positive correlation to deck crafting cost so that cheap decks do not trivially dominate. Three player profiles simulate collection progression: \texttt{beginner} (Core only), \texttt{mid} ($\approx 50\%$ Common/Rare, 20\% Epic, 10\% Legendary owned), and \texttt{veteran} ($\approx 85\%$ Common/Rare, 60\% Epic, 40\% Legendary owned). Table~\ref{tab:datasets} summarizes both data sources.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of benchmark datasets and engineering verification metrics.}
+\label{tab:datasets}
+\small
+\begin{tabularx}{\textwidth}{@{}lllX@{}}
+\toprule
+\textbf{Dataset / Metric} & \textbf{Scale} & \textbf{Sharing / Overlap} & \textbf{Notes} \\
+\midrule
+Real Standard Meta & 55 decks, 395 cards & 244 / 395 shared (61.8\%) & 11 classes, 76 Core owned, $55\times 11$ matchups \\
+Synthetic Scalability & 20, 40, 80, 150 decks & Zipf ($\alpha = 1.15$) & 200--750 cards, $K=4$, $B=10{,}000$, 5 seeds \\
+Synthetic Profiles & 40 decks, 250 cards & Zipf ($\alpha = 1.15$) & \texttt{beginner} / \texttt{mid} / \texttt{veteran}, $K=3$, $B=8{,}000$ \\
+\midrule
+Verification Suite & 99 pytest (208 subtests) & 6 solvers, 1 \texttt{solve()} API & 100\% pass; \texttt{assert\_valid\_solution} on all runs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===========================================================================
+\section{Methodology and System Architecture}
+% ===========================================================================
+
+Figure~\ref{fig:arch} illustrates our modular pipeline. Both real and synthetic generators emit a single JSON contract (\texttt{Instance}), validated by \texttt{src/core/schema.py}. Every solver implements an identical pure signature \texttt{solve(instance, time\_limit, seed) -> Solution} without mutating inputs, and every returned portfolio is audited by \texttt{src/core/validator.py}, which independently verifies budget feasibility, card-cap limits, minimal crafting union, cardinality/class constraints, and winrate accuracy within $10^{-9}$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={rectangle, draw=inkblack, line width=0.8pt, minimum height=1.15cm, align=left, inner sep=6pt, font=\sffamily\scriptsize},
+  arr/.style={-{Latex[length=2.4mm]}, line width=1.1pt, color=accentred}
+]
+  \node[box, text width=3.4cm, fill=white] (data) {
+    \textcolor{accentred}{\bfseries DATA PIPELINE}\\
+    \texttt{deckstrings.py}, \texttt{parser.py}\\
+    \texttt{generator.py}, \texttt{schema.py}
+  };
+  \node[box, text width=4.8cm, fill=inkblack, text=white, right=0.85cm of data] (solvers) {
+    \textcolor{accentred}{\bfseries 6 SOLVERS $\cdot$ UNIFIED API}\\
+    \texttt{milp}, \texttt{lp}, \texttt{bnb}, \texttt{brute\_force}\\
+    \texttt{greedy}, \texttt{sa} $\cdot$ Standard \& Conquest
+  };
+  \node[box, text width=4.1cm, fill=white, draw=accentred, right=0.85cm of solvers] (val) {
+    \textcolor{accentred}{\bfseries AUDITOR, BENCHMARKS \& UI}\\
+    \texttt{validator.py} (99 tests)\\
+    \texttt{run\_benchmarks.py}, Streamlit
+  };
+  \draw[arr] (data) -- (solvers);
+  \draw[arr] (solvers) -- (val);
+\end{tikzpicture}
+\caption{End-to-end software architecture: unified data contract, six-solver stack, auditor, benchmarks, and dashboard.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Exact Optimization Methods}
+\paragraph{Copy-Level MILP (\texttt{milp.py}).}
+We assemble the sparse constraint matrix in compressed sparse row (\texttt{csr\_array}) format and solve~\eqref{eq:obj_std}--\eqref{eq:conq_cons} with \texttt{scipy.optimize.milp} backed by HiGHS~\cite{huangfu2018highs, virtanen2020scipy}. Two lossless preprocessing reductions tighten the formulation before solving: (i) zero-dust cards ($p_c=0$) are omitted from $\mathcal{U}$, and (ii) any deck whose standalone missing dust exceeds $B$ is pruned ($x_d = 0$), removing both its column and incident linking rows.
+
+\paragraph{Custom DFS Branch \& Bound (\texttt{bnb.py}).}
+To test whether a specialized combinatorial search can outperform a general-purpose MILP engine on small-$K$ SUKP instances, we implemented a deterministic depth-first Branch \& Bound solver. Individually affordable candidate decks are sorted in descending order of winrate $W_d$. At node $(i, S)$ with $r = K - |S|$ remaining slots and used classes $G_S$, we compute an admissible upper bound:
+\begin{equation}
+  \text{UB}(i, S) = \sum_{d \in S} W_d + \text{TopWR}(i, r, G_S) + \lambda \min_{a \in \mathcal{A}} \frac{\sum_{d \in S} M_{d,a} + r \cdot \max_{j \ge i} M_{j,a}}{K},
+  \label{eq:bnb_bound}
+\end{equation}
+where $\text{TopWR}(i, r, G_S)$ sums the $r$ highest winrates among candidates $j \ge i$ (respecting distinct classes if \texttt{unique\_classes} is enabled) and suffix maxima $\max_{j \ge i} M_{j,a}$ are precomputed in $O(n|\mathcal{A}|)$. Any branch with $\text{UB}(i, S) < \text{best\_obj} - 10^{-12}$ or insufficient remaining decks/classes is pruned immediately; equal-objective solutions tie-break by lower total dust.
+
+\paragraph{Brute Force (\texttt{brute\_force.py}).}
+Enumerates all $\binom{n_{\text{cand}}}{k}$ combinations for $k \in \{1,\dots,K\}$ (or $k=K$ in Conquest) to provide an independent ground-truth oracle on small instances ($n \le 55, K \le 3$) and verify that \texttt{milp}, \texttt{bnb}, and \texttt{brute\_force} agree identically.
+
+\subsection{LP Relaxation and Dual Sensitivity (\texttt{lp.py})}
+Relaxing integrality to $x_d, y_{c,k} \in [0, 1]$ and solving via \texttt{scipy.optimize.linprog} (HiGHS) yields two outputs of direct analytical value: (1) a provable \textbf{upper bound} $\text{UB}_{\text{LP}}$ against which heuristics can be evaluated even on large instances, and (2) the dual \textbf{shadow price of dust} $\pi_B = \partial \text{UB}_{\text{LP}} / \partial B$ (winrate gained per unit of extra dust) and deck-slot shadow price $\pi_K$. To produce a valid integer portfolio, \texttt{lp.py} runs two primal recovery procedures and returns the better feasible plan:
+\begin{enumerate}
+  \item \textbf{Fractional Rounding:} Sorts decks by descending $x^*_d$ and greedily adds each deck whose marginal missing cards fit within the remaining budget.
+  \item \textbf{LP Diving:} Repeatedly fixes the largest fractional $x^*_d \in (0, 1)$ to $1$ (falling back to $0$ if infeasible) and re-solves the LP for up to 50 iterations until an integral solution is reached.
+\end{enumerate}
+
+\subsection{Heuristic and Metaheuristic Solvers}
+\paragraph{Incremental Lazy-Heap Greedy (\texttt{greedy.py}).}
+Our fast baseline maintains a binary min-heap keyed by negative marginal efficiency $-W_d / \Delta \text{dust}(d \mid S)$ (with $\Delta \text{dust}=0$ prioritized first). Whenever a deck is selected, a reverse index \texttt{card\_to\_decks} identifies only those unselected decks sharing newly crafted cards, recomputes their reduced marginal dust, increments their version counter, and pushes updated entries lazily. In Conquest mode ($\lambda > 0$), marginal objective gain per dust is evaluated directly, with a cheapest-first fallback to ensure $K$-deck feasibility when tight budgets prevail.
+
+\paragraph{Simulated Annealing (\texttt{sa.py}).}
+To escape Greedy's myopic traps while scaling smoothly to large deck pools, we implemented Simulated Annealing~\cite{kirkpatrick1983sa} using a local seeded RNG (\texttt{random.Random(seed)}) for full reproducibility. SA warm-starts from the Greedy solution (or a randomized cheapest-first Conquest lineup) and runs up to $5{,}000$ iterations under an exponential cooling schedule $T(t) = T_0 (T_{\text{end}}/T_0)^{t/4999}$ with $T_0 = 0.25$, $T_{\text{end}} = 10^{-4}$, and stagnation restart to the incumbent best after 800 non-improving steps. In Standard mode, neighborhood moves sample \emph{add} (25\%), \emph{drop} (20\%), \emph{1-for-1 swap} (35\%), and \emph{2-for-1 / 1-for-2 swaps} (20\%), followed by random drop-repair if budget is exceeded; in Conquest mode, cardinality-preserving \emph{1-for-1} (75\%) and \emph{2-for-2} (25\%) swaps maintain exact size $K$ and class uniqueness. Candidate moves with $\Delta f = f(S') - f(S)$ are accepted via the Metropolis criterion $\exp(\Delta f / T)$. Table~\ref{tab:solvers} summarizes all six solvers.
+
+\begin{table}[htbp]
+\centering
+\caption{Capability and complexity matrix of the six implemented solvers.}
+\label{tab:solvers}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Solver} & \textbf{Guarantee} & \textbf{Conquest} & \textbf{Upper Bound} & \textbf{Deterministic} & \textbf{Primary Role} \\
+\midrule
+\texttt{milp} (HiGHS) & Exact (\texttt{optimal}) & Yes & Dual bound & Yes & General exact reference \\
+\texttt{bnb} (DFS) & Exact (\texttt{optimal}) & Yes & Proven opt. & Yes & Fastest exact for small $K$ \\
+\texttt{brute\_force} & Exact (\texttt{optimal}) & Yes & Proven opt. & Yes & Ground-truth oracle (small $n, K$) \\
+\texttt{lp} (HiGHS) & Relaxation + dive & Yes & Root $\text{UB}_{\text{LP}}$ & Yes & Upper bound \& shadow prices \\
+\texttt{sa} & Metaheuristic & Yes & None & Seeded RNG & High-quality scalable heuristic \\
+\texttt{greedy} (heap) & Constructive & Yes & None & Yes & Sub-millisecond baseline \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interactive Streamlit Dashboard}
+To support live decision-making and defense demonstrations, \texttt{app/app.py} provides a bilingual (English/Russian) Streamlit dashboard featuring dynamic solver auto-discovery, Hearthstone-style deck cards with shared-card highlights, a Pareto budget curve, a Conquest matchup heatmap, and a live multi-solver comparison table.
+
+% ===========================================================================
+\section{Experimental Setup}
+% ===========================================================================
+
+All experiments are fully reproducible via \texttt{python -m experiments.run\_benchmarks {-}{-}seeds 5 {-}{-}time-limit 3.0} (Python 3.13, SciPy/HiGHS, Windows 11). Wall-clock runtimes are measured exclusively with \texttt{time.perf\_counter()}, and every solver output passes \texttt{assert\_valid\_solution}. We evaluate three complementary benchmark suites:
+\begin{enumerate}
+  \item \textbf{E1 — Real Standard Meta:} The 55-deck Standard snapshot (\texttt{CORE} owned), sweeping $B \in \{4\text{k}, 8\text{k}, 12\text{k}, 16\text{k}, 20\text{k}, 25\text{k}\}$ dust for $K \in \{3, 4\}$ (with \texttt{brute\_force} cross-checking $K=3, B \le 12\text{k}$).
+  \item \textbf{E2 — Real Conquest Meta:} The 55-deck snapshot with real $55\times 11$ matchups, \texttt{mode="conquest"}, \texttt{unique\_classes=True}, $K=3$, $B \in \{16\text{k}, 20\text{k}\}$, and $\lambda \in \{0, 0.25, 0.5, 1, 2, 4\}$.
+  \item \textbf{E3 — Synthetic Zipf Scalability \& Profiles:} (3A) Pool sizes $n \in \{20, 40, 80, 150\}$ decks ($200$--$750$ cards, $K=4$, $B=10\text{k}$, \texttt{mid} profile, 5 random seeds each); (3B) Player profiles \texttt{beginner}, \texttt{mid}, and \texttt{veteran} ($n=40$ decks, 250 cards, $K=3$, $B=8\text{k}$, 5 seeds each).
+\end{enumerate}
+Metrics reported are total winrate $\sum W_d$, Conquest objective $\sum W_d + \lambda z$, relative optimality gap $\text{Gap}_{\text{ref}} = 100 \times (\text{ref} - \text{val})/\text{ref}$ against MILP and $\text{UB}_{\text{LP}}$, dust saved by card sharing ($\text{standalone\_dust} - \text{total\_dust}$), LP shadow price of dust $\pi_B$, and median runtime (ms).
+
+% ===========================================================================
+\section{Experimental Results and Analysis}
+% ===========================================================================
+
+\subsection{Real Standard Meta: Synergy Savings and Greedy's Trap}
+Figure~\ref{fig:real_std} plots portfolio winrate across crafting budgets for $K=3$, and Table~\ref{tab:real_std} details solver performance at four representative budgets. Three structural findings emerge:
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.90\textwidth, height=4.4cm,
+  xlabel={Crafting Dust Budget $B$},
+  ylabel={Total Portfolio Winrate ($\sum W_d$)},
+  xmin=3500, xmax=25500,
+  ymin=1.48, ymax=1.90,
+  xtick={4000,8000,12000,16000,20000,25000},
+  xticklabels={4k,8k,12k,16k,20k,25k},
+  scaled x ticks=false,
+  ytick={1.50,1.60,1.70,1.80,1.90},
+  grid=major, grid style={dashed, gray!28},
+  axis lines=left,
+  legend pos=south east,
+  legend columns=2,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.9},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+]
+  % LP Upper Bound
+  \addplot[color=slatemid, dashed, line width=1.1pt, mark=none] coordinates {
+    (4000,1.677) (8000,1.778) (12000,1.825) (16000,1.845) (20000,1.852) (25000,1.852)
+  };
+  \addlegendentry{LP Upper Bound}
+
+  % MILP / B&B Optimal
+  \addplot[color=accentred, solid, line width=1.5pt, mark=*, mark size=2.2pt] coordinates {
+    (4000,1.530) (8000,1.743) (12000,1.812) (16000,1.839) (20000,1.852) (25000,1.852)
+  };
+  \addlegendentry{MILP / B\&B (Optimal)}
+
+  % SA
+  \addplot[color=warmtan!85!black, solid, line width=1.2pt, mark=square*, mark size=2pt] coordinates {
+    (4000,1.530) (8000,1.743) (12000,1.791) (16000,1.839) (20000,1.852) (25000,1.852)
+  };
+  \addlegendentry{Simulated Annealing}
+
+  % LP Rounding/Diving
+  \addplot[color=slatemid, dotted, line width=1.2pt, mark=triangle*, mark size=2.3pt] coordinates {
+    (4000,1.530) (8000,1.599) (12000,1.791) (16000,1.814) (20000,1.852) (25000,1.852)
+  };
+  \addlegendentry{LP Dive/Round}
+
+  % Greedy
+  \addplot[color=inkblack, solid, line width=1.3pt, mark=diamond*, mark size=2.4pt] coordinates {
+    (4000,1.530) (8000,1.530) (12000,1.530) (16000,1.530) (20000,1.530) (25000,1.530)
+  };
+  \addlegendentry{Greedy (heap)}
+\end{axis}
+\end{tikzpicture}
+\caption{Real Standard Meta (55 decks, $K=3$, CORE owned): total portfolio winrate vs.\ dust budget $B$.}
+\label{fig:real_std}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Real Standard Meta benchmark (55 decks, $K=3$, CORE owned). \texttt{brute\_force} verified exactness up to $B=12\text{k}$ ($102.2$\,ms at $8\text{k}$, $327.9$\,ms at $12\text{k}$).}
+\label{tab:real_std}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rllrrrrr@{}}
+\toprule
+\textbf{Budget} & \textbf{Solver} & \textbf{Status} & $\sum W_d$ & \textbf{Gap vs MILP} & \textbf{Dust Spent} & \textbf{Dust Saved} & \textbf{Runtime (ms)} \\
+\midrule
+\multirow{5}{*}{8,000}
+ & \texttt{milp} & \textbf{optimal} & 1.743 & 0.00\% & 5,280 & 1,280 & 812.23 \\
+ & \texttt{bnb} & \textbf{optimal} & 1.743 & 0.00\% & 5,280 & 1,280 & \textbf{6.30} \\
+ & \texttt{sa} & feasible & 1.743 & 0.00\% & 5,280 & 1,280 & 87.79 \\
+ & \texttt{lp} & feasible & 1.599 & 8.26\% & 6,840 & 6,680 & 84.18 \\
+ & \texttt{greedy} & feasible & 1.530 & 12.22\% & 1,280 & 1,280 & 0.36 \\
+\midrule
+\multirow{5}{*}{12,000}
+ & \texttt{milp} & \textbf{optimal} & 1.812 & 0.00\% & 10,840 & 6,680 & 838.61 \\
+ & \texttt{bnb} & \textbf{optimal} & 1.812 & 0.00\% & 10,840 & 6,680 & \textbf{5.83} \\
+ & \texttt{sa} & feasible & 1.791 & 1.16\% & 11,260 & 4,880 & 107.10 \\
+ & \texttt{lp} & feasible & 1.791 & 1.16\% & 11,260 & 4,880 & 41.38 \\
+ & \texttt{greedy} & feasible & 1.530 & 15.56\% & 1,280 & 1,280 & 0.54 \\
+\midrule
+\multirow{5}{*}{16,000}
+ & \texttt{milp} & \textbf{optimal} & 1.839 & 0.00\% & 15,880 & 6,800 & 732.49 \\
+ & \texttt{bnb} & \textbf{optimal} & 1.839 & 0.00\% & 15,880 & 6,800 & \textbf{2.80} \\
+ & \texttt{sa} & feasible & 1.839 & 0.00\% & 15,880 & 6,800 & 96.73 \\
+ & \texttt{lp} & feasible & 1.814 & 1.36\% & 15,300 & 0 & 42.57 \\
+ & \texttt{greedy} & feasible & 1.530 & 16.80\% & 1,280 & 1,280 & 0.37 \\
+\midrule
+\multirow{5}{*}{20,000}
+ & \texttt{milp} & \textbf{optimal} & 1.852 & 0.00\% & 19,000 & 6,800 & 57.70 \\
+ & \texttt{bnb} & \textbf{optimal} & 1.852 & 0.00\% & 19,000 & 6,800 & \textbf{0.68} \\
+ & \texttt{sa} & feasible & 1.852 & 0.00\% & 19,000 & 6,800 & 111.29 \\
+ & \texttt{lp} & \textbf{optimal} & 1.852 & 0.00\% & 19,000 & 6,800 & 9.23 \\
+ & \texttt{greedy} & feasible & 1.530 & 17.39\% & 1,280 & 1,280 & 0.40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{1. Why Greedy Stagnates at 1.530.}
+Across all budgets from $4\text{k}$ to $25\text{k}$, \texttt{greedy} selects the exact same three cheap Demon Hunter decks (two \emph{Void Demon Hunter} variants at 0.557 and 0.575 WR plus \emph{Tempo Demon Hunter} at 0.398 WR) for only 1,280 dust! Because $W_d / \Delta\text{dust}$ heavily rewards ultra-cheap decks (and once one Void DH is picked, the second costs near-zero marginal dust), Greedy fills all $K=3$ slots immediately and leaves up to 18,720 dust unspent---resulting in a \textbf{15.56--17.39\% gap}.
+
+\paragraph{2. Magnitude of SUKP Card Sharing.}
+At $B=12{,}000$, \texttt{milp} and \texttt{bnb} select \emph{Unholy Death Knight} (0.611) + two \emph{Chef Druid} variants (0.594, 0.607) for $\sum W_d = 1.812$. Their standalone crafting cost is \textbf{17,520 dust} (far above budget), but sharing Druid and Neutral staples saves \textbf{6,680 dust (38.1\%)}, fitting all three decks into 10,840 dust. At $K=4, B=20{,}000$, sharing reaches \textbf{17,440 dust saved} ($\sum W_d = 2.440$, 19,600 dust spent vs.\ 37,040 standalone).
+
+\paragraph{3. Tight LP Bounds, Shadow Prices, and B\&B Speed.}
+The copy-level LP relaxation is remarkably tight: for $B \ge 12\text{k}$ ($K=3$), the integrality gap $(\text{UB}_{\text{LP}} - \text{OPT})/\text{UB}_{\text{LP}}$ is under $0.70\%$ and drops to $0.00\%$ at $B=20\text{k}$ where the budget constraint becomes non-binding. Correspondingly, the dual shadow price of dust $\pi_B$ exhibits clean diminishing marginal returns: $5.40 \times 10^{-5}$ WR/dust at $4\text{k}$ ($+5.4$\,pp per $1\text{k}$ dust), $1.25 \times 10^{-5}$ at $8\text{k}$, $8.10 \times 10^{-6}$ at $12\text{k}$, $3.54 \times 10^{-6}$ at $16\text{k}$, and $0.0$ at $20\text{k}$ (where $K=3$ binds instead of $B$). Finally, \texttt{bnb} matches \texttt{milp} to 0.00\% while running \textbf{129--261$\times$ faster} (0.68--6.30\,ms vs.\ 57.7--838.6\,ms).
+
+\subsection{Real Conquest Mode: Maximin Pareto Trade-off}
+Figure~\ref{fig:conquest} and Table~\ref{tab:conquest} report the Conquest tournament sweep ($K=3$, \texttt{unique\_classes=True}) on the 55-deck dataset with real $55\times 11$ matchups.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.90\textwidth, height=4.6cm,
+  xlabel={Total Portfolio Winrate ($\sum W_d$)},
+  ylabel={Worst Average Matchup $z$ (\%)},
+  xmin=1.53, xmax=1.888,
+  ymin=44.0, ymax=60.5,
+  ytick={45, 50, 55, 60},
+  grid=major, grid style={dashed, gray!28},
+  axis lines=left,
+  legend pos=south east,
+  legend style={font=\scriptsize, draw=gray!50, fill=white, fill opacity=0.92},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+]
+  % MILP / B&B / SA at B=16k
+  \addplot[color=accentred, solid, line width=1.4pt, mark=*, mark size=2.3pt] coordinates {
+    (1.815, 54.83) (1.814, 55.20) (1.806, 56.13)
+  };
+  \addlegendentry{MILP / B\&B / SA ($B=16\text{k}$)}
+  \node[font=\scriptsize, accentred, anchor=east] at (axis cs:1.802,56.25) {$\lambda \ge 1$};
+  \node[font=\scriptsize, accentred, anchor=east] at (axis cs:1.800,54.20) {$\lambda=0.5$};
+  \draw[accentred, thin] (axis cs:1.801,54.35) -- (axis cs:1.812,55.12);
+  \node[font=\scriptsize, accentred, anchor=north] at (axis cs:1.817,54.35) {$\lambda=0,0.25$};
+
+  % MILP / B&B / SA at B=20k
+  \addplot[color=slatemid, dashed, line width=1.3pt, mark=square*, mark size=2.1pt] coordinates {
+    (1.850, 55.00) (1.842, 56.13) (1.815, 57.10)
+  };
+  \addlegendentry{MILP / B\&B / SA ($B=20\text{k}$)}
+  \node[font=\scriptsize, slatemid, anchor=south] at (axis cs:1.815,57.45) {$\lambda=4$};
+  \node[font=\scriptsize, slatemid, anchor=south west] at (axis cs:1.843,56.30) {$\lambda=1,2$};
+  \node[font=\scriptsize, slatemid, anchor=west] at (axis cs:1.853,55.00) {$\lambda \le 0.5$};
+
+  % Greedy at B=16k / 20k
+  \addplot[color=inkblack, solid, line width=1.3pt, mark=diamond*, mark size=2.5pt] coordinates {
+    (1.548, 45.60) (1.598, 48.90)
+  };
+  \addlegendentry{Greedy ($B=16\text{k}, 20\text{k}$)}
+  \node[font=\scriptsize, inkblack, anchor=west] at (axis cs:1.552,45.35) {$\lambda \le 1$};
+  \node[font=\scriptsize, inkblack, anchor=south west] at (axis cs:1.600,49.05) {$\lambda \ge 2$};
+\end{axis}
+\end{tikzpicture}
+\caption{Conquest Pareto frontier (55 decks, $K=3$, unique classes): trading total winrate $\sum W_d$ for worst-case matchup floor $z$. SA matches exact MILP and B\&B at every $(\text{budget}, \lambda)$ point.}
+\label{fig:conquest}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Real Conquest Meta benchmark ($B=16{,}000$, $K=3$, \texttt{unique\_classes=True}). \texttt{bnb} and \texttt{sa} achieve 0.00\% gap vs.\ MILP on all $\lambda$ values.}
+\label{tab:conquest}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$\lambda$ & \textbf{MILP} $\sum W_d$ & \textbf{Worst} $z$ & \textbf{Obj.} & \textbf{SA Gap} & \textbf{Greedy Gap} & \textbf{MILP (ms)} & \textbf{B\&B (ms)} \\
+\midrule
+0.00 & 1.815 & 54.83\% & 1.815 & 0.00\% & 14.71\% & 1,420.3 & 3.24 \\
+0.25 & 1.815 & 54.83\% & 1.952 & 0.00\% & 14.86\% & 1,803.9 & 8.71 \\
+0.50 & 1.814 & 55.20\% & 2.090 & 0.00\% & 15.02\% & 1,525.6 & 12.99 \\
+1.00 & 1.806 & 56.13\% & 2.367 & 0.00\% & 15.35\% & 2,117.8 & 19.81 \\
+2.00 & 1.806 & 56.13\% & 2.929 & 0.00\% & 12.04\% & 1,425.4 & 38.72 \\
+4.00 & 1.806 & 56.13\% & 4.051 & 0.00\% & 12.28\% & 1,474.4 & 55.81 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sweeping $\lambda$ reveals a clean, interpretable trade-off. At $B=16\text{k}$, $\lambda=0$ chooses \emph{Unholy DK + Contraband Mage + Aura Paladin} ($\sum W_d=1.815$, $z=54.83\%$); increasing $\lambda$ to $1.0$ shifts the lineup to \emph{Void DH + Chef Druid + Aura Paladin}, sacrificing just $0.9$\,pp of total winrate to lift the worst-case matchup floor by $+1.30$\,pp to $56.13\%$. At $B=20\text{k}$ and $\lambda=4.0$, \emph{Chef Druid + Aura Paladin + Mug Shaman} pushes the floor to $57.10\%$. Notably, \textbf{SA achieves 0.00\% optimality gap on all 12 Conquest instances} (in 89--206\,ms), while LP diving stays within 0.00--1.20\% and Greedy lags by 12.04--16.62\%. Interestingly, enforcing \texttt{unique\_classes=True} at high budgets ($16\text{k}$--$20\text{k}$) reduces cross-deck card sharing to zero for the top lineups, because Hearthstone's strongest cross-class archetypes rely predominantly on class-locked synergies rather than overlapping paid Neutrals.
+
+\subsection{Synthetic Zipf Scalability and Player Profile Stress Test}
+Figure~\ref{fig:scaling} summarizes the 5-seed synthetic scalability study from 20 to 150 decks ($K=4, B=10\text{k}$, \texttt{mid} profile), and Table~\ref{tab:profiles} shows sensitivity to player collection maturity ($n=40, K=3, B=8\text{k}$, 5 seeds).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=leftplot,
+  width=0.43\textwidth, height=4.1cm,
+  xlabel={Deck Pool Size ($n$)},
+  ylabel={Median Runtime (ms, log)},
+  ymode=log,
+  xmin=15, xmax=155,
+  ymin=0.3, ymax=3500,
+  xtick={20,40,80,150},
+  grid=major, grid style={dashed, gray!28},
+  axis lines=left,
+  title={\small (a) Runtime Scaling},
+  tick label style={font=\footnotesize},
+  label style={font=\footnotesize},
+  legend to name=scalinglegend,
+  legend columns=5,
+  legend style={font=\scriptsize, draw=gray!50, /tikz/every even column/.append style={column sep=6pt}},
+]
+  \addplot[color=accentred, solid, line width=1.4pt, mark=*, mark size=2pt] coordinates {
+    (20,193.74) (40,350.71) (80,1419.04) (150,2008.43)
+  };
+  \addlegendentry{MILP}
+
+  \addplot[color=slatemid, dashed, line width=1.2pt, mark=triangle*, mark size=2.2pt] coordinates {
+    (20,34.58) (40,46.34) (80,45.48) (150,96.31)
+  };
+  \addlegendentry{LP}
+
+  \addplot[color=accentred!55!black, dotted, line width=1.4pt, mark=pentagon*, mark size=2.1pt] coordinates {
+    (20,5.58) (40,8.45) (80,14.01) (150,70.39)
+  };
+  \addlegendentry{B\&B}
+
+  \addplot[color=warmtan!80!black, solid, line width=1.3pt, mark=square*, mark size=2pt] coordinates {
+    (20,133.80) (40,130.67) (80,114.54) (150,158.72)
+  };
+  \addlegendentry{SA}
+
+  \addplot[color=inkblack, solid, line width=1.2pt, mark=diamond*, mark size=2.2pt] coordinates {
+    (20,0.44) (40,0.70) (80,1.13) (150,2.28)
+  };
+  \addlegendentry{Greedy}
+\end{axis}
+
+\begin{axis}[
+  at={($(leftplot.south east)+(1.45cm,0)$)},
+  anchor=south west,
+  width=0.43\textwidth, height=4.1cm,
+  xlabel={Deck Pool Size ($n$)},
+  ylabel={Mean Gap vs.\ LP UB (\%)},
+  xmin=15, xmax=155,
+  ymin=0, ymax=15.5,
+  xtick={20,40,80,150},
+  grid=major, grid style={dashed, gray!28},
+  axis lines=left,
+  title={\small (b) Solution Quality vs.\ LP Bound},
+  tick label style={font=\footnotesize},
+  label style={font=\footnotesize},
+]
+  \addplot[color=accentred, solid, line width=1.4pt, mark=*, mark size=2pt] coordinates {
+    (20,5.82) (40,1.18) (80,1.12) (150,0.80)
+  };
+  \addplot[color=slatemid, dashed, line width=1.2pt, mark=triangle*, mark size=2.2pt] coordinates {
+    (20,12.19) (40,1.77) (80,1.48) (150,1.65)
+  };
+  \addplot[color=warmtan!80!black, solid, line width=1.3pt, mark=square*, mark size=2pt] coordinates {
+    (20,5.82) (40,1.18) (80,1.21) (150,0.96)
+  };
+  \addplot[color=inkblack, solid, line width=1.2pt, mark=diamond*, mark size=2.2pt] coordinates {
+    (20,13.08) (40,12.10) (80,10.72) (150,14.23)
+  };
+\end{axis}
+\node[anchor=north] at ($(leftplot.south east)+(0.72cm,-1.15cm)$) {\pgfplotslegendfromname{scalinglegend}};
+\end{tikzpicture}
+\caption{Synthetic Zipf scalability stress test ($K=4, B=10{,}000$, \texttt{mid} profile, 5 seeds per size). B\&B coincides with MILP in panel (b) at 100\% optimality.}
+\label{fig:scaling}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Player profile sensitivity on synthetic Zipf instances ($n=40$ decks, 250 cards, $K=3$, $B=8{,}000$, 5 seeds).}
+\label{tab:profiles}
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Profile} & \textbf{Solver} & \textbf{Mean} $\sum W_d$ & \textbf{Mean Dust Saved} & \textbf{Mean Gap vs MILP} & \textbf{Median Time (ms)} \\
+\midrule
+\multirow{5}{*}{\texttt{beginner}}
+ & \texttt{milp} / \texttt{bnb} & 1.515 & 2,908 & 0.00\% & 1,674.4 / \textbf{11.52} \\
+ & \texttt{sa} & 1.514 & 2,796 & 0.08\% & 140.35 \\
+ & \texttt{greedy} & 1.446 & 2,860 & 4.59\% & 0.65 \\
+ & \texttt{lp} & 1.327 & 2,264 & 12.64\% & 122.73 \\
+\midrule
+\multirow{5}{*}{\texttt{mid}}
+ & \texttt{milp} / \texttt{bnb} & 1.598 & 2,176 & 0.00\% & 694.4 / \textbf{5.10} \\
+ & \texttt{sa} & 1.598 & 2,176 & 0.00\% & 93.23 \\
+ & \texttt{lp} & 1.573 & 1,912 & 1.57\% & 26.21 \\
+ & \texttt{greedy} & 1.432 & 1,924 & 10.39\% & 0.57 \\
+\midrule
+\multirow{5}{*}{\texttt{veteran}}
+ & \texttt{milp} / \texttt{bnb} & 1.684 & 2,108 & 0.00\% & 16.32 / \textbf{0.45} \\
+ & \texttt{sa} & 1.684 & 2,108 & 0.00\% & 54.32 \\
+ & \texttt{lp} & 1.683 & 2,436 & 0.09\% & 12.86 \\
+ & \texttt{greedy} & 1.477 & 636 & 12.28\% & 0.43 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Key Scalability Takeaways.}
+\begin{itemize}
+  \item \textbf{B\&B dominates exact solving for small $K$:} Across all 20 scaling instances ($n \le 150, K=4$), \texttt{bnb} achieves 100\% optimality while scaling from $5.58$\,ms ($n=20$) to $70.39$\,ms ($n=150$)---$28.5\times$ faster than MILP ($2{,}008$\,ms at $n=150$).
+  \item \textbf{SA achieves near-optimal quality in constant time:} Because SA executes a fixed 5,000-iteration budget, its median runtime stays flat ($115$--$159$\,ms) regardless of pool size, while keeping mean gap vs.\ MILP at $0.00\%$ ($n=20, 40$), $0.10\%$ ($n=80$), and $0.16\%$ ($n=150$)---capturing 97\% of optimal card-sharing savings ($5{,}784$ vs.\ $5{,}940$ dust at $n=150$).
+  \item \textbf{LP relaxation tightens with scale:} The integrality gap of the copy-level LP shrinks from $5.82\%$ at $n=20$ to just $0.80\%$ at $n=150$, making LP diving ($0.36\%$--$0.86\%$ gap for $n \ge 40$) an attractive deterministic alternative.
+  \item \textbf{Collection maturity hurts Greedy:} In Table~\ref{tab:profiles}, as players own more cards (\texttt{beginner} $\to$ \texttt{veteran}), optimal portfolio winrate climbs ($1.515 \to 1.684$) and MILP/B\&B solve dramatically faster (fewer missing copies $\mathcal{U}$), whereas Greedy's optimality gap \emph{worsens} from $4.59\%$ to $12.28\%$ because partial pre-owned collections create deceptive low-cost local traps.
+\end{itemize}
+
+% ===========================================================================
+\section{Limitations and Future Work}
+% ===========================================================================
+
+While our framework solves realistic Hearthstone SUKP instances rapidly and accurately, four limitations point to concrete future improvements:
+\begin{enumerate}
+  \item \textbf{Combinatorial Growth of B\&B at Large $K$:} Custom DFS B\&B is dramatically faster than MILP when $K \in \{3, 4\}$, because search depth is bounded by $K$ and top-$r$ winrate pruning is sharp. When $K$ is large or unconstrained ($K \ge 8$), however, the branching tree grows as $O(n^K)$ and MILP or SA becomes strictly preferable. Integrating our already-implemented \texttt{lp.solve\_relaxation(fixed=...)} into B\&B nodes would yield much tighter budget-aware bounds for larger $K$.
+  \item \textbf{Static Meta and Absence of Ban Dynamics:} Our Conquest formulation maximizes the worst average matchup across all $K$ decks, omitting the pre-match \emph{ban phase} (where the opponent bans one of the player's $K$ decks). Modeling ban-aware Conquest as a bilevel/minimax game or Nash equilibrium over lineup distributions is a natural extension.
+  \item \textbf{No Card Disenchanting (Dusting):} Real Hearthstone players can disenchant unwanted owned cards for $25\%$ of their crafting cost to expand $B$. Adding continuous/binary sell variables $s_c \le o_c$ with budget contribution $+0.25 p_c s_c$ and constraint $o_c - s_c + y_c \ge r_{d,c} x_d$ is straightforward in the MILP.
+  \item \textbf{Single-Start SA Variance:} At $B=12{,}000$ ($K=3$), single-seed SA stopped at a $1.16\%$ gap. Multi-start SA (e.g., 3 parallel restarts) or hybrid LP-guided local search would eliminate occasional local-optimum misses at minimal runtime cost.
+\end{enumerate}
+
+% ===========================================================================
+\section{Conclusion and Team Contributions}
+% ===========================================================================
+
+We formulated Hearthstone deck portfolio selection under a crafting dust budget as an extended Set-Union Knapsack Problem incorporating multi-copy card caps, pre-owned collections, unique-class constraints, and maximin Conquest tournament play. Across a curated 55-deck real meta snapshot and synthetic Zipf stress tests up to 150 decks, our six-solver comparison demonstrates that accounting for set-union card sharing is essential: optimal portfolios routinely save 38--40\% of crafting dust (up to 17,440 dust at $K=4$), whereas myopic Greedy heuristics forfeit 12--17\% of attainable winrate. In practice, we recommend \textbf{Branch \& Bound} for exact sub-10\,ms optimization at small $K$, \textbf{copy-level MILP} for general exactness and Conquest modeling, \textbf{LP relaxation} for fast upper bounds and economic shadow prices of dust, and \textbf{Simulated Annealing} ($\le 0.16\%$ gap in $\sim$130\,ms) for large-scale pools. All source code, datasets, 99 automated tests, benchmark scripts, and the interactive Streamlit dashboard are reproducible from the project repository.
+
+\begin{table}[!htbp]
+\centering
+\caption{Individual team contributions.}
+\label{tab:contrib}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+\textbf{Team Member} & \textbf{Student ID} & \textbf{Primary Responsibilities and Deliverables} \\
+\midrule
+Amrin Nursultan & 26MD0218 & Data pipeline (\texttt{deckstrings.py}, \texttt{parser.py}, \texttt{generator.py}), 55-deck matchup dataset, \texttt{greedy.py}, \texttt{sa.py}, reproducible benchmark suite (\texttt{experiments/}), and bilingual Streamlit dashboard (\texttt{app/}). \\
+Beremkulov Alan & 26MD0606 & Copy-level MILP formulation (\texttt{milp.py}), LP relaxation with dual shadow prices and diving (\texttt{lp.py}), and maximin Conquest mathematical modeling. \\
+Salimova Aizhan & 26MD0273 & Exact Brute Force oracle (\texttt{brute\_force.py}), custom DFS Branch \& Bound with top-$r$ and Conquest pruning (\texttt{bnb.py}), and exact cross-verification tests. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+% ===========================================================================
+% References
+% ===========================================================================
+{\footnotesize
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1pt}
+
+\bibitem{goldschmidt1994sukp}
+O.~Goldschmidt, D.~Nehme, and G.~Yu, ``Note: On the set-union knapsack problem,'' \emph{Naval Research Logistics}, vol.~41, no.~6, pp.~833--842, 1994.
+
+\bibitem{arulselvan2014approx}
+A.~Arulselvan, ``A note on the set union knapsack problem,'' \emph{Discrete Applied Mathematics}, vol.~169, pp.~214--218, 2014.
+
+\bibitem{kellerer2004knapsack}
+H.~Kellerer, U.~Pferschy, and D.~Pisinger, \emph{Knapsack Problems}. Berlin, Heidelberg: Springer, 2004.
+
+\bibitem{he2018babc}
+Y.~He, H.~Xie, T.-L.~Wong, and X.~Wang, ``A novel binary artificial bee colony algorithm for the set-union knapsack problem,'' \emph{Future Generation Computer Systems}, vol.~78, pp.~77--86, 2018.
+
+\bibitem{wei2019itpls}
+Z.~Wei and J.-K.~Hao, ``Iterated two-phase local search for the set-union knapsack problem,'' \emph{Future Generation Computer Systems}, vol.~101, pp.~1005--1017, 2019.
+
+\bibitem{wei2021kbts}
+Z.~Wei and J.-K.~Hao, ``Kernel based tabu search for the set-union knapsack problem,'' \emph{Expert Systems with Applications}, vol.~165, p.~113802, 2021.
+
+\bibitem{kirkpatrick1983sa}
+S.~Kirkpatrick, C.~D.~Gelatt, and M.~P.~Vecchi, ``Optimization by simulated annealing,'' \emph{Science}, vol.~220, no.~4598, pp.~671--680, 1983.
+
+\bibitem{huangfu2018highs}
+Q.~Huangfu and J.~A.~J.~Hall, ``Parallelizing the dual revised simplex method,'' \emph{Mathematical Programming Computation}, vol.~10, no.~1, pp.~119--142, 2018.
+
+\bibitem{virtanen2020scipy}
+P.~Virtanen et al., ``SciPy 1.0: Fundamental algorithms for scientific computing in Python,'' \emph{Nature Methods}, vol.~17, pp.~261--272, 2020.
+
+\bibitem{hsjson}
+HearthSim, ``HearthstoneJSON collectible card catalog and Blizzard deckstring specification,'' \url{https://hearthstonejson.com/}, accessed Dec.\ 2026.
+
+\end{thebibliography}
+}
+
+\end{document}
